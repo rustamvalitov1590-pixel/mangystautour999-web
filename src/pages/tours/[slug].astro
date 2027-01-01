@@ -66,19 +66,25 @@ const tripSchema = [
         <a href="/">Home</a><span>/</span><a href="/tours">Tours</a><span>/</span><span>{tour.shortTitle}</span>
       </nav>
       <h1>{tour.name}</h1>
-      <p style="margin-top: 0.75rem; max-width: 56ch; color: rgba(255,255,255,0.86);">{tour.summary}</p>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap: 1.5rem; margin-top: 1.35rem;">
-        <a href="#book" class="u-link">Request dates</a>
-        {departures.length > 0 && <a href="#tour-departures" class="u-link">2027 group dates ({departures.length})</a>}
-        <a href={waTour} target="_blank" rel="noopener noreferrer" class="u-link">Message on WhatsApp</a>
+      <p style="margin-top: 0.75rem; max-width: 56ch; color: rgba(255,253,249,0.88);">{tour.summary}</p>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap: 1.25rem; margin-top: 1.5rem;">
+        <a href="#book" class="mag-btn mag-btn-ochre" data-magnetic>
+          <span>Request dates</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </a>
+        {departures.length > 0 && <a href="#tour-departures" class="u-link u-link-light">2027 group dates ({departures.length})</a>}
+        <a href={waTour} target="_blank" rel="noopener noreferrer" class="u-link u-link-light">Message on WhatsApp</a>
       </div>
     </div>
   </section>
 
-  <!-- Overview + White Pricing Box -->
-  <section class="band">
+  <!-- Overview + Direct Pricing Dossier -->
+  <section class="band band-chalk">
     <div class="wrap calc-layout">
       <div data-reveal>
+        <span class="kicker">Expedition Brief</span>
         <h2 style="margin-bottom: 1.25rem;">Route overview</h2>
         <div class="muted">
           {tour.overview.map((p) => (
@@ -86,7 +92,7 @@ const tripSchema = [
           ))}
         </div>
 
-        <dl class="spec-list" style="margin-top: 1.75rem;">
+        <dl class="spec-list" style="margin-top: 2rem;">
           <div class="spec-item">
             <dt>Duration</dt>
             <dd>{tour.days} {tour.days === 1 ? 'day' : 'days'}{tour.nights > 0 ? ` / ${tour.nights} ${tour.nights === 1 ? 'night' : 'nights'}` : ''}</dd>
@@ -106,13 +112,13 @@ const tripSchema = [
         </dl>
       </div>
 
-      <aside class="calc-white-box" data-reveal>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-          <span style="font-size: var(--t-xs); color: var(--dark-muted);">2027 direct pricing</span>
-          <div class="cur-switch" style="border-color: var(--line-light);" role="group" aria-label="Currency">
-            <button type="button" data-currency="USD" aria-pressed="true" style="color: var(--dark-ink);">$</button>
-            <button type="button" data-currency="EUR" aria-pressed="false" style="color: var(--dark-ink);">€</button>
-            <button type="button" data-currency="KZT" aria-pressed="false" style="color: var(--dark-ink);">₸</button>
+      <aside class="calc-receipt" data-reveal>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <span style="font-size: var(--t-xs); font-weight: 600; color: var(--ochre); text-transform: uppercase; letter-spacing: 0.08em;">2027 Direct Pricing</span>
+          <div class="cur-switch" role="group" aria-label="Currency">
+            <button type="button" data-currency="USD" aria-pressed="true">$</button>
+            <button type="button" data-currency="EUR" aria-pressed="false">€</button>
+            <button type="button" data-currency="KZT" aria-pressed="false">₸</button>
           </div>
         </div>
 
@@ -141,9 +147,9 @@ const tripSchema = [
           )}
         </div>
 
-        <p style="font-size: var(--t-xs); color: var(--dark-muted); margin: 0;">{tour.pricing.note}</p>
+        <p style="font-size: var(--t-xs); color: var(--ink-2); margin: 0;">{tour.pricing.note}</p>
 
-        <a href="#book" class="bar-btn bar-btn-dark">
+        <a href="#book" class="mag-btn mag-btn-ochre mag-btn-full" data-magnetic>
           <span>Book this route</span>
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
@@ -154,42 +160,44 @@ const tripSchema = [
   </section>
 
   <!-- Itinerary -->
-  <section class="band" id="itinerary" style="border-top: 1px solid var(--line);">
+  <section class="band band-sand" id="itinerary">
     <div class="wrap">
       {tour.oneDayRoutes ? (
         <>
-          <div class="split-head" data-reveal>
-            <h2>Six 1-day routes</h2>
+          <div class="ed-head" data-reveal>
+            <div>
+              <span class="kicker kicker-caspian">1-Day Options</span>
+              <h2>Six private day routes</h2>
+            </div>
             <p>
               Price covers the whole 4x4 for up to 4 guests with 09:30 Aktau hotel pickup and entry tickets. Add an English-speaking guide for +$60/day or round-trip airport transfer for +$20.
             </p>
           </div>
 
-          <div class="team-two-col">
+          <div class="team-editorial">
             {tour.oneDayRoutes.map((route) => (
-              <article class="team-white-card" data-reveal>
-                <div class="team-white-body" style="display:flex; flex-direction:column; gap:0.65rem; flex:1;">
-                  <div style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem;">
-                    <span style="font-size: var(--t-xs); color: var(--dark-muted);">Route 0{route.id} · {route.distance}</span>
-                    <strong style="font-size: 1.35rem; font-weight: 500;" data-usd={route.priceUsd}>${route.priceUsd}</strong>
-                  </div>
-                  <h3>{route.name}</h3>
-                  <p style="font-size: var(--t-xs); color: var(--dark-ink); font-weight: 500;">{route.stops}</p>
-                  <p>{route.description}</p>
-                  <p style="font-size: var(--t-xs); color: var(--dark-muted);">Meals: {route.meals}</p>
-                  {route.note && <p style="font-size: var(--t-xs); color: var(--dark-ink);">{route.note}</p>}
-                  <div style="margin-top:auto; padding-top:0.75rem;">
-                    <button
-                      type="button"
-                      class="bar-btn bar-btn-dark"
-                      data-pick-route={`1-Day ${route.name} ($${route.priceUsd})`}
-                    >
-                      <span>Book Route {route.id}</span>
-                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                        <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
-                      </svg>
-                    </button>
-                  </div>
+              <article class="team-card" style="padding: 1.5rem;" data-reveal>
+                <div style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem;">
+                  <span style="font-size: var(--t-xs); font-weight: 600; color: var(--caspian);">Route 0{route.id} · {route.distance}</span>
+                  <strong style="font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500;" data-usd={route.priceUsd}>${route.priceUsd}</strong>
+                </div>
+                <h3>{route.name}</h3>
+                <p style="font-size: var(--t-xs); color: var(--ink); font-weight: 600;">{route.stops}</p>
+                <p class="muted" style="font-size: var(--t-sm);">{route.description}</p>
+                <p style="font-size: var(--t-xs); color: var(--ink-3);">Meals: {route.meals}</p>
+                {route.note && <p style="font-size: var(--t-xs); color: var(--ochre); font-weight: 500;">{route.note}</p>}
+                <div style="margin-top:auto; padding-top:0.75rem;">
+                  <button
+                    type="button"
+                    class="mag-btn mag-btn-ink mag-btn-full"
+                    data-magnetic
+                    data-pick-route={`1-Day ${route.name} ($${route.priceUsd})`}
+                  >
+                    <span>Book Route {route.id}</span>
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  </button>
                 </div>
               </article>
             ))}
@@ -197,8 +205,11 @@ const tripSchema = [
         </>
       ) : (
         <>
-          <div class="split-head" data-reveal>
-            <h2>Day-by-day program</h2>
+          <div class="ed-head" data-reveal>
+            <div>
+              <span class="kicker kicker-caspian">Itinerary</span>
+              <h2>Day-by-day <em>program</em></h2>
+            </div>
             <p>Driving routes, daily meals and camp locations for each day of the trip.</p>
           </div>
 
@@ -207,11 +218,11 @@ const tripSchema = [
               <details class="faq-item" open={idx < 2}>
                 <summary>Day {day.day}: {day.title}</summary>
                 <div class="faq-body">
-                  <p style="color:#fff; margin-bottom:0.5rem;">{day.route}</p>
+                  <p style="color: var(--caspian); font-weight: 600; margin-bottom:0.5rem;">{day.route}</p>
                   <p>{day.description}</p>
-                  <p style="margin-top:0.6rem;"><strong style="color:#fff; font-weight:500;">Meals:</strong> {day.meals}</p>
-                  <p><strong style="color:#fff; font-weight:500;">Overnight:</strong> {day.overnight}</p>
-                  {day.note && <p style="color:#fff;">Note: {day.note}</p>}
+                  <p style="margin-top:0.6rem;"><strong style="color: var(--ink);">Meals:</strong> {day.meals}</p>
+                  <p><strong style="color: var(--ink);">Overnight:</strong> {day.overnight}</p>
+                  {day.note && <p style="color: var(--ochre); font-weight: 500;">Note: {day.note}</p>}
                 </div>
               </details>
             ))}
@@ -222,12 +233,15 @@ const tripSchema = [
   </section>
 
   {departures.length > 0 && (
-    <section class="band" id="tour-departures" style="border-top: 1px solid var(--line);">
+    <section class="band band-chalk" id="tour-departures">
       <div class="wrap">
-        <div class="split-head" data-reveal>
-          <h2>2027 group dates</h2>
+        <div class="ed-head" data-reveal>
+          <div>
+            <span class="kicker">Open Group Calendar</span>
+            <h2>2027 dates for this route</h2>
+          </div>
           <p>
-            Open group departures for this route at <strong style="color:#fff; font-weight:500;" data-usd={tour.pricing.groupPerPerson!}>${tour.pricing.groupPerPerson}</strong> per person.
+            Open group departures at <strong style="color: var(--ink);" data-usd={tour.pricing.groupPerPerson!}>${tour.pricing.groupPerPerson}</strong> per person.
           </p>
         </div>
         <DeparturesTable items={departures} showTourFilter={false} />
@@ -235,62 +249,80 @@ const tripSchema = [
     </section>
   )}
 
-  <!-- Included / Excluded / Practical -->
-  <section class="band" style="border-top: 1px solid var(--line);">
-    <div class="wrap split-head" style="margin-bottom:0;">
-      <div data-reveal>
-        <h2 style="margin-bottom: 1.5rem;">Included</h2>
-        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.75rem; color: var(--ink-muted); font-size: var(--t-sm);">
-          {tour.includedPrivate.map((item) => (
-            <li style="padding-bottom:0.75rem; border-bottom:1px solid var(--line); color:#e2e2e2;">{item}</li>
-          ))}
-        </ul>
-        {tour.includedGroup && (
-          <>
-            <h3 style="margin: 2rem 0 1rem;">Open group notes</h3>
-            <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.7rem; color: var(--ink-muted); font-size: var(--t-sm);">
-              {tour.includedGroup.map((item) => (
-                <li style="padding-bottom:0.7rem; border-bottom:1px solid var(--line);">{item}</li>
-              ))}
-            </ul>
-          </>
-        )}
+  <!-- Included / Excluded -->
+  <section class="band band-sand">
+    <div class="wrap formats-duo">
+      <div class="dossier-card dossier-chalk" data-reveal>
+        <div>
+          <span class="kicker" style="margin-bottom:0.5rem;">What is covered</span>
+          <h3>Included in the rate</h3>
+          <ul class="clean-bullets">
+            {tour.includedPrivate.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          {tour.includedGroup && (
+            <>
+              <h4 style="margin: 1.75rem 0 0.5rem; font-size: var(--t-sm); color: var(--caspian);">Open group notes</h4>
+              <ul class="clean-bullets">
+                {tour.includedGroup.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
       </div>
 
-      <div data-reveal>
-        <h2 style="margin-bottom: 1.5rem;">Not included &amp; rules</h2>
-        <ul style="list-style:none; padding:0; margin:0 0 2rem; display:grid; gap:0.7rem; color: var(--ink-muted); font-size: var(--t-sm);">
-          {tour.notIncluded.map((item) => (
-            <li style="padding-bottom:0.7rem; border-bottom:1px solid var(--line);">{item}</li>
-          ))}
-        </ul>
-        <div style="display:grid; gap:0.85rem;">
-          {PRACTICAL_NOTES.policies.map((pol) => (
-            <div style="padding-bottom:0.85rem; border-bottom:1px solid var(--line);">
-              <strong style="display:block; color:#fff; font-weight:500; margin-bottom:0.2rem;">{pol.title}</strong>
-              <span class="muted" style="font-size: var(--t-xs);">{pol.text}</span>
-            </div>
-          ))}
+      <div class="dossier-card dossier-chalk" style="border-top-color: var(--caspian);" data-reveal>
+        <div>
+          <span class="kicker kicker-caspian" style="margin-bottom:0.5rem;">Good to know</span>
+          <h3>Not included &amp; practical rules</h3>
+          <ul class="clean-bullets">
+            {tour.notIncluded.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display:grid; gap:0.85rem;">
+            {PRACTICAL_NOTES.policies.map((pol) => (
+              <div>
+                <strong style="display:block; font-size: var(--t-sm); color: var(--ink); margin-bottom:0.15rem;">{pol.title}</strong>
+                <span class="muted" style="font-size: var(--t-xs);">{pol.text}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   {relatedLocations.length > 0 && (
-    <section class="band" style="border-top: 1px solid var(--line);">
-      <div class="wrap split-head">
-        <h2>Places on this route</h2>
-        <a href="/locations" class="u-link" style="justify-self:start;">All 12 locations</a>
-      </div>
-      <div class="photo-strip">
-        {relatedLocations.map((loc) => (
-          <a href={`/locations/${loc.slug}`} class="strip-tile">
-            <img src={loc.image} alt={loc.alt} width="600" height="600" loading="lazy" />
-            <div class="strip-cap">
-              <span>{loc.name} · {loc.distanceFromAktau}</span>
-            </div>
-          </a>
-        ))}
+    <section class="band band-chalk">
+      <div class="wrap">
+        <div class="ed-head">
+          <div>
+            <span class="kicker kicker-caspian">Stops Along the Way</span>
+            <h2>Places on this route</h2>
+          </div>
+          <div style="justify-self: start;">
+            <a href="/locations" class="u-link">All 12 Mangystau landmarks</a>
+          </div>
+        </div>
+        <div class="atlas-list">
+          {relatedLocations.map((loc, i) => (
+            <a href={`/locations/${loc.slug}`} class="atlas-row">
+              <img class="atlas-thumb-mobile" src={loc.image} alt={loc.alt} width="128" height="96" loading="lazy" />
+              <span class="atlas-idx">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <span class="atlas-name">{loc.name}</span>
+                <span class="atlas-sub">{loc.subtitle}</span>
+              </div>
+              <span class="atlas-region">{loc.region}</span>
+              <span class="atlas-dist">{loc.distanceFromAktau.replace(' of Aktau', '')}</span>
+              <span class="atlas-arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   )}

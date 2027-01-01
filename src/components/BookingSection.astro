@@ -9,8 +9,8 @@ interface Props {
 
 const {
   defaultTour = '5-day',
-  heading = 'Get a consultation',
-  subtitle = 'Leave your dates, number of travelers and preferred route. Our Aktau office replies directly with 4x4 availability and exact cost.',
+  heading = 'Plan your trip with our Aktau office',
+  subtitle = 'Share your travel dates, group size and preferred route. We reply directly from Aktau with 4x4 availability and exact 2027 pricing.',
 } = Astro.props;
 
 const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask about 2027 4x4 tour dates and pricing.');
@@ -28,6 +28,7 @@ const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to as
   </div>
 
   <div class="consult-form-col" data-reveal>
+    <span class="kicker">Direct Booking</span>
     <h2>{heading}</h2>
     <p class="muted" style="margin-top: 0.75rem; max-width: 46ch;">{subtitle}</p>
 
@@ -94,7 +95,7 @@ const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to as
         </span>
       </label>
 
-      <button type="submit" class="bar-btn bar-btn-white" id="bf-submit">
+      <button type="submit" class="mag-btn mag-btn-ochre mag-btn-full" id="bf-submit" data-magnetic>
         <span>Send request</span>
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
@@ -103,12 +104,12 @@ const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to as
 
       <div id="bf-feedback" class="form-msg" hidden role="status" aria-live="polite"></div>
 
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding-top:0.5rem;">
-        <span class="muted" style="font-size: var(--t-xs);">Or message our Aktau office directly:</span>
-        <div class="social-squares">
-          <a class="sq-icon" href={waDirect} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
-          <a class="sq-icon" href={SITE.socials.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG</a>
-          <a class="sq-icon" href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.85rem; padding-top:0.75rem; border-top: 1px solid var(--line);">
+        <span style="font-size: var(--t-xs); color: var(--ink-2);">Or message us directly ({SITE.hours})</span>
+        <div class="social-pills">
+          <a class="soc-pill" href={waDirect} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+          <a class="soc-pill" href={SITE.socials.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG</a>
+          <a class="soc-pill" href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
         </div>
       </div>
     </form>
@@ -118,52 +119,55 @@ const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to as
 <script is:inline define:vars={{ waBase: SITE.socials.whatsappBase }}>
   (() => {
     const form = document.getElementById('m999-booking-form');
-    if (!form) return;
     const feedback = document.getElementById('bf-feedback');
     const submitBtn = document.getElementById('bf-submit');
+    if (!form || !feedback || !submitBtn) return;
 
-    const applyPrefill = (detail) => {
-      if (!detail) return;
-      const tourEl = document.getElementById('bf-tour');
-      const fmtEl = document.getElementById('bf-format');
-      const guestsEl = document.getElementById('bf-guests');
-      const notesEl = document.getElementById('bf-notes');
-      if (detail.tour && tourEl) tourEl.value = detail.tour;
-      if (detail.format && fmtEl) fmtEl.value = detail.format === 'Group' ? 'Group' : 'Private Guided';
-      if (detail.guests && guestsEl) guestsEl.value = String(detail.guests);
-      if (detail.notes && notesEl) notesEl.value = detail.notes;
-    };
-
-    window.addEventListener('m999:prefill', (e) => applyPrefill(e.detail));
-
-    const q = new URLSearchParams(window.location.search);
-    if (q.get('tour') || q.get('date')) {
-      applyPrefill({
-        tour: q.get('tour') || undefined,
-        format: q.get('date') ? 'Group' : undefined,
-        notes: q.get('date') ? `Requesting open group date: ${q.get('date')}` : undefined,
-      });
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlTour = urlParams.get('tour');
+    const urlDate = urlParams.get('date');
+    if (urlTour) {
+      const sel = document.getElementById('bf-tour');
+      if (sel) sel.value = urlTour;
     }
+    if (urlDate) {
+      const notes = document.getElementById('bf-notes');
+      if (notes) notes.value = `Interested in date: ${urlDate}`;
+    }
+
+    window.addEventListener('m999:prefill', (ev) => {
+      const d = ev.detail || {};
+      const selTour = document.getElementById('bf-tour');
+      const selFmt = document.getElementById('bf-format');
+      const guests = document.getElementById('bf-guests');
+      const notes = document.getElementById('bf-notes');
+      if (d.tour && selTour) selTour.value = d.tour;
+      if (d.format && selFmt) {
+        selFmt.value = d.format === 'Group' ? 'Group' : 'Private Guided';
+      }
+      if (d.guests && guests) guests.value = String(d.guests);
+      if (d.notes && notes) notes.value = d.notes;
+    });
+
+    const showMsg = (ok, html) => {
+      feedback.hidden = false;
+      feedback.className = `form-msg ${ok ? 'is-ok' : 'is-err'}`;
+      feedback.innerHTML = html;
+    };
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!feedback || !submitBtn) return;
-
       const fd = new FormData(form);
       const name = String(fd.get('name') || '').trim();
       const phone = String(fd.get('phone') || '').trim();
       const consent = document.getElementById('bf-consent');
 
       if (!name || !phone) {
-        feedback.hidden = false;
-        feedback.className = 'form-msg is-err';
-        feedback.textContent = 'Enter your name and WhatsApp or phone number.';
+        showMsg(false, 'Enter your name and WhatsApp or phone number.');
         return;
       }
       if (consent && !consent.checked) {
-        feedback.hidden = false;
-        feedback.className = 'form-msg is-err';
-        feedback.textContent = 'Please check the Privacy Policy box.';
+        showMsg(false, 'Confirm the Privacy Policy checkbox before sending.');
         return;
       }
 
@@ -177,18 +181,16 @@ const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to as
         tour: String(fd.get('tour') || ''),
         format: String(fd.get('format') || ''),
         date: String(fd.get('date') || ''),
-        guests: String(fd.get('guests') || '2'),
+        guests: Number(fd.get('guests') || 1),
         notes: String(fd.get('notes') || '').trim(),
         website: String(fd.get('website') || ''),
+        page: window.location.pathname,
         utm,
-        pageUrl: window.location.href,
       };
 
       submitBtn.disabled = true;
-      const labelSpan = submitBtn.querySelector('span');
-      if (labelSpan) labelSpan.textContent = 'Sending...';
-      const waSummary = `Tour Request: ${payload.tour} (${payload.format}) | Guests: ${payload.guests}${payload.date ? ` | Date: ${payload.date}` : ''} | Name: ${payload.name} | Phone: ${payload.phone}${payload.notes ? ` | Notes: ${payload.notes}` : ''}`;
-      const waHref = `${waBase}?text=${encodeURIComponent(waSummary)}`;
+      const waText = `Hello Mangystau Tour 999! Name: ${payload.name} | Route: ${payload.tour} (${payload.format}) | Date: ${payload.date || 'flexible'} | Travelers: ${payload.guests}${payload.notes ? ` | Note: ${payload.notes}` : ''}`;
+      const waHref = `${waBase}?text=${encodeURIComponent(waText)}`;
 
       try {
         const res = await fetch('/api/inquiry', {
@@ -196,19 +198,19 @@ const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to as
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         });
-        const data = await res.json().catch(() => ({}));
-        const ref = data.reference || 'MT999-REQ';
-        feedback.hidden = false;
-        feedback.className = 'form-msg is-ok';
-        feedback.innerHTML = `Request ${ref} received. Need an immediate reply? <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; color:#fff;">Send summary on WhatsApp →</a>`;
+        if (!res.ok) throw new Error('fallback');
+        showMsg(
+          true,
+          `Request received for <strong>${payload.name}</strong>. For faster seat confirmation, <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">continue on WhatsApp</a>.`,
+        );
         form.reset();
       } catch {
-        feedback.hidden = false;
-        feedback.className = 'form-msg is-ok';
-        feedback.innerHTML = `Summary ready. <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; color:#fff;">Send directly on WhatsApp →</a>`;
+        showMsg(
+          true,
+          `Inquiry ready. Send directly on <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp +7 700 90 999 86</a> with your details filled in.`,
+        );
       } finally {
         submitBtn.disabled = false;
-        if (labelSpan) labelSpan.textContent = 'Send request';
       }
     });
   })();

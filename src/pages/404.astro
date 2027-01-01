@@ -7,27 +7,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="The page you requested could not be found. Browse our 1 to 7-day Mangystau 4x4 tours and 2027 open group dates."
   canonicalPath="/404"
   noindex={true}
+  lightHeader={true}
 >
-  <section class="band" style="min-height: 70svh; display:flex; align-items:center; padding-top: 8rem;">
+  <section class="band band-chalk" style="min-height: 70svh; display:flex; align-items:center; padding-top: 8rem;">
     <div class="wrap">
-      <p class="muted" style="font-size: var(--t-sm); margin-bottom: 0.75rem;">404</p>
-      <h1 style="margin-bottom: 1.1rem;">Page not found</h1>
+      <span class="kicker">404</span>
+      <h1 style="margin-bottom: 1.1rem;">Page not <em>found</em></h1>
       <p class="muted" style="max-width: 48ch; margin-bottom: 2rem;">
         That link is outdated or moved. Open our 2027 routes or scheduled group departures below.
       </p>
-      <div style="display:flex; flex-wrap:wrap; gap: 0.75rem;">
-        <a href="/" class="bar-btn bar-btn-white bar-btn-inline">
-          <span>Home</span>
+      <div style="display:flex; flex-wrap:wrap; gap: 0.85rem;">
+        <a href="/" class="mag-btn mag-btn-ochre" data-magnetic>
+          <span>Back to home</span>
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
           </svg>
         </a>
-        <a href="/tours" class="bar-btn bar-btn-outline bar-btn-inline">
-          <span>All 7 tours</span>
-        </a>
-        <a href="/departures" class="bar-btn bar-btn-outline bar-btn-inline">
-          <span>2027 group dates</span>
-        </a>
+        <a href="/tours" class="mag-btn mag-btn-outline">All 7 tours</a>
+        <a href="/departures" class="mag-btn mag-btn-outline">2027 group dates</a>
       </div>
     </div>
   </section>

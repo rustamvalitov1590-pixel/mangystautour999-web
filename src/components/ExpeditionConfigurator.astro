@@ -57,11 +57,11 @@ import { SITE } from '../data/site';
     </div>
   </div>
 
-  <aside class="calc-white-box" data-reveal aria-live="polite">
+  <aside class="calc-receipt" data-reveal aria-live="polite">
     <div>
-      <span style="font-size: var(--t-xs); color: var(--dark-muted);">Estimated total (2027 direct rate)</span>
-      <div class="calc-big" id="rc-total" style="margin-top: 0.35rem;">$1,600</div>
-      <div id="rc-per" style="font-size: var(--t-xs); color: var(--dark-muted); margin-top: 0.3rem;">$800 per person · 2 guests</div>
+      <span style="font-size: var(--t-xs); font-weight: 600; color: var(--ochre); text-transform: uppercase; letter-spacing: 0.08em;">2027 Direct Estimate</span>
+      <div class="calc-big" id="rc-total" style="margin-top: 0.4rem;">$1,600</div>
+      <div id="rc-per" style="font-size: var(--t-xs); color: var(--ink-2); margin-top: 0.3rem;">$800 per person · 2 guests</div>
     </div>
 
     <div class="receipt-rows">
@@ -71,12 +71,12 @@ import { SITE } from '../data/site';
       <div class="receipt-row"><span>Sleeping</span><strong id="rc-yurt">Tent camps</strong></div>
     </div>
 
-    <p id="rc-note" style="font-size: var(--t-xs); color: var(--dark-muted); margin: 0;">
+    <p id="rc-note" style="font-size: var(--t-xs); color: var(--ink-2); margin: 0;">
       Covers 4x4 transport, tent camp gear, 3 meals a day and site entry tickets.
     </p>
 
-    <div style="display:grid; gap:0.55rem;">
-      <button type="button" class="bar-btn bar-btn-dark" id="rc-apply">
+    <div style="display:grid; gap:0.7rem;">
+      <button type="button" class="mag-btn mag-btn-ochre mag-btn-full" id="rc-apply" data-magnetic>
         <span>Put into consultation form</span>
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
@@ -87,7 +87,8 @@ import { SITE } from '../data/site';
         href={SITE.socials.whatsappBase}
         target="_blank"
         rel="noopener noreferrer"
-        style="font-size: var(--t-xs); color: var(--dark-ink); text-decoration: underline; text-underline-offset: 4px; justify-self: start; margin-top: 0.25rem;"
+        class="u-link"
+        style="justify-self: start;"
       >
         Send estimate on WhatsApp
       </a>

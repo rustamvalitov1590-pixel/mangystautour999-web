@@ -27,15 +27,15 @@ const mapPayload = LOCATIONS.map((l) => ({
       <div class="map-active-photo">
         <img id="gps-img" src={initial.image} alt={initial.alt} width="520" height="292" loading="lazy" />
       </div>
-      <div style="font-size: var(--t-xs); color: var(--ink-muted); margin-bottom: 0.3rem;" id="gps-meta">
+      <div style="font-size: var(--t-xs); font-weight: 600; color: var(--caspian); margin-bottom: 0.3rem;" id="gps-meta">
         {initial.distanceFromAktau} · {initial.coordinates}
       </div>
-      <h3 id="gps-name" style="font-size: 1.3rem; color: #fff; margin-bottom: 0.35rem;">{initial.name}</h3>
-      <p id="gps-desc" style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0.8rem;">
+      <h3 id="gps-name" style="font-size: 1.4rem; color: var(--ink); margin-bottom: 0.35rem;">{initial.name}</h3>
+      <p id="gps-desc" style="font-size: 0.85rem; color: var(--ink-2); margin-bottom: 0.85rem;">
         {initial.shortDesc}
       </p>
       <a id="gps-link" href={`/locations/${initial.slug}`} class="u-link">
-        Location guide
+        Read location guide
       </a>
     </div>
 
@@ -44,7 +44,7 @@ const mapPayload = LOCATIONS.map((l) => ({
         <li>
           <button type="button" class={`map-stop-btn ${idx === 0 ? 'is-active' : ''}`} data-gps-slug={loc.slug}>
             <span style="font-size: 0.88rem; font-weight: 500;">{loc.name}</span>
-            <span style="font-size: 0.74rem; opacity: 0.7;">{loc.distanceFromAktau.replace(' of Aktau', '')}</span>
+            <span style="font-size: 0.74rem; opacity: 0.78;">{loc.distanceFromAktau.replace(' of Aktau', '')}</span>
           </button>
         </li>
       ))}
@@ -106,14 +106,14 @@ const mapPayload = LOCATIONS.map((l) => ({
       [aktau.lat, aktau.lng],
     ].filter(Boolean) as [number, number][];
 
-    L.polyline(northTrack, { color: '#181818', weight: 2.5, dashArray: '6 6', opacity: 0.85 }).addTo(map);
-    L.polyline(southTrack, { color: '#555555', weight: 2.5, dashArray: '6 6', opacity: 0.78 }).addTo(map);
+    L.polyline(northTrack, { color: '#1e5b70', weight: 2.5, dashArray: '6 6', opacity: 0.9 }).addTo(map);
+    L.polyline(southTrack, { color: '#c8532a', weight: 2.5, dashArray: '6 6', opacity: 0.9 }).addTo(map);
 
     L.circleMarker([aktau.lat, aktau.lng], {
       radius: 8,
-      color: '#181818',
-      weight: 2.5,
-      fillColor: '#ffffff',
+      color: '#1e5b70',
+      weight: 3,
+      fillColor: '#fffdf9',
       fillOpacity: 1,
     })
       .bindTooltip('Aktau (Start / Airport)', { permanent: true, direction: 'left', offset: [-10, 0] })
@@ -136,8 +136,8 @@ const mapPayload = LOCATIONS.map((l) => ({
         const active = key === slug;
         m.setStyle({
           radius: active ? 9 : 6,
-          fillColor: active ? '#ffffff' : '#181818',
-          color: active ? '#181818' : '#ffffff',
+          fillColor: active ? '#c8532a' : '#1e5b70',
+          color: '#fffdf9',
           weight: active ? 3 : 2,
         });
         if (active) m.bringToFront();
@@ -158,9 +158,9 @@ const mapPayload = LOCATIONS.map((l) => ({
     locations.forEach((loc: any, i: number) => {
       const marker = L.circleMarker([loc.lat, loc.lng], {
         radius: i === 0 ? 9 : 6,
-        color: i === 0 ? '#181818' : '#ffffff',
+        color: '#fffdf9',
         weight: i === 0 ? 3 : 2,
-        fillColor: i === 0 ? '#ffffff' : '#181818',
+        fillColor: i === 0 ? '#c8532a' : '#1e5b70',
         fillOpacity: 1,
       })
         .bindTooltip(loc.name, { direction: 'top', offset: [0, -8] })

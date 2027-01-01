@@ -27,17 +27,20 @@ const breadcrumbSchema = {
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span>/</span><span>Tours</span>
       </nav>
-      <h1>2027 Mangystau tours</h1>
-      <p class="muted" style="margin-top: 0.75rem; max-width: 54ch; color: rgba(255,255,255,0.85);">
-        Seven 4x4 routes from Aktau, from single-day loops to the full 7-day circuit across Bozzhyra, Tuzbair and Karynzharyk.
+      <h1>2027 Mangystau <em>4x4 tours</em></h1>
+      <p style="margin-top: 0.75rem; max-width: 54ch; color: rgba(255,253,249,0.88);">
+        Seven routes departing Aktau, from single-day trips to the full 7-day expedition across Bozzhyra, Tuzbair and Karynzharyk.
       </p>
     </div>
   </section>
 
-  <section class="band">
+  <section class="band band-chalk">
     <div class="wrap">
-      <div class="split-head">
-        <h2>All 7 itineraries</h2>
+      <div class="ed-head">
+        <div>
+          <span class="kicker">2027 Collection</span>
+          <h2>All 7 itineraries</h2>
+        </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
           <div class="filter-row" style="margin:0;" role="group" aria-label="Filter tours" id="catalog-filters">
             <button type="button" class="f-btn" data-tf="all" aria-pressed="true">All 7</button>
@@ -52,7 +55,7 @@ const breadcrumbSchema = {
         </div>
       </div>
 
-      <div class="tours-two-col" id="catalog-grid">
+      <div class="routes-editorial is-asymmetric" id="catalog-grid">
         {TOURS.map((tour) => (
           <TourCard tour={tour} />
         ))}
@@ -60,41 +63,44 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <section class="band" style="border-top: 1px solid var(--line);">
+  <section class="band band-sand">
     <div class="wrap">
-      <div class="split-head" data-reveal>
-        <h2>2027 rate table</h2>
+      <div class="ed-head" data-reveal>
+        <div>
+          <span class="kicker kicker-caspian">Direct Operator Rates</span>
+          <h2>2027 price comparison</h2>
+        </div>
         <div>
           <p style="margin-bottom: 0.85rem;">Multi-day private fares cover the whole 4x4, Aktau airport transfers, tent camp, 3 meals a day and entry tickets.</p>
           <a href="/departures" class="u-link">See 61 open group dates</a>
         </div>
       </div>
 
-      <div style="overflow-x:auto; border-top: 1px solid var(--line-strong);" data-reveal>
+      <div style="overflow-x:auto; background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 0.5rem 1.25rem;" data-reveal>
         <table style="width:100%; border-collapse:collapse; text-align:left; font-size: var(--t-sm); min-width: 660px;">
           <thead>
-            <tr style="border-bottom: 1px solid var(--line-strong); color: var(--ink-muted);">
-              <th style="padding: 1rem 0; font-weight:400;">Route</th>
-              <th style="padding: 1rem; font-weight:400;">Open group / person</th>
-              <th style="padding: 1rem; font-weight:400;">Private 1–3 + English guide</th>
-              <th style="padding: 1rem; font-weight:400;">Private 1–3 (driver only)</th>
-              <th style="padding: 1rem; font-weight:400;">Private 4 (driver only)</th>
+            <tr style="border-bottom: 1px solid var(--line-strong); color: var(--ink-3); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.06em;">
+              <th style="padding: 1rem 0; font-weight:600;">Route</th>
+              <th style="padding: 1rem; font-weight:600;">Open group / person</th>
+              <th style="padding: 1rem; font-weight:600;">Private 1–3 + English guide</th>
+              <th style="padding: 1rem; font-weight:600;">Private 1–3 (driver only)</th>
+              <th style="padding: 1rem; font-weight:600;">Private 4 (driver only)</th>
             </tr>
           </thead>
           <tbody>
             {TOURS.map((t) => (
               <tr style="border-bottom: 1px solid var(--line);">
-                <td style="padding: 1rem 0;">
-                  <a href={`/tours/${t.slug}`} style="text-decoration: underline; text-underline-offset: 4px;">{t.shortTitle}</a>
+                <td style="padding: 1rem 0; font-family: var(--font-serif); font-size: 1.12rem;">
+                  <a href={`/tours/${t.slug}`} style="color: var(--ink); text-decoration: underline; text-underline-offset: 4px;">{t.shortTitle}</a>
                 </td>
-                <td style="padding: 1rem;">
+                <td style="padding: 1rem; font-weight: 500;">
                   {t.pricing.groupPerPerson ? (
                     <span data-usd={t.pricing.groupPerPerson}>${t.pricing.groupPerPerson.toLocaleString('en-US')}</span>
                   ) : (
                     <span class="muted">Private only</span>
                   )}
                 </td>
-                <td style="padding: 1rem;">
+                <td style="padding: 1rem; font-weight: 500;">
                   <span data-usd={t.pricing.privateGuided3}>${t.pricing.privateGuided3.toLocaleString('en-US')}</span>
                 </td>
                 <td style="padding: 1rem;">
@@ -121,15 +127,19 @@ const breadcrumbSchema = {
 <script is:inline>
   (() => {
     const bar = document.getElementById('catalog-filters');
-    const cards = document.querySelectorAll('#catalog-grid .tour-dark-card');
-    bar?.querySelectorAll('[data-tf]').forEach((btn) => {
+    const grid = document.getElementById('catalog-grid');
+    if (!bar || !grid) return;
+    const cards = grid.querySelectorAll('[data-tour-card]');
+    bar.querySelectorAll('[data-tf]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.getAttribute('data-tf') || 'all';
         bar.querySelectorAll('[data-tf]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
         btn.setAttribute('aria-pressed', 'true');
+        grid.classList.toggle('is-asymmetric', mode === 'all');
         cards.forEach((c) => {
-          const formats = c.getAttribute('data-tour-formats') || '';
-          c.classList.toggle('is-hidden', mode !== 'all' && !formats.includes(mode));
+          const hasGroup = c.getAttribute('data-has-group') === 'true';
+          const show = mode === 'all' || (mode === 'group' ? hasGroup : !hasGroup);
+          c.classList.toggle('is-hidden', !show);
         });
       });
     });

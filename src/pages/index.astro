@@ -1,14 +1,95 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TourCard from '../components/TourCard.astro';
-import MangystauMap from '../components/MangystauMap.astro';
 import DeparturesTable from '../components/DeparturesTable.astro';
+import MangystauMap from '../components/MangystauMap.astro';
 import ExpeditionConfigurator from '../components/ExpeditionConfigurator.astro';
 import BookingSection from '../components/BookingSection.astro';
 import { TOURS } from '../data/tours';
 import { LOCATIONS } from '../data/locations';
 import { TEAM } from '../data/team';
+import { REVIEWS } from '../data/reviews';
 import { FAQ_ITEMS } from '../data/faq';
+import { SITE } from '../data/site';
+
+const heroChapters = [
+  {
+    num: '01',
+    name: 'Bozzhyra',
+    caption: 'White chalk fangs along the Ustyurt Plateau rim · 290 km from Aktau',
+    img: '/images/hero/bozzhyra-hero.webp',
+    alt: 'White limestone fangs and desert escarpment of Bozzhyra in Mangystau',
+  },
+  {
+    num: '02',
+    name: 'Kyzylkup',
+    caption: 'Layered red ochre and white chalk hills · 245 km east of Aktau',
+    img: '/images/locations/kyzylkup.webp',
+    alt: 'Layered red ochre and chalk hills of Kyzylkup canyon in Mangystau',
+  },
+  {
+    num: '03',
+    name: 'Tuzbair',
+    caption: 'Salt flat mirror beneath an ancient chalk wall · 260 km from Aktau',
+    img: '/images/locations/tuzbair.webp',
+    alt: 'Salt basin and chalk cliffs at Tuzbair in Mangystau',
+  },
+  {
+    num: '04',
+    name: 'Airakty',
+    caption: 'Valley of limestone castles and wind-carved towers · 175 km from Aktau',
+    img: '/images/locations/airakty.webp',
+    alt: 'Limestone spires of Airakty Valley of Castles in western Kazakhstan',
+  },
+];
+
+const journeyStops = [
+  {
+    step: '01 · Departure',
+    km: '0 km · Aktau',
+    title: 'Caspian coast & 4x4 dispatch',
+    text: 'Morning pickup from your Aktau hotel or airport. Soft bags loaded into our own air-conditioned 4x4s; extra suitcases stay safe at our office.',
+    img: '/images/fleet/desert-suv.webp',
+    alt: '4x4 expedition SUV parked on the Mangystau steppe',
+    href: '/about',
+  },
+  {
+    step: '02 · Steppe floor',
+    km: '110 km · Torysh',
+    title: 'Valley of Stone Spheres',
+    text: 'Hundreds of sedimentary concretions up to four meters across scattered across the open steppe from the ancient Tethys Ocean.',
+    img: '/images/locations/torysh.webp',
+    alt: 'Giant stone spheres in Torysh Valley, Mangystau',
+    href: '/locations/torysh',
+  },
+  {
+    step: '03 · Castles',
+    km: '175 km · Airakty',
+    title: 'Airakty & Sherkala ridges',
+    text: 'Chalk spires rising out of the desert plain, followed by an overnight tent camp or optional traditional yurt at Kogez ethnic village.',
+    img: '/images/locations/airakty.webp',
+    alt: 'Airakty chalk formations in Mangystau',
+    href: '/locations/airakty',
+  },
+  {
+    step: '04 · Salt mirror',
+    km: '260 km · Tuzbair',
+    title: 'Tuzbair Salt Basin',
+    text: 'Wide crystalline salt crust framed by a natural stone arch and sweeping white cliffs that glow pale blue after spring rain.',
+    img: '/images/locations/tuzbair.webp',
+    alt: 'Tuzbair salt flat and escarpment',
+    href: '/locations/tuzbair',
+  },
+  {
+    step: '05 · Ustyurt rim',
+    km: '290 km · Bozzhyra',
+    title: 'Bozzhyra Fangs at dawn',
+    text: 'Two towering limestone monoliths guarding the edge of the Ustyurt Plateau. Camp beside the rim for golden sunset and sunrise light.',
+    img: '/images/locations/bozzhyra-fangs.webp',
+    alt: 'Bozzhyra Fangs monoliths at sunrise',
+    href: '/locations/bozzhyra',
+  },
+];
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -16,212 +97,193 @@ const faqSchema = {
   mainEntity: FAQ_ITEMS.map((item) => ({
     '@type': 'Question',
     name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
   })),
 };
-
-const stripItems = [
-  { img: '/images/locations/bozzhyra.webp', caption: 'Camp directly below the 250 m white chalk spires of Bozzhyra', href: '/locations/bozzhyra' },
-  { img: '/images/locations/tuzbair.webp', caption: 'Drive onto the lower salt crust and white cliffs of Tuzbair', href: '/locations/tuzbair' },
-  { img: '/images/locations/torysh.webp', caption: 'Walk among four-meter stone spheres across the Torysh steppe', href: '/locations/torysh' },
-  { img: '/images/locations/airakty.webp', caption: 'Sunset light over the chalk towers and petroglyphs of Airakty', href: '/locations/airakty' },
-  { img: '/images/locations/kyzylkup.webp', caption: 'Red iron-clay and white chalk strata of Kyzylkup', href: '/locations/kyzylkup' },
-  { img: '/images/locations/tuyesu.webp', caption: 'Thirty kilometers of open sand ridges at Tuyesu Dunes', href: '/locations/tuyesu' },
-  { img: '/images/locations/shakpak-ata.webp', caption: '10th-century rock-cut halls of Shakpak-Ata underground mosque', href: '/locations/shakpak-ata' },
-  { img: '/images/locations/ybykty-sai.webp', caption: 'Narrow honeycomb limestone walls inside Ybykty-Sai Gorge', href: '/locations/ybykty-sai' },
-];
 ---
 
 <BaseLayout
-  title="Mangystau 4x4 Jeep Tours from Aktau (2027) | Mangystau Tour 999"
-  description="Local 4x4 operator in Aktau running 1 to 7-day private and open-group tours to Bozzhyra, Tuzbair, Torysh, Airakty and Karynzharyk. Own SUVs, desert camp and 3 meals a day."
+  title="Mangystau 4x4 Tours from Aktau (2027) | Bozzhyra & Ustyurt | Mangystau Tour 999"
+  description="Local 4x4 tour operator in Aktau running 1 to 7-day private and open-group desert tours across Mangystau, Kazakhstan. Bozzhyra, Tuzbair, Torysh, Airakty and 61 scheduled 2027 dates."
   canonicalPath="/"
   schema={faqSchema}
 >
-  <!-- 1. HERO — Full-bleed calm landscape, 4 clean elements max -->
-  <section class="hero">
-    <div class="hero-bg">
-      <img
-        src="/images/hero/bozzhyra-hero.webp"
-        alt="White chalk cliffs and twin Fangs of Bozzhyra on the Ustyurt Plateau in Mangystau, Kazakhstan"
-        width="1600"
-        height="899"
-        fetchpriority="high"
-      />
-      <video autoplay muted loop playsinline preload="none" poster="/images/hero/bozzhyra-hero.webp" aria-hidden="true">
-        <source src="/video/mangystau-hero.mp4" type="video/mp4" />
-      </video>
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-
-    <div class="wrap hero-inner">
-      <div class="hero-headline-zone">
-        <h1>4x4 expeditions across Mangystau from Aktau</h1>
-      </div>
-
-      <div class="hero-bottom">
-        <p class="hero-sub">
-          Private and open-group jeep tours to Bozzhyra, Tuzbair, Torysh and Karynzharyk. Local Aktau drivers, own 4x4 vehicles and desert camps since 2021.
-        </p>
-
-        <a href="/tours/3-day" class="next-tour-card">
-          <div class="next-tour-thumb">
-            <img src="/images/tours/3-day.webp" alt="3-Day Bozzhyra Express 4x4 tour" width="260" height="260" />
-          </div>
-          <div class="next-tour-info">
-            <div>
-              <div class="next-tour-top">
-                <span>Next group tour</span>
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
-                </svg>
-              </div>
-              <strong>3-Day Bozzhyra Express</strong>
-              <p>15 – 17 Mar 2027 · <span data-usd="480">$480</span> / person · Torysh, Airakty &amp; Bozzhyra</p>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. DOCUMENTARY PHOTO MARQUEE -->
-  <section class="reel-band">
-    <div class="wrap reel-head">
-      <h2 style="font-size: var(--t-lg); color: var(--ink-muted); font-weight: 400;">
-        Across the Ustyurt Plateau and Caspian coast
-      </h2>
-      <div class="reel-arrows">
-        <button type="button" class="reel-arrow" id="strip-prev" aria-label="Scroll photos left">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M16 10H4m0 0 4.5-4.5M4 10l4.5 4.5" stroke="currentColor" stroke-width="1.6" />
-          </svg>
-        </button>
-        <button type="button" class="reel-arrow" id="strip-next" aria-label="Scroll photos right">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="photo-strip" id="doc-strip">
-      {stripItems.map((item) => (
-        <a href={item.href} class="strip-tile">
-          <img src={item.img} alt={item.caption} width="600" height="600" loading="lazy" decoding="async" />
-          <div class="strip-cap">
-            <span>{item.caption}</span>
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="flex-shrink:0; color:#fff;" aria-hidden="true">
-              <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
-            </svg>
-          </div>
-        </a>
+  <!-- ACT 1: CLEAN 4-SCENE INTERACTIVE AWWWARDS HERO -->
+  <section class="hero-stage" id="hero-stage" aria-label="Mangystau 4x4 expeditions showcase">
+    <div class="hero-slides" aria-hidden="true">
+      {heroChapters.map((ch, idx) => (
+        <div class={`hero-slide ${idx === 0 ? 'is-active' : ''}`} data-hero-slide={idx}>
+          <img
+            src={ch.img}
+            alt={ch.alt}
+            width="1440"
+            height="960"
+            fetchpriority={idx === 0 ? 'high' : undefined}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+          />
+        </div>
       ))}
     </div>
-  </section>
+    <div class="hero-vignette" aria-hidden="true"></div>
 
-  <!-- 3. TWO STACKED WHITE SPLIT FORMAT CARDS (Private vs Open Group) -->
-  <section class="band" id="formats">
     <div class="wrap">
-      <div class="split-head" data-reveal>
-        <h2>Tours</h2>
-        <p>
-          We run every trip directly from our base in Aktau without outside agencies. Choose a private 4x4 on your own dates or join a scheduled 2027 open group to split vehicle costs.
-        </p>
-      </div>
-
-      <div class="format-stack">
-        <article class="white-split-card" data-reveal>
-          <div class="white-split-photo">
-            <img
-              src="/images/fleet/guides-suvs.webp"
-              alt="Mangystau Tour 999 local drivers beside two white 4x4 vehicles"
-              width="800"
-              height="600"
-              loading="lazy"
-            />
-          </div>
-          <div class="white-split-body">
-            <div>
-              <h3>Private 4x4</h3>
-              <ul class="clean-bullets">
-                <li>1 to 7-day routes departing any day from Aktau</li>
-                <li>Exclusive air-conditioned 4x4 for 1 to 4 guests</li>
-                <li>Choose driver-only ($420/day) or English-speaking guide ($480/day)</li>
-                <li>Optional traditional yurt night at Kogez ethnic village (+$30/person)</li>
-                <li>1-day private trips across 6 routes from $360 per vehicle</li>
-              </ul>
-            </div>
-            <a href="/tours" class="bar-btn bar-btn-dark">
-              <span>View all 7 routes</span>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Across the white cliffs of <em>Mangystau</em></h1>
+          <p>
+            Direct 4x4 expeditions from Aktau to Bozzhyra, Tuzbair, Torysh and Karynzharyk. Local drivers, own vehicles and autonomous desert camps since 2021.
+          </p>
+          <div class="hero-actions">
+            <a href="#routes" class="mag-btn mag-btn-ochre" data-magnetic>
+              <span>Explore 2027 routes</span>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
               </svg>
             </a>
+            <a href="#planner" class="u-link u-link-light">61 group dates from $480</a>
           </div>
-        </article>
+        </div>
 
-        <article class="white-split-card" data-reveal>
-          <div class="white-split-photo">
+        <div class="hero-chapters" aria-label="Switch Mangystau hero landscapes">
+          <div class="chapter-meta">
+            <strong id="hero-chapter-title">{heroChapters[0].name}</strong>
+            <span id="hero-chapter-caption">{heroChapters[0].caption}</span>
+          </div>
+          <div class="chapter-tabs" role="tablist" aria-label="Mangystau landscapes">
+            {heroChapters.map((ch, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class={`chapter-btn ${idx === 0 ? 'is-active' : ''}`}
+                data-chapter-btn={idx}
+                data-chapter-title={ch.name}
+                data-chapter-caption={ch.caption}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+              >
+                <span>{ch.num} {ch.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 2: EDITORIAL MANIFESTO & ASYMMETRIC PARALLAX COLLAGE -->
+  <section class="band band-chalk">
+    <div class="wrap">
+      <div class="manifesto-grid">
+        <div data-reveal>
+          <span class="kicker">Aktau Direct Operator</span>
+          <p class="manifesto-lead">
+            Not an agency marketplace. Seven local residents, our own <em>4x4 fleet</em> and quiet camps along the ancient seabed.
+          </p>
+          <p class="muted" style="max-width: 48ch;">
+            When you message Mangystau Tour 999, you speak directly with the Aktau crew who maintain the vehicles in-house, cook fresh meals over camp burners and know every chalk track from Karatau to Karynzharyk.
+          </p>
+          <div style="margin-top: 1.5rem;">
+            <a href="/about" class="u-link">Meet our Aktau team &amp; 4x4 fleet</a>
+          </div>
+
+          <div class="proof-trio">
+            <div class="proof-stat">
+              <strong>2015</strong>
+              <span>Guiding routes across Mangystau</span>
+            </div>
+            <div class="proof-stat">
+              <strong>61</strong>
+              <span>Open group departures in 2027</span>
+            </div>
+            <div class="proof-stat">
+              <strong>4.8 / 5</strong>
+              <span>Verified rating on Google &amp; 2GIS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="collage-grid" data-reveal>
+          <div class="collage-tall scroll-img-zoom">
             <img
-              src="/images/fleet/night-camp.webp"
-              alt="Evening 4x4 expedition camp in the Mangystau desert"
-              width="800"
-              height="600"
+              src="/images/fleet/camp-convoy.webp"
+              alt="4x4 convoy parked along chalk ridge in Mangystau"
+              width="600"
+              height="900"
               loading="lazy"
             />
           </div>
-          <div class="white-split-body">
-            <div>
-              <h3>Open Group 2027</h3>
-              <ul class="clean-bullets">
-                <li>61 scheduled departures from March to November 2027</li>
-                <li>3-day ($480), 5-day ($800) and 7-day ($1,120) per person</li>
-                <li>3 to 4 travelers per 4x4 with individual tents and 3 meals a day</li>
-                <li>Ideal for solo travelers and pairs sharing vehicle expenses</li>
-                <li>English-speaking guide included for groups over 6 guests</li>
-              </ul>
+          <div class="collage-stack scroll-parallax-col">
+            <div class="collage-wide scroll-img-zoom">
+              <img
+                src="/images/fleet/night-camp.webp"
+                alt="Evening camp beside 4x4 vehicles in Mangystau desert"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
             </div>
-            <a href="/departures" class="bar-btn bar-btn-dark">
-              <span>Open 2027 group calendar</span>
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
-              </svg>
-            </a>
+            <div class="collage-note">
+              <strong>Everything packed for the steppe</strong>
+              Single or double tents, self-inflating mats, freshly washed sleeping bags, chairs, shade awning, toilet tent and 3 hot meals daily.
+            </div>
           </div>
-        </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. FULL-BLEED INTERSTITIAL 1 -->
-  <section class="interstitial" data-reveal>
-    <img src="/images/locations/tuzbair.webp" alt="White chalk escarpment and salt flat at Tuzbair in Mangystau" width="1400" height="900" loading="lazy" />
-    <div class="wrap">
-      <div class="interstitial-copy">
-        <h2>Custom routes for photography, families and multi-car groups</h2>
-        <p>
-          Need sunrise timing at Bozzhyra, 220 V charging for camera gear, vegetarian meals or several 4x4 vehicles traveling together? Our Aktau dispatch team builds custom schedules directly.
-        </p>
-        <a href="#book" class="u-link">Get a consultation</a>
+  <!-- ACT 3: STICKY HORIZONTAL EXPEDITION STORY (DESKTOP STICKY / MOBILE SWIPE) -->
+  <section class="journey-section" id="journey-story" data-sticky-enabled="true" aria-label="Route story from Aktau to Bozzhyra">
+    <div class="journey-sticky">
+      <div class="wrap">
+        <div class="journey-top">
+          <div>
+            <span class="kicker kicker-caspian">Expedition Arc</span>
+            <h2>From the Caspian Sea to the <em>Ustyurt rim</em></h2>
+          </div>
+          <div class="journey-progress-wrap">
+            <span style="font-size: var(--t-xs); font-weight: 600; color: var(--ink-2);" id="journey-step-label">01 / 05</span>
+            <div class="journey-progress-track">
+              <div class="journey-progress-fill" id="journey-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-viewport" id="journey-viewport">
+        <div class="journey-track" id="journey-track">
+          {journeyStops.map((stop) => (
+            <a href={stop.href} class="journey-card">
+              <div class="journey-card-photo">
+                <img src={stop.img} alt={stop.alt} width="760" height="540" loading="lazy" />
+                <span class="journey-km">{stop.km}</span>
+              </div>
+              <div class="journey-card-meta">
+                <span>{stop.step}</span>
+                <span>Read stop →</span>
+              </div>
+              <h3>{stop.title}</h3>
+              <p>{stop.text}</p>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. POPULAR TOURS (2-Column Dark Cards Directly on #181818) -->
-  <section class="band" id="tours">
+  <!-- ACT 4: ASYMMETRIC MAGAZINE ROUTES SHOWCASE -->
+  <section class="band band-chalk" id="routes">
     <div class="wrap">
-      <div class="split-head" data-reveal>
-        <h2>Popular tours</h2>
+      <div class="ed-head" data-reveal>
+        <div>
+          <span class="kicker">2027 Routes</span>
+          <h2>Seven itineraries from <em>one to seven days</em></h2>
+        </div>
         <div style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start;">
           <p style="margin:0;">
-            Every multi-day trip includes 4x4 transport, Aktau airport pickup, individual tents, self-inflating mattresses, clean sleeping bags, 3 meals a day and entry tickets.
+            Every multi-day trip includes 4x4 transport, Aktau pickup, individual camping gear, 3 meals daily and site entry tickets.
           </p>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
-            <span class="muted" style="font-size: var(--t-xs);">Display currency:</span>
+            <span style="font-size: var(--t-xs); font-weight: 600; color: var(--ink-3);">Currency:</span>
             <div class="cur-switch" role="group" aria-label="Display currency">
               <button type="button" data-currency="USD" aria-pressed="true">USD $</button>
               <button type="button" data-currency="EUR" aria-pressed="false">EUR €</button>
@@ -239,7 +301,7 @@ const stripItems = [
         <button type="button" class="f-btn" data-tf="long" aria-pressed="false">4–7 days</button>
       </div>
 
-      <div class="tours-two-col" id="home-tours-grid">
+      <div class="routes-editorial is-asymmetric" id="home-tours-grid">
         {TOURS.map((tour) => (
           <TourCard tour={tour} />
         ))}
@@ -247,13 +309,120 @@ const stripItems = [
     </div>
   </section>
 
-  <!-- 6. PLANNING TOOLS (Clean Monochrome Tabs: 2027 Dates / GPS Map / Price Calculator) -->
-  <section class="band" id="planner" style="border-top: 1px solid var(--line);">
+  <!-- ACT 5: INTERACTIVE HOVER-REVEAL LANDMARK ATLAS (AWWWARDS SIGNATURE) -->
+  <section class="band band-sand" id="places">
     <div class="wrap">
-      <div class="split-head" data-reveal>
-        <h2>Dates, route map &amp; cost</h2>
+      <div class="ed-head" data-reveal>
+        <div>
+          <span class="kicker kicker-caspian">Field Atlas</span>
+          <h2>Twelve landmarks across the <em>peninsula</em></h2>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start;">
+          <p style="margin:0;">
+            Hover any stop on desktop for a live photograph preview, or open its field guide for road access, best months and routes stopping there.
+          </p>
+          <a href="/locations" class="u-link">Open full map &amp; directory</a>
+        </div>
+      </div>
+
+      <div class="atlas-list" id="atlas-hover-list">
+        {LOCATIONS.map((loc, i) => (
+          <a
+            href={`/locations/${loc.slug}`}
+            class="atlas-row"
+            data-atlas-img={loc.image}
+            data-atlas-alt={loc.alt}
+          >
+            <img class="atlas-thumb-mobile" src={loc.image} alt={loc.alt} width="128" height="96" loading="lazy" />
+            <span class="atlas-idx">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <span class="atlas-name">{loc.name}</span>
+              <span class="atlas-sub">{loc.subtitle}</span>
+            </div>
+            <span class="atlas-region">{loc.region}</span>
+            <span class="atlas-dist">{loc.distanceFromAktau.replace(' of Aktau', '')}</span>
+            <span class="atlas-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="atlas-preview-float" id="atlas-preview-float" aria-hidden="true">
+      <img id="atlas-preview-img" src={LOCATIONS[0].image} alt="" width="310" height="232" />
+    </div>
+  </section>
+
+  <!-- ACT 6: PRIVATE 4X4 VS OPEN GROUP 2027 (CHALK & CASPIAN DOSSIER) -->
+  <section class="band band-chalk">
+    <div class="wrap">
+      <div class="ed-head" data-reveal>
+        <div>
+          <span class="kicker">Two Ways to Travel</span>
+          <h2>Your own 4x4 or a <em>scheduled crew</em></h2>
+        </div>
         <p>
-          Check our 61 scheduled 2027 open group departures, inspect exact GPS coordinates across Mangystau, or estimate private vs. group pricing in your preferred currency.
+          Every departure runs with the same local drivers, vehicles and desert camp setup. Choose private pacing for photography and families, or share costs on 61 open dates.
+        </p>
+      </div>
+
+      <div class="formats-duo">
+        <article class="dossier-card dossier-chalk" data-reveal>
+          <div>
+            <div class="dossier-photo scroll-img-zoom">
+              <img src="/images/fleet/desert-suv.webp" alt="Private 4x4 vehicle crossing Mangystau steppe" width="800" height="450" loading="lazy" />
+            </div>
+            <span class="kicker" style="margin-bottom:0.5rem;">Any date · 1 to 4 guests</span>
+            <h3>Private 4x4 Expedition</h3>
+            <ul class="clean-bullets">
+              <li>1 to 7-day routes departing any morning from Aktau</li>
+              <li>Driver-only (<span data-usd="420">$420</span>/day) or with English guide (<span data-usd="480">$480</span>/day)</li>
+              <li>Optional traditional yurt night at Kogez ethnic village (+<span data-usd="30">$30</span>/person)</li>
+              <li>1-day private routes across 6 landscapes from <span data-usd="360">$360</span> per car</li>
+            </ul>
+          </div>
+          <a href="/tours" class="mag-btn mag-btn-ink mag-btn-full" data-magnetic>
+            <span>Browse private routes</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </a>
+        </article>
+
+        <article class="dossier-card dossier-caspian" data-reveal>
+          <div>
+            <div class="dossier-photo scroll-img-zoom">
+              <img src="/images/fleet/night-camp.webp" alt="Open group desert camp in Mangystau" width="800" height="450" loading="lazy" />
+            </div>
+            <span class="kicker kicker-light" style="margin-bottom:0.5rem;">March – November 2027</span>
+            <h3>Open Group Departures</h3>
+            <ul class="clean-bullets">
+              <li>61 fixed dates across 3-day (<span data-usd="480">$480</span>), 5-day (<span data-usd="800">$800</span>) and 7-day (<span data-usd="1120">$1,120</span>) loops</li>
+              <li>Maximum 3 to 4 guests per 4x4 so everyone has a window seat</li>
+              <li>Individual tents, sleeping gear and 3 freshly cooked meals every day</li>
+              <li>English-speaking guide included free for groups over 6 guests</li>
+            </ul>
+          </div>
+          <a href="/departures" class="mag-btn mag-btn-paper mag-btn-full" data-magnetic>
+            <span>View all 61 dates</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 7: LIVE PLANNING STUDIO (2027 DATES / GPS MAP / COST CALCULATOR) -->
+  <section class="band band-sand" id="planner">
+    <div class="wrap">
+      <div class="ed-head" data-reveal>
+        <div>
+          <span class="kicker kicker-caspian">Trip Planner</span>
+          <h2>Dates, GPS map &amp; <em>instant estimate</em></h2>
+        </div>
+        <p>
+          Filter all 61 scheduled 2027 group dates, explore real coordinates on road or satellite layers, or calculate private vs. group rates directly.
         </p>
       </div>
 
@@ -264,7 +433,7 @@ const stripItems = [
       </div>
 
       <div data-ppanel="dates">
-        <DeparturesTable limit={10} compact={true} />
+        <DeparturesTable limit={8} compact={true} />
       </div>
 
       <div data-ppanel="map" hidden>
@@ -277,57 +446,96 @@ const stripItems = [
     </div>
   </section>
 
-  <!-- 7. TEAM (2-Column White Bio Cards — kamchatkasnowteam.ru Pattern) -->
-  <section class="band" id="team" style="border-top: 1px solid var(--line);">
+  <!-- ACT 8: EDITORIAL CREW & VERIFIED VOICES -->
+  <section class="band band-chalk" id="team">
     <div class="wrap">
-      <div class="split-head" data-reveal>
-        <h2>Team</h2>
+      <div class="ed-head" data-reveal>
         <div>
-          <p style="margin-bottom: 1rem;">
-            Seven local residents from Aktau and Mangystau: drivers, our in-house 4x4 mechanic, camp cooks and regional guides. Bauyrzhan has been leading desert routes since 2015.
+          <span class="kicker">People Behind the Wheel</span>
+          <h2>Our Aktau drivers, <em>mechanic &amp; cooks</em></h2>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start;">
+          <p style="margin:0;">
+            Seven locals born and raised in Mangystau. Bauyrzhan has guided desert routes since 2015, and our mechanic checks every 4x4 between trips.
           </p>
           <a href="/about" class="u-link">Meet all 7 team members</a>
         </div>
       </div>
 
-      <div class="team-two-col">
+      <div class="team-editorial is-four">
         {TEAM.slice(0, 4).map((m) => (
-          <article class="team-white-card" data-reveal>
-            <div class="team-white-photo">
-              <img src={m.photo} alt={`${m.name} - ${m.role}`} width="640" height="544" loading="lazy" />
+          <article class="team-card" data-reveal>
+            <div class="team-photo">
+              <img src={m.photo} alt={`${m.name}, ${m.role}`} width="550" height="590" loading="lazy" />
             </div>
-            <div class="team-white-body">
+            <div class="team-body">
               <h3>{m.name}</h3>
-              <div class="team-white-role">{m.role} · {m.experience}</div>
+              <div class="team-role">{m.role} · {m.experience}</div>
               <p>{m.bio}</p>
-              <p style="color: var(--dark-muted); font-size: var(--t-xs); margin-top: 0.6rem;">Languages: {m.languages}</p>
             </div>
           </article>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- 8. FULL-BLEED INTERSTITIAL 2 (Camp & Reviews) -->
-  <section class="interstitial" data-reveal>
-    <img src="/images/locations/airakty.webp" alt="Chalk towers of Airakty Valley of Castles at dusk" width="1200" height="670" loading="lazy" />
-    <div class="wrap">
-      <div class="interstitial-copy">
-        <h2>Hot camp food, clean gear and 4.8★ guest reviews</h2>
-        <p>
-          Rated 4.8 out of 5 across 30+ verified reviews on Google Maps and 2GIS. Every multi-day trip includes three freshly cooked meals a day, bottled water, moka-pot coffee and laundered sleeping bags.
-        </p>
-        <a href="/reviews" class="u-link">Read guest reviews</a>
+      <div style="margin-top: clamp(3.5rem, 6vw, 5.5rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line);">
+        <div class="ed-head" style="margin-bottom: 2rem;" data-reveal>
+          <div>
+            <span class="kicker kicker-caspian">4.8 / 5 Rating</span>
+            <h2>Notes from recent <em>travelers</em></h2>
+          </div>
+          <div style="justify-self: start;">
+            <a href="/reviews" class="u-link">Read all verified reviews</a>
+          </div>
+        </div>
+
+        <div class="quotes-grid">
+          {REVIEWS.slice(0, 3).map((r) => (
+            <article class="quote-box" data-reveal>
+              <div style="display:flex; justify-content:space-between; font-size: var(--t-xs); color: var(--ochre); font-weight: 600;">
+                <span>5.0 / 5</span>
+                <span style="color: var(--ink-3); font-weight: 400;">{r.date}</span>
+              </div>
+              <blockquote>“{r.text}”</blockquote>
+              <div style="padding-top: 0.75rem; border-top: 1px solid var(--line);">
+                <strong style="display:block; font-size: var(--t-sm); color: var(--ink);">{r.author}</strong>
+                <span style="font-size: var(--t-xs); color: var(--ink-3);">{r.tour}</span>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 9. FAQ (Hairline Accordion + White Square + / × Buttons) -->
-  <section class="band" id="faq">
+  <!-- ACT 9: FULL-BLEED CUSTOM TRIPS INTERSTITIAL -->
+  <section class="interstitial" data-reveal>
+    <img src="/images/locations/tuzbair.webp" alt="Tuzbair chalk ridge and salt flat panorama" width="1400" height="900" loading="lazy" />
     <div class="wrap">
-      <div class="split-head" data-reveal>
-        <h2>Frequent questions</h2>
-        <p>Luggage limits, weather on the Ustyurt Plateau, meals, yurts and payment details.</p>
+      <div class="interstitial-copy">
+        <span class="kicker kicker-light">Tailored Expeditions</span>
+        <h2>Photography schedules, multi-car groups &amp; <em>sunrise camps</em></h2>
+        <p>
+          Need golden-hour timing at Bozzhyra, 220 V inverter charging for camera batteries, vegetarian menus or a private convoy? Our Aktau dispatch team builds custom itineraries directly.
+        </p>
+        <a href="#book" class="mag-btn mag-btn-paper" data-magnetic>
+          <span>Request a custom route</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 10: HAIRLINE FAQ -->
+  <section class="band band-sand" id="faq">
+    <div class="wrap">
+      <div class="ed-head" data-reveal>
+        <div>
+          <span class="kicker">Before You Fly</span>
+          <h2>Practical <em>questions</em></h2>
+        </div>
+        <p>Direct answers on Aktau airport pickup, luggage storage, weather seasons, camp hygiene and solo bookings.</p>
       </div>
 
       <div class="faq-list" data-reveal>
@@ -343,56 +551,194 @@ const stripItems = [
     </div>
   </section>
 
-  <!-- 10. 50/50 FULL-BLEED PHOTO + UNDERLINE CONSULTATION FORM -->
+  <!-- ACT 11: 50/50 EDITORIAL CONSULTATION SPLIT -->
   <BookingSection />
 </BaseLayout>
 
 <script is:inline>
   (() => {
-    // Documentary photo strip controls
-    const strip = document.getElementById('doc-strip');
-    document.getElementById('strip-prev')?.addEventListener('click', () => strip?.scrollBy({ left: -340, behavior: 'smooth' }));
-    document.getElementById('strip-next')?.addEventListener('click', () => strip?.scrollBy({ left: 340, behavior: 'smooth' }));
+    // 1. 4-Chapter Interactive Hero Crossfade
+    const slides = document.querySelectorAll('[data-hero-slide]');
+    const chBtns = document.querySelectorAll('[data-chapter-btn]');
+    const chTitle = document.getElementById('hero-chapter-title');
+    const chCap = document.getElementById('hero-chapter-caption');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeChapter = 0;
+    let timer = null;
 
-    // Tours filter
-    const bar = document.getElementById('home-tour-filters');
-    const cards = document.querySelectorAll('#home-tours-grid .tour-dark-card');
-    bar?.querySelectorAll('[data-tf]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mode = btn.getAttribute('data-tf') || 'all';
-        bar.querySelectorAll('[data-tf]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-        btn.setAttribute('aria-pressed', 'true');
-        cards.forEach((c) => {
-          const fmts = c.getAttribute('data-tour-formats') || '';
-          const days = Number(c.getAttribute('data-tour-days') || 0);
-          let ok = true;
-          if (mode === 'group') ok = fmts.includes('group');
-          if (mode === 'private') ok = fmts.includes('private');
-          if (mode === 'short') ok = days <= 3;
-          if (mode === 'long') ok = days >= 4;
-          c.classList.toggle('is-hidden', !ok);
-        });
-      });
-    });
-
-    // Planning tabs (Dates / Map / Calculator)
-    const ptabs = document.getElementById('planner-tabs');
-    const panels = document.querySelectorAll('[data-ppanel]');
-    ptabs?.querySelectorAll('[data-ptab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-ptab');
-        ptabs.querySelectorAll('[data-ptab]').forEach((b) => {
-          const on = b === btn;
-          b.setAttribute('aria-pressed', String(on));
-          b.setAttribute('aria-selected', String(on));
-        });
-        panels.forEach((p) => {
-          p.hidden = p.getAttribute('data-ppanel') !== target;
-        });
-        if (target === 'map') {
-          window.dispatchEvent(new Event('resize'));
+    const showChapter = (index) => {
+      activeChapter = index % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === activeChapter));
+      chBtns.forEach((b, i) => {
+        const on = i === activeChapter;
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', String(on));
+        if (on) {
+          void b.offsetWidth;
+          b.classList.add('is-active');
+          if (chTitle) chTitle.textContent = b.getAttribute('data-chapter-title') || '';
+          if (chCap) chCap.textContent = b.getAttribute('data-chapter-caption') || '';
         }
       });
+    };
+
+    const startAuto = () => {
+      if (reduced || slides.length < 2) return;
+      clearInterval(timer);
+      timer = setInterval(() => showChapter(activeChapter + 1), 7000);
+    };
+
+    chBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        showChapter(idx);
+        startAuto();
+      });
     });
+    startAuto();
+
+    // 2. Sticky Horizontal Expedition Narrative (Desktop >= 1024px) + Swipe Progress (Mobile)
+    const section = document.getElementById('journey-story');
+    const viewport = document.getElementById('journey-viewport');
+    const track = document.getElementById('journey-track');
+    const fill = document.getElementById('journey-progress-fill');
+    const stepLabel = document.getElementById('journey-step-label');
+
+    const updateProgressUI = (p) => {
+      const clamped = Math.max(0, Math.min(1, p));
+      if (fill) fill.style.transform = `scaleX(${Math.max(0.14, clamped)})`;
+      if (stepLabel) {
+        const n = Math.min(5, Math.max(1, Math.round(clamped * 4) + 1));
+        stepLabel.textContent = `0${n} / 05`;
+      }
+    };
+
+    const onJourneyScroll = () => {
+      if (!section || !track || !viewport) return;
+      const isDesktopSticky = window.innerWidth >= 1024 && !reduced;
+      if (!isDesktopSticky) {
+        track.style.transform = '';
+        return;
+      }
+      const rect = section.getBoundingClientRect();
+      const scrollable = section.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+      const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth + 48);
+      track.style.transform = `translate3d(${(-progress * maxShift).toFixed(1)}px, 0, 0)`;
+      updateProgressUI(progress);
+    };
+
+    window.addEventListener('scroll', onJourneyScroll, { passive: true });
+    window.addEventListener('resize', onJourneyScroll, { passive: true });
+    onJourneyScroll();
+
+    viewport?.addEventListener('scroll', () => {
+      if (window.innerWidth >= 1024) return;
+      const max = viewport.scrollWidth - viewport.clientWidth;
+      if (max > 0) updateProgressUI(viewport.scrollLeft / max);
+    }, { passive: true });
+
+    // 3. Asymmetric Routes Filter
+    const filters = document.getElementById('home-tour-filters');
+    const grid = document.getElementById('home-tours-grid');
+    if (filters && grid) {
+      const cards = grid.querySelectorAll('[data-tour-card]');
+      filters.querySelectorAll('[data-tf]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-tf') || 'all';
+          filters.querySelectorAll('[data-tf]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          grid.classList.toggle('is-asymmetric', mode === 'all');
+          cards.forEach((card) => {
+            const days = Number(card.getAttribute('data-days') || 0);
+            const hasGroup = card.getAttribute('data-has-group') === 'true';
+            let show = true;
+            if (mode === 'group') show = hasGroup;
+            if (mode === 'private') show = !hasGroup;
+            if (mode === 'short') show = days <= 3;
+            if (mode === 'long') show = days >= 4;
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+    }
+
+    // 4. Interactive Cursor-Following Landmark Photo Preview (Desktop Hover Only)
+    const atlasList = document.getElementById('atlas-hover-list');
+    const previewBox = document.getElementById('atlas-preview-float');
+    const previewImg = document.getElementById('atlas-preview-img');
+    if (atlasList && previewBox && previewImg && window.matchMedia('(min-width: 1024px) and (hover: hover)').matches) {
+      let targetX = 0;
+      let targetY = 0;
+      let curX = 0;
+      let curY = 0;
+      let rafId = null;
+      let visible = false;
+
+      const animatePreview = () => {
+        curX += (targetX - curX) * 0.16;
+        curY += (targetY - curY) * 0.16;
+        const tilt = Math.max(-5, Math.min(5, (targetX - curX) * 0.08));
+        previewBox.style.transform = `translate3d(${(curX + 26).toFixed(1)}px, ${(curY - 125).toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+        if (visible || Math.abs(targetX - curX) > 0.5) {
+          rafId = requestAnimationFrame(animatePreview);
+        } else {
+          rafId = null;
+        }
+      };
+
+      atlasList.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!rafId) rafId = requestAnimationFrame(animatePreview);
+      });
+
+      atlasList.querySelectorAll('.atlas-row').forEach((row) => {
+        row.addEventListener('mouseenter', (e) => {
+          const src = row.getAttribute('data-atlas-img');
+          const alt = row.getAttribute('data-atlas-alt') || '';
+          if (src && previewImg.getAttribute('src') !== src) {
+            previewImg.setAttribute('src', src);
+            previewImg.setAttribute('alt', alt);
+          }
+          if (!visible) {
+            curX = e.clientX;
+            curY = e.clientY;
+            targetX = e.clientX;
+            targetY = e.clientY;
+          }
+          visible = true;
+          previewBox.classList.add('is-visible');
+          if (!rafId) rafId = requestAnimationFrame(animatePreview);
+        });
+      });
+
+      atlasList.addEventListener('mouseleave', () => {
+        visible = false;
+        previewBox.classList.remove('is-visible');
+      });
+    }
+
+    // 5. Planner Tabs (2027 dates / GPS map / Calculator)
+    const pTabs = document.getElementById('planner-tabs');
+    if (pTabs) {
+      const panels = document.querySelectorAll('[data-ppanel]');
+      pTabs.querySelectorAll('[data-ptab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-ptab');
+          pTabs.querySelectorAll('[data-ptab]').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.setAttribute('aria-selected', String(active));
+          });
+          panels.forEach((p) => {
+            p.hidden = p.getAttribute('data-ppanel') !== target;
+          });
+          if (target === 'map') {
+            setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+          }
+        });
+      });
+    }
   })();
 </script>

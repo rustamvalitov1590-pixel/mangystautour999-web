@@ -23,44 +23,45 @@ const breadcrumbSchema = {
     <img src="/images/fleet/steppe-trail.webp" alt="4x4 expedition driving along Mangystau steppe trail" width="1200" height="800" fetchpriority="high" />
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span>/</span>
-        <span>Reviews</span>
+        <a href="/">Home</a><span>/</span><span>Reviews</span>
       </nav>
-      <h1>Guest reviews · 4.8 / 5</h1>
-      <p style="margin-top: 0.9rem; max-width: 54ch; color: rgba(255,255,255,0.85);">
+      <h1>Guest reviews · <em>4.8 / 5</em></h1>
+      <p style="margin-top: 0.9rem; max-width: 54ch; color: rgba(255,253,249,0.88);">
         Verified feedback from solo travelers, couples and small groups who crossed Mangystau with our Aktau team.
       </p>
     </div>
   </section>
 
-  <section class="band">
+  <section class="band band-chalk">
     <div class="wrap">
-      <div class="split-head" data-reveal>
-        <h2>Notes from past trips</h2>
-        <p>Unedited reviews from Google Maps, 2GIS and direct guests, including original Italian texts where translated.</p>
+      <div class="ed-head" data-reveal>
+        <div>
+          <span class="kicker">Google Maps &amp; 2GIS</span>
+          <h2>Notes from past trips</h2>
+        </div>
+        <p>Unedited reviews from direct guests, including original Italian texts where translated.</p>
       </div>
 
       <div class="quotes-grid">
         {REVIEWS.map((r) => (
           <article class="quote-box" data-reveal>
-            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.75rem; font-size: var(--t-xs); color: var(--ink-muted);">
-              <span style="color:#fff;">5.0 / 5</span>
-              <span>{r.date}</span>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.75rem; font-size: var(--t-xs);">
+              <span style="color: var(--ochre); font-weight: 600;">5.0 / 5</span>
+              <span style="color: var(--ink-3);">{r.date}</span>
             </div>
             {r.languageNote && (
-              <span style="font-size: var(--t-xs); color: var(--ink-muted);">{r.languageNote}</span>
+              <span style="font-size: var(--t-xs); color: var(--caspian); font-weight: 500;">{r.languageNote}</span>
             )}
             <blockquote>“{r.text}”</blockquote>
             {r.originalText && (
-              <details style="font-size: var(--t-xs); color: var(--ink-muted);">
-                <summary style="cursor:pointer; color:#fff;">Original Italian text</summary>
-                <p style="margin-top:0.5rem; font-style:italic; color: var(--ink-muted);">“{r.originalText}”</p>
+              <details style="font-size: var(--t-xs); color: var(--ink-2);">
+                <summary style="cursor:pointer; color: var(--caspian); font-weight: 600;">Original Italian text</summary>
+                <p style="margin-top:0.5rem; font-style:italic; color: var(--ink-2);">“{r.originalText}”</p>
               </details>
             )}
-            <div style="padding-top: 0.5rem; border-top: 1px solid var(--line);">
-              <strong style="display:block; font-weight:500; color:#fff;">{r.author}</strong>
-              <span style="font-size: var(--t-xs); color: var(--ink-muted);">{r.tour}</span>
+            <div style="padding-top: 0.65rem; border-top: 1px solid var(--line);">
+              <strong style="display:block; font-size: var(--t-sm); color: var(--ink);">{r.author}</strong>
+              <span style="font-size: var(--t-xs); color: var(--ink-3);">{r.tour}</span>
             </div>
           </article>
         ))}
@@ -68,17 +69,18 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <section class="band" style="border-top: 1px solid var(--line);">
+  <section class="band band-sand">
     <div class="wrap">
       <div class="calc-layout">
         <div data-reveal>
-          <h2>Leave feedback on your trip</h2>
+          <span class="kicker kicker-caspian">Share Your Trip</span>
+          <h2>Leave feedback on your <em>expedition</em></h2>
           <p class="muted" style="margin-top: 1rem; max-width: 44ch;">
             Traveled to Bozzhyra, Airakty or Tuzbair with our crew? Share notes on the route, driver and camp setup for future travelers.
           </p>
         </div>
 
-        <form id="m999-review-form" class="u-form" style="margin-top: 0;" novalidate data-reveal>
+        <form id="m999-review-form" class="u-form" style="margin-top: 0; background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: clamp(1.5rem, 3vw, 2.25rem);" novalidate data-reveal>
           <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="u-form-row">
             <div class="u-field">
@@ -118,7 +120,7 @@ const breadcrumbSchema = {
             <label for="rv-notes">Your review *</label>
             <textarea id="rv-notes" name="notes" rows="4" required placeholder="Share what stood out on your trip..."></textarea>
           </div>
-          <button type="submit" class="bar-btn bar-btn-white" id="rv-submit">
+          <button type="submit" class="mag-btn mag-btn-ochre mag-btn-full" id="rv-submit" data-magnetic>
             <span>Submit review</span>
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
