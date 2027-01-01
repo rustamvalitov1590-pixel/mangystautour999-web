@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { REVIEWS } from '../data/reviews';
+import { SITE } from '../data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'Reviews', item: `${SITE.domain}/reviews` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Mangystau Tour 999 Reviews: Verified 4.8★ Guest Feedback"
+  description="Read verified guest reviews of Mangystau Tour 999 4x4 tours to Bozzhyra, Airakty and Tuzbair. Rated 4.8 out of 5 across 30+ reviews on Google Maps and 2GIS."
+  canonicalPath="/reviews"
+  schema={breadcrumbSchema}
+>
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="/images/fleet/steppe-trail.webp" alt="Travelers exploring Mangystau desert on a 4x4 expedition" width="1200" height="800" fetchpriority="high" />
+    </div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Reviews</span>
+      </nav>
+      <span class="eyebrow">4.8 ★ Average · 30+ Verified Reviews</span>
+      <h1>Guest Reviews</h1>
+      <p class="lead" style="margin-top: 0.9rem;">
+        Unedited feedback from travelers who explored Mangystau with our drivers, guides and field chefs across 1-day, 3-day and multi-day tours.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-chalk">
+    <div class="container">
+      <div class="reviews-grid">
+        {REVIEWS.map((rev) => (
+          <article class="review-card" data-reveal>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <div class="review-stars" aria-label={`${rev.rating} out of 5 stars`}>★★★★★</div>
+              <span class="mono" style="color: var(--ink-dark-dim);">{rev.date}</span>
+            </div>
+
+            {rev.languageNote && (
+              <span class="mono" style="color: var(--accent-deep); font-size:0.7rem;">{rev.languageNote}</span>
+            )}
+
+            <p class="review-text">“{rev.text}”</p>
+
+            {rev.originalText && (
+              <details style="font-size: var(--text-xs); color: var(--ink-dark-dim);">
+                <summary style="cursor:pointer; font-weight:600;">Show original Italian text</summary>
+                <p style="margin-top:0.45rem; font-style:italic;">“{rev.originalText}”</p>
+              </details>
+            )}
+
+            <div class="review-author">
+              <div class="review-avatar" aria-hidden="true">{rev.initials}</div>
+              <div>
+                <strong>{rev.author}</strong>
+                <span>{rev.tour}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Leave a Review Form -->
+  <section class="section section-dark">
+    <div class="container-narrow">
+      <div class="section-head" data-reveal style="margin-bottom: 1.75rem;">
+        <div>
+          <span class="eyebrow">Traveled With Us?</span>
+          <h2>Share Your Mangystau Trip Review</h2>
+        </div>
+      </div>
+
+      <div class="form-card" data-reveal>
+        <form id="m999-review-form" class="form-grid" novalidate>
+          <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="field">
+            <label for="rv-name">Your Name *</label>
+            <input id="rv-name" name="name" type="text" required placeholder="Your name" />
+          </div>
+
+          <div class="field">
+            <label for="rv-tour">Tour Taken</label>
+            <select id="rv-tour" name="tour">
+              <option value="7-day tour">7-Day Full Expedition</option>
+              <option value="6-day tour">6-Day Private Loop</option>
+              <option value="5-day tour">5-Day Classic Circuit</option>
+              <option value="4-day tour">4-Day Private Tour</option>
+              <option value="3-day tour" selected>3-Day Bozzhyra Express</option>
+              <option value="2-day tour">2-Day Overnight Tour</option>
+              <option value="1-day tour">1-Day Private Route</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="rv-rating">Overall Rating</label>
+            <select id="rv-rating" name="rating">
+              <option value="5">5 / 5: Excellent</option>
+              <option value="4">4 / 5: Very Good</option>
+              <option value="3">3 / 5: Good</option>
+              <option value="2">2 / 5: Fair</option>
+              <option value="1">1 / 5: Needs Work</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="rv-email">Email (optional, never published)</label>
+            <input id="rv-email" name="email" type="email" placeholder="you@example.com" />
+          </div>
+
+          <div class="field field-full">
+            <label for="rv-notes">Your Feedback (Route, Guide, Camp Food) *</label>
+            <textarea id="rv-notes" name="notes" rows="4" required placeholder="Tell fellow travelers what stood out on your trip..."></textarea>
+          </div>
+
+          <div class="field field-full">
+            <button type="submit" class="btn btn-primary" id="rv-submit">Submit Review</button>
+          </div>
+
+          <div id="rv-feedback" class="field-full form-feedback" hidden role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('m999-review-form');
+    const fb = document.getElementById('rv-feedback');
+    const btn = document.getElementById('rv-submit');
+    if (!form || !fb || !btn) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const notes = String(fd.get('notes') || '').trim();
+      if (!name || !notes) {
+        fb.hidden = false;
+        fb.className = 'field-full form-feedback is-err';
+        fb.textContent = 'Please add your name and review text.';
+        return;
+      }
+      btn.disabled = true;
+      try {
+        await fetch('/api/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'review',
+            name,
+            email: String(fd.get('email') || ''),
+            tour: String(fd.get('tour') || ''),
+            rating: Number(fd.get('rating') || 5),
+            notes,
+            website: String(fd.get('website') || ''),
+          }),
+        });
+      } catch {}
+      fb.hidden = false;
+      fb.className = 'field-full form-feedback is-ok';
+      fb.textContent = 'Thank you! Your review has been sent to our team for verification and publishing.';
+      form.reset();
+      btn.disabled = false;
+    });
+  })();
+</script>

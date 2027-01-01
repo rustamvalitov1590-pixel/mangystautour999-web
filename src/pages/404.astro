@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404) | Mangystau Tour 999"
+  description="The page you requested could not be found. Browse our 1 to 7-day Mangystau 4x4 jeep tours and 2027 open group departures."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="section section-dark" style="min-height: 62svh; display:grid; place-items:center;">
+    <div class="container-narrow" style="text-align:center;">
+      <span class="eyebrow">404 · Off the Marked Track</span>
+      <h1 style="margin-bottom: 1rem;">This Trail Leads Nowhere</h1>
+      <p class="lead" style="margin-inline: auto; margin-bottom: 2rem;">
+        The page may have moved during our 2027 site upgrade. Head back to our full tour catalog or open group departure dates.
+      </p>
+      <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+        <a href="/" class="btn btn-primary">Return Home</a>
+        <a href="/tours" class="btn btn-outline-light">Browse All Tours</a>
+        <a href="/departures" class="btn btn-outline-light">2027 Group Dates</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

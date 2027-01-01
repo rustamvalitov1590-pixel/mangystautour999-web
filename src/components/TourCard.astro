@@ -1,0 +1,84 @@
+---
+import type { Tour } from '../data/tours';
+
+interface Props {
+  tour: Tour;
+}
+
+const { tour } = Astro.props;
+const hasGroup = Boolean(tour.pricing.groupPerPerson);
+const primaryPrice = hasGroup ? tour.pricing.groupPerPerson! : (tour.pricing.privateUnguided3 ?? tour.pricing.privateGuided3);
+const primaryLabel = hasGroup ? 'Group from / person' : 'Private 4x4 from / car';
+---
+
+<article
+  class="tour-card"
+  data-reveal
+  data-tour-formats={tour.formats.join(',').toLowerCase()}
+  data-tour-days={tour.days}
+>
+  <a href={`/tours/${tour.slug}`} class="tour-card-media" aria-label={`View ${tour.name}`}>
+    <img
+      src={tour.cardImage}
+      alt={tour.heroAlt}
+      width="800"
+      height="500"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="tour-card-badges">
+      <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+        {tour.formats.map((fmt) => (
+          <span class="tag">{fmt}</span>
+        ))}
+      </div>
+      {tour.badge && <span class="tag tag-accent">{tour.badge}</span>}
+    </div>
+  </a>
+
+  <div class="tour-card-body">
+    <div class="tour-card-meta">
+      <span>{tour.days} {tour.days === 1 ? 'Day' : 'Days'}{tour.nights > 0 ? ` / ${tour.nights} Nights` : ''}</span>
+      <span>·</span>
+      <span>{tour.distance}</span>
+    </div>
+
+    <h3 class="tour-card-title">
+      <a href={`/tours/${tour.slug}`}>{tour.name}</a>
+    </h3>
+
+    <p class="tour-card-summary">{tour.summary}</p>
+
+    <div class="tour-card-stops" aria-label="Key stops">
+      {tour.highlights.slice(0, 4).map((stop) => (
+        <span class="stop-chip">{stop.split('(')[0].trim()}</span>
+      ))}
+      {tour.highlights.length > 4 && (
+        <span class="stop-chip">+{tour.highlights.length - 4} more</span>
+      )}
+    </div>
+
+    <div class="tour-card-footer">
+      <div class="price-stack">
+        <span class="price-label">{primaryLabel}</span>
+        <span class="price-value" data-usd={primaryPrice}>${primaryPrice.toLocaleString('en-US')}</span>
+        <span class="price-sub">
+          {hasGroup ? (
+            <>Private 4x4: <span data-usd={tour.pricing.privateGuided3}>${tour.pricing.privateGuided3.toLocaleString('en-US')}</span> (up to 3 w/ guide)</>
+          ) : tour.days === 1 ? (
+            <>Up to 4 guests · 6 routes available</>
+          ) : (
+            <>With English guide: <span data-usd={tour.pricing.privateGuided3}>${tour.pricing.privateGuided3.toLocaleString('en-US')}</span> (up to 3)</>
+          )}
+        </span>
+      </div>
+
+      <a href={`/tours/${tour.slug}`} class="btn btn-primary btn-sm">
+        Itinerary
+        <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>

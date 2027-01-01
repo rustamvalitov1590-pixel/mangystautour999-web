@@ -1,0 +1,45 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/group_tour", "destination": "/tours", "permanent": true },
+    { "source": "/en/1-day", "destination": "/tours/1-day", "permanent": true },
+    { "source": "/en/2-day", "destination": "/tours/2-day", "permanent": true },
+    { "source": "/en/3-day", "destination": "/tours/3-day", "permanent": true },
+    { "source": "/en/4-day", "destination": "/tours/4-day", "permanent": true },
+    { "source": "/en/5-day", "destination": "/tours/5-day", "permanent": true },
+    { "source": "/en/6-day", "destination": "/tours/6-day", "permanent": true },
+    { "source": "/en/7-day", "destination": "/tours/7-day", "permanent": true },
+    { "source": "/en/about", "destination": "/about", "permanent": true },
+    { "source": "/en/gallery", "destination": "/locations", "permanent": true },
+    { "source": "/en/review", "destination": "/reviews", "permanent": true },
+    { "source": "/en/contact", "destination": "/contact", "permanent": true },
+    { "source": "/policy", "destination": "/privacy-policy", "permanent": true }
+  ]
+}

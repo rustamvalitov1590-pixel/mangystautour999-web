@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MangystauMap from '../../components/MangystauMap.astro';
+import BookingSection from '../../components/BookingSection.astro';
+import { LOCATIONS } from '../../data/locations';
+import { SITE } from '../../data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'Locations', item: `${SITE.domain}/locations` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Mangystau Landmarks & Places to Visit from Aktau | Mangystau Tour 999"
+  description="Explore 12 major Mangystau landmarks visited on our 4x4 tours: Bozzhyra, Tuzbair salt flat, Torysh stone balls, Airakty castles, Kyzylkup, Mount Bokty and Shakpak-Ata."
+  canonicalPath="/locations"
+  schema={breadcrumbSchema}
+>
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="/images/locations/airakty.webp" alt="Airakty Valley of Castles limestone towers in Mangystau" width="800" height="447" fetchpriority="high" />
+    </div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Locations</span>
+      </nav>
+      <span class="eyebrow">Mangystau Region · Western Kazakhstan</span>
+      <h1>Places of Interest Across Mangystau</h1>
+      <p class="lead" style="margin-top: 0.9rem;">
+        Every canyon, salt basin, dune ridge and underground mosque visited on our 1 to 7-day 4x4 expeditions from Aktau.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-basalt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Interactive Route Map</span>
+          <h2>Click Any Landmark to Preview Distance &amp; Terrain</h2>
+        </div>
+      </div>
+      <MangystauMap />
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Field Guide</span>
+          <h2>All 12 Mangystau Landmarks</h2>
+        </div>
+      </div>
+
+      <div class="locations-grid">
+        {LOCATIONS.map((loc) => (
+          <a href={`/locations/${loc.slug}`} class="location-card" data-reveal>
+            <img src={loc.image} alt={loc.alt} width="800" height="533" loading="lazy" />
+            <div class="location-card-content">
+              <span>{loc.region} · {loc.distanceFromAktau}</span>
+              <h3>{loc.name}</h3>
+              <p>{loc.subtitle}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <BookingSection heading="Build a Custom Route Around Your Favorite Locations" />
+</BaseLayout>

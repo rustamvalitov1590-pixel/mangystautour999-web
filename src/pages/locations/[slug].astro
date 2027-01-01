@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TourCard from '../../components/TourCard.astro';
+import BookingSection from '../../components/BookingSection.astro';
+import { LOCATIONS, type LocationItem } from '../../data/locations';
+import { TOURS } from '../../data/tours';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return LOCATIONS.map((loc) => ({
+    params: { slug: loc.slug },
+    props: { loc },
+  }));
+}
+
+interface Props {
+  loc: LocationItem;
+}
+
+const { loc } = Astro.props;
+const matchingTours = TOURS.filter((t) => loc.tourSlugs.includes(t.slug));
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristAttraction',
+    name: loc.name,
+    description: loc.seoDescription,
+    image: `${SITE.domain}${loc.image}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressRegion: 'Mangystau Region',
+      addressCountry: 'KZ',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Locations', item: `${SITE.domain}/locations` },
+      { '@type': 'ListItem', position: 3, name: loc.name, item: `${SITE.domain}/locations/${loc.slug}` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${loc.seoTitle} | ${SITE.name}`}
+  description={loc.seoDescription}
+  canonicalPath={`/locations/${loc.slug}`}
+  ogImage={loc.image}
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src={loc.image} alt={loc.alt} width="1200" height="800" fetchpriority="high" />
+    </div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/locations">Locations</a>
+        <span>/</span>
+        <span>{loc.name}</span>
+      </nav>
+      <span class="eyebrow">{loc.region} · {loc.coordinates}</span>
+      <h1>{loc.name}</h1>
+      <p class="lead" style="margin-top: 0.85rem;">{loc.shortDesc}</p>
+    </div>
+  </section>
+
+  <section class="proof-strip">
+    <div class="container proof-grid">
+      <div class="proof-item">
+        <strong>{loc.distanceFromAktau}</strong>
+        <span>Distance from Aktau</span>
+      </div>
+      <div class="proof-item">
+        <strong>{loc.bestSeason}</strong>
+        <span>Best season</span>
+      </div>
+      <div class="proof-item">
+        <strong>{loc.elevationOrFact}</strong>
+        <span>Key feature</span>
+      </div>
+      <div class="proof-item">
+        <strong>{matchingTours.length} Tours</strong>
+        <span>Visit this landmark</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-chalk">
+    <div class="container">
+      <div class="split-grid">
+        <div class="media-frame" style="aspect-ratio: 4 / 3;" data-reveal>
+          <img src={loc.image} alt={loc.alt} width="800" height="533" loading="lazy" />
+        </div>
+        <div data-reveal>
+          <span class="eyebrow">Field Notes</span>
+          <h2>About {loc.name}</h2>
+          <div style="margin-top: 1rem; color: var(--ink-dark-soft);">
+            {loc.fullText.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+          <div style="margin-top: 1.4rem; padding: 1.15rem 1.25rem; border-radius: var(--radius-md); background: var(--bg-paper-card); border: 1px solid var(--border-light);">
+            <span class="mono" style="color: var(--accent-deep); font-weight:600;">DRIVER-GUIDE TIP</span>
+            <p style="font-size: var(--text-sm); color: var(--ink-dark); margin: 0.35rem 0 0;">{loc.practicalTip}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Tours Including {loc.name}</span>
+          <h2>4x4 Expeditions That Visit {loc.name}</h2>
+        </div>
+        <a href="/tours" class="btn btn-outline-light">View All Tours →</a>
+      </div>
+
+      <div class="tours-grid">
+        {matchingTours.map((tour) => (
+          <TourCard tour={tour} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <BookingSection heading={`Plan a Trip to ${loc.name}`} defaultTour={matchingTours[0]?.slug || '3-day'} />
+</BaseLayout>

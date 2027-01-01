@@ -1,0 +1,257 @@
+---
+import { SITE, buildWhatsAppLink } from '../data/site';
+
+interface Props {
+  defaultTour?: string;
+  heading?: string;
+  subtitle?: string;
+}
+
+const {
+  defaultTour = '5-day',
+  heading = 'Book Direct With Our Aktau Desk',
+  subtitle = 'Tell us your target dates, party size and route. Our coordinators reply within a few hours with vehicle availability and a clear itemized quote.',
+} = Astro.props;
+
+const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to check 4x4 tour availability and pricing.');
+---
+
+<section class="section section-basalt" id="book">
+  <div class="container">
+    <div class="booking-grid">
+      <div data-reveal>
+        <span class="eyebrow">Direct Operator Booking</span>
+        <h2>{heading}</h2>
+        <p class="lead" style="margin-top: 1rem;">{subtitle}</p>
+
+        <ul class="feature-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span><strong>No agency markups:</strong> You book straight with the local drivers and guides who own and maintain the 4x4 fleet in Aktau.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span><strong>Flexible confirmation:</strong> Hold your preferred dates before buying flights to Aktau (SCO).</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span><strong>Fast WhatsApp support:</strong> Prefer to message directly? Reach us daily from 10:00 to 20:00 (UTC+5).</span>
+          </li>
+        </ul>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top: 1.75rem;">
+          <a href={waDirect} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            Message on WhatsApp
+          </a>
+          <a href={`tel:${SITE.phoneRaw}`} class="btn btn-outline-light">
+            Call {SITE.phoneDisplay}
+          </a>
+        </div>
+      </div>
+
+      <div class="form-card" data-reveal>
+        <form id="m999-booking-form" class="form-grid" novalidate>
+          <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="field">
+            <label for="bf-name">Your Name *</label>
+            <input id="bf-name" name="name" type="text" required placeholder="Alex Morgan" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="bf-phone">WhatsApp or Phone (with country code) *</label>
+            <input id="bf-phone" name="phone" type="tel" required placeholder="+7 700 123 45 67" autocomplete="tel" />
+          </div>
+
+          <div class="field">
+            <label for="bf-email">Email</label>
+            <input id="bf-email" name="email" type="email" placeholder="alex@example.com" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="bf-country">Country of Arrival</label>
+            <input id="bf-country" name="country" type="text" placeholder="Germany / UK / USA / Kazakhstan" autocomplete="country-name" />
+          </div>
+
+          <div class="field">
+            <label for="bf-tour">Select Expedition</label>
+            <select id="bf-tour" name="tour">
+              <option value="7-day" selected={defaultTour === '7-day'}>7-Day Full Expedition ($1,120 group / $3,360 private)</option>
+              <option value="6-day" selected={defaultTour === '6-day'}>6-Day Private Loop ($2,880 guided / $2,520 unguided)</option>
+              <option value="5-day" selected={defaultTour === '5-day'}>5-Day Classic Circuit ($800 group / $2,400 private)</option>
+              <option value="4-day" selected={defaultTour === '4-day'}>4-Day Salt Flats &amp; Bozzhyra ($1,920 guided / $1,680 unguided)</option>
+              <option value="3-day" selected={defaultTour === '3-day'}>3-Day Bozzhyra Express ($480 group / $1,440 private)</option>
+              <option value="2-day" selected={defaultTour === '2-day'}>2-Day Overnight Loop ($960 guided / $840 unguided)</option>
+              <option value="1-day" selected={defaultTour === '1-day'}>1-Day Private Tour (Routes 1–6, $360 to $390/car)</option>
+              <option value="custom">Custom / Photography / Corporate Fleet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bf-format">Tour Format</label>
+            <select id="bf-format" name="format">
+              <option value="Group">Open Group Departure</option>
+              <option value="Private Guided">Private 4x4 + English Guide (1–3 guests)</option>
+              <option value="Private Driver">Private 4x4 Driver Only (1–4 guests)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bf-date">Preferred Start Date</label>
+            <input id="bf-date" name="date" type="date" min="2027-01-01" max="2028-12-31" />
+          </div>
+
+          <div class="field">
+            <label for="bf-guests">Number of Travelers</label>
+            <input id="bf-guests" name="guests" type="number" min="1" max="20" value="2" />
+          </div>
+
+          <div class="field field-full">
+            <label for="bf-notes">Route Notes, Dietary Needs or Yurt Request</label>
+            <textarea
+              id="bf-notes"
+              name="notes"
+              rows="3"
+              placeholder="Mention 1-day route number, vegetarian meals, 220 V drone charging or Kogez yurt preference..."
+            ></textarea>
+          </div>
+
+          <div class="field field-full">
+            <label class="form-consent">
+              <input id="bf-consent" type="checkbox" required />
+              <span>
+                I agree to the processing of my contact details to receive a tour quote in accordance with the{' '}
+                <a href="/privacy-policy">Privacy Policy</a>.
+              </span>
+            </label>
+          </div>
+
+          <div class="field field-full" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+            <button type="submit" class="btn btn-primary" id="bf-submit">
+              Send Tour Request
+              <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <span class="mono" style="color: var(--ink-light-dim);">No prepayment required to inquire</span>
+          </div>
+
+          <div id="bf-feedback" class="field-full form-feedback" hidden role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ waBase: SITE.socials.whatsappBase }}>
+  (() => {
+    const form = document.getElementById('m999-booking-form');
+    if (!form) return;
+
+    const feedback = document.getElementById('bf-feedback');
+    const submitBtn = document.getElementById('bf-submit');
+
+    const applyPrefill = (detail) => {
+      if (!detail) return;
+      const tourEl = document.getElementById('bf-tour');
+      const fmtEl = document.getElementById('bf-format');
+      const guestsEl = document.getElementById('bf-guests');
+      const notesEl = document.getElementById('bf-notes');
+      if (detail.tour && tourEl) tourEl.value = detail.tour;
+      if (detail.format && fmtEl) {
+        fmtEl.value = detail.format === 'Group' ? 'Group' : 'Private Guided';
+      }
+      if (detail.guests && guestsEl) guestsEl.value = String(detail.guests);
+      if (detail.notes && notesEl) notesEl.value = detail.notes;
+    };
+
+    window.addEventListener('m999:prefill', (e) => applyPrefill(e.detail));
+
+    // Also inspect URL params (e.g. from /departures -> /contact?tour=...)
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('tour') || q.get('date')) {
+      applyPrefill({
+        tour: q.get('tour') || undefined,
+        format: q.get('date') ? 'Group' : undefined,
+        notes: q.get('date') ? `Requesting open group departure: ${q.get('date')}` : undefined,
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!feedback || !submitBtn) return;
+
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const consent = document.getElementById('bf-consent');
+
+      if (!name || !phone) {
+        feedback.hidden = false;
+        feedback.className = 'field-full form-feedback is-err';
+        feedback.textContent = 'Please enter your name and WhatsApp or phone number.';
+        return;
+      }
+
+      if (consent && !consent.checked) {
+        feedback.hidden = false;
+        feedback.className = 'field-full form-feedback is-err';
+        feedback.textContent = 'Please confirm consent to the Privacy Policy before submitting.';
+        return;
+      }
+
+      let utm = {};
+      try { utm = JSON.parse(sessionStorage.getItem('m999_utm') || '{}'); } catch {}
+
+      const payload = {
+        type: 'booking',
+        name,
+        phone,
+        email: String(fd.get('email') || '').trim(),
+        country: String(fd.get('country') || '').trim(),
+        tour: String(fd.get('tour') || ''),
+        format: String(fd.get('format') || ''),
+        date: String(fd.get('date') || ''),
+        guests: String(fd.get('guests') || '2'),
+        notes: String(fd.get('notes') || '').trim(),
+        website: String(fd.get('website') || ''),
+        utm,
+        pageUrl: window.location.href,
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      const waSummary = `Tour Request: ${payload.tour} (${payload.format}) | Guests: ${payload.guests}${payload.date ? ` | Date: ${payload.date}` : ''} | Name: ${payload.name} | Phone: ${payload.phone}${payload.notes ? ` | Notes: ${payload.notes}` : ''}`;
+      const waHref = `${waBase}?text=${encodeURIComponent(waSummary)}`;
+
+      try {
+        const res = await fetch('/api/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        const ref = data.reference || 'MT999-REQ';
+        feedback.hidden = false;
+        feedback.className = 'field-full form-feedback is-ok';
+        feedback.innerHTML = `<strong>Request ${ref} received.</strong> Our Aktau team will reply shortly. For immediate confirmation, you can also send your summary directly to WhatsApp: <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600; color:#fff;">Open WhatsApp →</a>`;
+        form.reset();
+      } catch {
+        // Static preview fallback: still hand off smoothly via WhatsApp
+        feedback.hidden = false;
+        feedback.className = 'field-full form-feedback is-ok';
+        feedback.innerHTML = `<strong>Your request summary is ready.</strong> Tap here to send it straight to our Aktau WhatsApp desk for fastest confirmation: <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600; color:#fff;">Send via WhatsApp →</a>`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Tour Request';
+      }
+    });
+  })();
+</script>

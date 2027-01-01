@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingSection from '../components/BookingSection.astro';
+import { TEAM } from '../data/team';
+import { SITE } from '../data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'About & Fleet', item: `${SITE.domain}/about` },
+  ],
+};
+---
+
+<BaseLayout
+  title="About Mangystau Tour 999: Local 4x4 Guides, Fleet & Camp Equipment"
+  description="Meet the 7 local Aktau drivers, mechanics, camp chefs and historians behind Mangystau Tour 999. Guiding since 2015, direct 4x4 operator since 2021 with zero intermediaries."
+  canonicalPath="/about"
+  schema={breadcrumbSchema}
+>
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="/images/fleet/night-camp.webp" alt="Mangystau Tour 999 branded 4x4 vehicles at desert twilight camp" width="1280" height="960" fetchpriority="high" />
+    </div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>About &amp; Fleet</span>
+      </nav>
+      <span class="eyebrow">Direct Operator in Aktau · Est. 2021</span>
+      <h1>Born in Mangystau. Built for Self-Sufficient Desert Travel.</h1>
+      <p class="lead" style="margin-top: 0.9rem;">
+        Our founder Bauyrzhan Utebayev started organizing Mangystau trips in 2015 and launched Mangystau Tour 999 in 2021. We own our 4x4 vehicles, service them in-house, and run every camp directly without middlemen.
+      </p>
+    </div>
+  </section>
+
+  <!-- Three Operational Pillars -->
+  <section class="section section-chalk">
+    <div class="container">
+      <div class="split-grid">
+        <div data-reveal>
+          <span class="eyebrow">How We Operate</span>
+          <h2>Complete Desert Autonomy, Zero Brokers</h2>
+          <p style="margin-top: 0.85rem; color: var(--ink-dark-soft);">
+            Many online listings resell Mangystau trips through third-party brokers in other cities. With Mangystau Tour 999, the person answering your WhatsApp works directly with the Aktau drivers, mechanics and camp cooks leading your route.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Own Prepared 4x4 Fleet:</strong> Air-conditioned four-wheel-drive vehicles adapted for deep sand, clay tracks and chalk ridges, serviced between every departure by our staff mechanic.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Clean Camp &amp; Field Kitchen:</strong> Individual or double tents, self-inflating mats, freshly washed sleeping bags, dining tables, chairs, separate toilet tents and full cookware.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Custom Routes &amp; Photo Timing:</strong> Need sunrise stops at Bozzhyra, drone 220 V charging, corporate multi-car convoys or vegetarian meals? We adjust the track directly.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="media-collage" data-reveal>
+          <div class="media-frame" style="aspect-ratio: 3 / 4;">
+            <img src="/images/fleet/camp-convoy.webp" alt="4x4 vehicles parked along a chalk escarpment in Mangystau" width="600" height="900" loading="lazy" />
+          </div>
+          <div style="display:grid; gap:0.9rem;">
+            <div class="media-frame" style="aspect-ratio: 3 / 4;">
+              <img src="/images/fleet/canyon-ride.webp" alt="Off-road expedition crossing Mangystau desert valley" width="600" height="900" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full 7-Person Team Roster -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Meet the Crew</span>
+          <h2>All 7 Local Guides, Drivers, Mechanics &amp; Chefs</h2>
+          <p class="lead" style="margin-top: 0.75rem;">
+            Every expedition is led by experienced Mangystau residents who know safe desert recovery, local weather shifts and regional history.
+          </p>
+        </div>
+      </div>
+
+      <div class="team-grid">
+        {TEAM.map((member) => (
+          <article class="team-card" data-reveal>
+            <div class="team-card-photo">
+              <img src={member.photo} alt={`${member.name} - ${member.role}`} width="550" height="560" loading="lazy" />
+            </div>
+            <div class="team-card-body">
+              <span class="team-role">{member.role}</span>
+              <h3 style="font-size: 1.22rem; color: #fff;">{member.name}</h3>
+              <span class="team-meta">{member.experience}</span>
+              <span class="mono" style="color: var(--accent-sand); font-size: 0.7rem;">Languages: {member.languages}</span>
+              <p style="font-size: var(--text-xs); color: var(--ink-light-soft); margin-top: 0.35rem;">{member.bio}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Partners -->
+      <div style="margin-top: 3.5rem; padding-top: 2.25rem; border-top: 1px solid var(--border-dark);" data-reveal>
+        <span class="eyebrow">Hospitality Network</span>
+        <h3 style="margin-bottom: 1rem;">Aktau Hotel Partners</h3>
+        <div class="partners-row">
+          {SITE.partners.map((p) => (
+            <span class="partner-badge">{p}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BookingSection heading="Travel With Our Aktau Crew" />
+</BaseLayout>
