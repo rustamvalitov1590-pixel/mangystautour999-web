@@ -27,15 +27,15 @@ const mapPayload = LOCATIONS.map((l) => ({
       <div class="map-active-photo">
         <img id="gps-img" src={initial.image} alt={initial.alt} width="520" height="292" loading="lazy" />
       </div>
-      <div class="mono" style="color: var(--clay-light); margin-bottom: 0.3rem;" id="gps-meta">
-        {initial.coordinates} · {initial.distanceFromAktau}
+      <div style="font-size: var(--t-xs); color: var(--ink-muted); margin-bottom: 0.3rem;" id="gps-meta">
+        {initial.distanceFromAktau} · {initial.coordinates}
       </div>
-      <h3 id="gps-name" style="font-size: 1.35rem; color: #fff; margin-bottom: 0.35rem;">{initial.name}</h3>
-      <p id="gps-desc" style="font-size: 0.85rem; color: var(--dark-ink-2); margin-bottom: 0.8rem;">
+      <h3 id="gps-name" style="font-size: 1.3rem; color: #fff; margin-bottom: 0.35rem;">{initial.name}</h3>
+      <p id="gps-desc" style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0.8rem;">
         {initial.shortDesc}
       </p>
-      <a id="gps-link" href={`/locations/${initial.slug}`} class="text-link" style="color: #fff;">
-        Location details →
+      <a id="gps-link" href={`/locations/${initial.slug}`} class="u-link">
+        Location guide
       </a>
     </div>
 
@@ -43,8 +43,8 @@ const mapPayload = LOCATIONS.map((l) => ({
       {LOCATIONS.map((loc, idx) => (
         <li>
           <button type="button" class={`map-stop-btn ${idx === 0 ? 'is-active' : ''}`} data-gps-slug={loc.slug}>
-            <strong style="font-size: 0.88rem; font-weight: 600;">{loc.name}</strong>
-            <span class="mono" style="font-size: 0.7rem; color: var(--dark-ink-3);">{loc.distanceFromAktau.replace(' of Aktau', '')}</span>
+            <span style="font-size: 0.88rem; font-weight: 500;">{loc.name}</span>
+            <span style="font-size: 0.74rem; opacity: 0.7;">{loc.distanceFromAktau.replace(' of Aktau', '')}</span>
           </button>
         </li>
       ))}
@@ -69,7 +69,6 @@ const mapPayload = LOCATIONS.map((l) => ({
       attributionControl: true,
     });
 
-    // Free keyless basemaps: OpenStreetMap Terrain + Esri Satellite Imagery toggle
     const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 16,
       minZoom: 6,
@@ -86,9 +85,8 @@ const mapPayload = LOCATIONS.map((l) => ({
     );
 
     osmLayer.addTo(map);
-    L.control.layers({ 'Map': osmLayer, 'Satellite': satLayer }, undefined, { position: 'topright' }).addTo(map);
+    L.control.layers({ Map: osmLayer, Satellite: satLayer }, undefined, { position: 'topright' }).addTo(map);
 
-    // Northern and Southern 4x4 route polylines using actual GPS coordinates
     const bySlug = Object.fromEntries(locations.map((l: any) => [l.slug, l]));
     const northTrack = [
       [aktau.lat, aktau.lng],
@@ -108,15 +106,14 @@ const mapPayload = LOCATIONS.map((l) => ({
       [aktau.lat, aktau.lng],
     ].filter(Boolean) as [number, number][];
 
-    L.polyline(northTrack, { color: '#c84b26', weight: 2.5, dashArray: '6 6', opacity: 0.85 }).addTo(map);
-    L.polyline(southTrack, { color: '#161412', weight: 2.5, dashArray: '6 6', opacity: 0.72 }).addTo(map);
+    L.polyline(northTrack, { color: '#181818', weight: 2.5, dashArray: '6 6', opacity: 0.85 }).addTo(map);
+    L.polyline(southTrack, { color: '#555555', weight: 2.5, dashArray: '6 6', opacity: 0.78 }).addTo(map);
 
-    // Aktau Base Marker
     L.circleMarker([aktau.lat, aktau.lng], {
       radius: 8,
-      color: '#161412',
+      color: '#181818',
       weight: 2.5,
-      fillColor: '#f6f3ec',
+      fillColor: '#ffffff',
       fillOpacity: 1,
     })
       .bindTooltip('Aktau (Start / Airport)', { permanent: true, direction: 'left', offset: [-10, 0] })
@@ -139,8 +136,8 @@ const mapPayload = LOCATIONS.map((l) => ({
         const active = key === slug;
         m.setStyle({
           radius: active ? 9 : 6,
-          fillColor: active ? '#161412' : '#c84b26',
-          color: '#fff',
+          fillColor: active ? '#ffffff' : '#181818',
+          color: active ? '#181818' : '#ffffff',
           weight: active ? 3 : 2,
         });
         if (active) m.bringToFront();
@@ -150,22 +147,20 @@ const mapPayload = LOCATIONS.map((l) => ({
         imgEl.setAttribute('src', loc.img);
         imgEl.setAttribute('alt', loc.alt);
       }
-      if (metaEl) metaEl.textContent = `${loc.coords} · ${loc.distance}`;
+      if (metaEl) metaEl.textContent = `${loc.distance} · ${loc.coords}`;
       if (nameEl) nameEl.textContent = loc.name;
       if (descEl) descEl.textContent = loc.desc;
       if (linkEl) linkEl.setAttribute('href', `/locations/${loc.slug}`);
 
-      if (fly) {
-        map.flyTo([loc.lat, loc.lng], 8, { duration: 0.75 });
-      }
+      if (fly) map.flyTo([loc.lat, loc.lng], 8, { duration: 0.75 });
     };
 
     locations.forEach((loc: any, i: number) => {
       const marker = L.circleMarker([loc.lat, loc.lng], {
         radius: i === 0 ? 9 : 6,
-        color: '#fff',
+        color: i === 0 ? '#181818' : '#ffffff',
         weight: i === 0 ? 3 : 2,
-        fillColor: i === 0 ? '#161412' : '#c84b26',
+        fillColor: i === 0 ? '#ffffff' : '#181818',
         fillOpacity: 1,
       })
         .bindTooltip(loc.name, { direction: 'top', offset: [0, -8] })

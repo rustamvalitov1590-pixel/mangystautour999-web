@@ -19,71 +19,71 @@ const breadcrumbSchema = {
   title="Mangystau Landmarks & Places to Visit from Aktau | Mangystau Tour 999"
   description="Explore 12 major Mangystau places visited on our 4x4 tours: Bozzhyra, Tuzbair salt flat, Torysh stone spheres, Airakty, Kyzylkup, Mount Bokty and Shakpak-Ata."
   canonicalPath="/locations"
-  includeLeafletCss={true}
   schema={breadcrumbSchema}
 >
-  <section class="masthead">
-    <div class="masthead-bg">
-      <img src="/images/locations/airakty.webp" alt="Airakty Valley of Castles limestone peaks in Mangystau" width="800" height="447" fetchpriority="high" />
-    </div>
+  <section class="sub-hero">
+    <img src="/images/locations/airakty.webp" alt="Airakty Valley of Castles limestone peaks in Mangystau" width="800" height="447" fetchpriority="high" />
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
         <span>Places</span>
       </nav>
-      <h1>Places Across Mangystau</h1>
-      <p style="margin-top: 0.9rem; max-width: 56ch; color: rgba(255,255,255,0.85);">
-        Twelve desert canyons, salt basins, sand dunes and rock-cut underground mosques covered on our 1 to 7-day routes from Aktau.
+      <h1>Places across Mangystau</h1>
+      <p style="margin-top: 0.9rem; max-width: 54ch; color: rgba(255,255,255,0.85);">
+        Twelve desert canyons, salt basins, sand dunes and underground mosques visited on our 1 to 7-day 4x4 routes from Aktau.
       </p>
     </div>
   </section>
 
-  <section class="band band-dark">
+  <section class="band">
     <div class="wrap">
-      <div class="section-top">
-        <div>
-          <span class="index-num">Interactive GPS Map</span>
-          <h2>Coordinates &amp; Distances from Aktau</h2>
-        </div>
-        <p>Click any landmark in the sidebar or on the map to zoom directly to its position.</p>
+      <div class="split-head" data-reveal>
+        <h2>GPS map and distances from Aktau</h2>
+        <p>Select any landmark in the sidebar or on the map to zoom to its coordinates, switch between road map and satellite view, and open the full guide.</p>
       </div>
       <MangystauMap />
     </div>
   </section>
 
-  <section class="band band-paper">
+  <section class="band" style="border-top: 1px solid var(--line);">
     <div class="wrap">
-      <div class="section-top" data-reveal>
-        <div>
-          <span class="index-num">Field Directory</span>
-          <h2>All 12 Mangystau Landmarks</h2>
-        </div>
-        <p>Open any location guide for road access, best months to visit and which tours include it.</p>
+      <div class="split-head" data-reveal>
+        <h2>All 12 Mangystau landmarks</h2>
+        <p>Road access, driving distance from Aktau, best months to visit and which itineraries include each stop.</p>
       </div>
 
-      <div class="tours-grid">
+      <div class="tours-two-col">
         {LOCATIONS.map((loc) => (
-          <article class="tour-item" data-reveal>
-            <div class="tour-item-head">
-              <span>{loc.region}</span>
-              <span>{loc.distanceFromAktau}</span>
-            </div>
-            <a href={`/locations/${loc.slug}`} class="tour-item-photo" aria-label={loc.name}>
+          <article class="tour-dark-card" data-reveal>
+            <a href={`/locations/${loc.slug}`} class="tour-photo-box" aria-label={loc.name}>
               <img src={loc.image} alt={loc.alt} width="800" height="533" loading="lazy" />
+              <div class="photo-tags">
+                <span class="photo-tag">{loc.region}</span>
+                <span class="photo-tag">{loc.distanceFromAktau}</span>
+              </div>
             </a>
-            <h3><a href={`/locations/${loc.slug}`}>{loc.name}</a></h3>
-            <p class="tour-item-route">{loc.coordinates} · {loc.elevationOrFact}</p>
-            <p class="tour-item-desc">{loc.shortDesc}</p>
-            <div class="tour-item-foot">
-              <span class="mono" style="color: var(--ink-3);">{loc.tourSlugs.length} tours stop here</span>
-              <a href={`/locations/${loc.slug}`} class="text-link">Read Guide →</a>
+
+            <div class="tour-meta-line">
+              <span>{loc.coordinates}</span>
+              <span>{loc.tourSlugs.length} tours stop here</span>
             </div>
+
+            <h3><a href={`/locations/${loc.slug}`}>{loc.name}</a></h3>
+
+            <p class="tour-dark-desc">{loc.shortDesc}</p>
+
+            <a href={`/locations/${loc.slug}`} class="bar-btn bar-btn-white">
+              <span>Read location guide</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </a>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <BookingSection heading="Plan a Custom Route Across These Places" />
+  <BookingSection heading="Plan a custom route across these places" />
 </BaseLayout>

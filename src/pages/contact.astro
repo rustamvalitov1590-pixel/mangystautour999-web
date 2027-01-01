@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingSection from '../components/BookingSection.astro';
-import { SITE } from '../data/site';
+import { SITE, buildWhatsAppLink } from '../data/site';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -19,22 +19,52 @@ const breadcrumbSchema = {
   canonicalPath="/contact"
   schema={breadcrumbSchema}
 >
-  <section class="masthead">
-    <div class="masthead-bg">
-      <img src="/images/fleet/desert-suv.webp" alt="Mangystau Tour 999 4x4 vehicle in western Kazakhstan" width="1200" height="797" fetchpriority="high" />
-    </div>
+  <section class="sub-hero">
+    <img src="/images/fleet/desert-suv.webp" alt="Mangystau Tour 999 4x4 vehicle in western Kazakhstan" width="1200" height="797" fetchpriority="high" />
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
         <span>Contact</span>
       </nav>
-      <h1>Contact Our Aktau Office</h1>
-      <p style="margin-top: 0.9rem; max-width: 56ch; color: rgba(255,255,255,0.85);">
-        Message or call us directly in Aktau for open group seats, private 4x4 vehicles, free suitcase storage or custom routes.
+      <h1>Contact our Aktau office</h1>
+      <p style="margin-top: 0.9rem; max-width: 54ch; color: rgba(255,255,255,0.85);">
+        Message or call us directly in Aktau for 2027 group seat checks, private 4x4 availability, free luggage storage or custom route planning.
       </p>
     </div>
   </section>
 
-  <BookingSection heading="Send a Direct Inquiry" />
+  <section class="band">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <h2>Direct office details</h2>
+        <div>
+          <dl class="spec-list">
+            <div class="spec-item">
+              <dt>Phone / WhatsApp</dt>
+              <dd><a href={buildWhatsAppLink()} target="_blank" rel="noopener noreferrer" class="u-link">{SITE.phoneDisplay}</a></dd>
+            </div>
+            <div class="spec-item">
+              <dt>Email</dt>
+              <dd><a href={`mailto:${SITE.email}`} class="u-link">{SITE.email}</a></dd>
+            </div>
+            <div class="spec-item">
+              <dt>Office address</dt>
+              <dd>{SITE.address}</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Hours</dt>
+              <dd>{SITE.hours}</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Luggage storage</dt>
+              <dd>Free storage for extra suitcases at our Aktau office while you are on tour</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BookingSection heading="Send a direct inquiry" />
 </BaseLayout>

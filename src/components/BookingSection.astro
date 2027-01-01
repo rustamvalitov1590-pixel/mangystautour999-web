@@ -9,125 +9,109 @@ interface Props {
 
 const {
   defaultTour = '5-day',
-  heading = 'Check Availability & Book Direct',
-  subtitle = 'Send your dates, party size and route. Our Aktau office replies directly with vehicle availability and total cost. No deposit needed to ask.',
+  heading = 'Get a consultation',
+  subtitle = 'Leave your dates, number of travelers and preferred route. Our Aktau office replies directly with 4x4 availability and exact cost.',
 } = Astro.props;
 
-const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to check 4x4 tour dates and pricing.');
+const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask about 2027 4x4 tour dates and pricing.');
 ---
 
-<section class="band band-alt" id="book">
-  <div class="wrap">
-    <div class="book-grid">
-      <div data-reveal>
-        <span class="index-num">Direct Desk · Aktau</span>
-        <h2>{heading}</h2>
-        <p style="margin-top: 1rem; color: var(--ink-2);">{subtitle}</p>
+<section class="consult-split" id="book">
+  <div class="consult-photo">
+    <img
+      src="/images/fleet/canyon-ride.webp"
+      alt="4x4 expedition vehicle crossing a Mangystau canyon valley"
+      width="900"
+      height="1100"
+      loading="lazy"
+    />
+  </div>
 
-        <dl class="spec-rows">
-          <div class="spec-row">
-            <dt>WhatsApp / Tel</dt>
-            <dd><a href={`tel:${SITE.phoneRaw}`}>{SITE.phoneDisplay}</a></dd>
-          </div>
-          <div class="spec-row">
-            <dt>Email</dt>
-            <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
-          </div>
-          <div class="spec-row">
-            <dt>Office</dt>
-            <dd>{SITE.address}</dd>
-          </div>
-          <div class="spec-row">
-            <dt>Hours</dt>
-            <dd>{SITE.hours}</dd>
-          </div>
-        </dl>
+  <div class="consult-form-col" data-reveal>
+    <h2>{heading}</h2>
+    <p class="muted" style="margin-top: 0.75rem; max-width: 46ch;">{subtitle}</p>
 
-        <div style="margin-top: 1.5rem; display:flex; flex-wrap:wrap; gap:0.65rem;">
-          <a href={waDirect} target="_blank" rel="noopener noreferrer" class="btn btn-wa">Message on WhatsApp</a>
-          <a href={`tel:${SITE.phoneRaw}`} class="btn btn-line">Call {SITE.phoneDisplay}</a>
+    <form id="m999-booking-form" class="u-form" novalidate>
+      <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="u-form-row">
+        <div class="u-field">
+          <label for="bf-name">Name *</label>
+          <input id="bf-name" name="name" type="text" required placeholder="Your name" autocomplete="name" />
+        </div>
+        <div class="u-field">
+          <label for="bf-phone">WhatsApp or phone *</label>
+          <input id="bf-phone" name="phone" type="tel" required placeholder="+7 700 123 45 67" autocomplete="tel" />
         </div>
       </div>
 
-      <form id="m999-booking-form" class="form-fields" novalidate data-reveal>
-        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-        <div class="field">
-          <label for="bf-name">Your Name *</label>
-          <input id="bf-name" name="name" type="text" required placeholder="Full name" autocomplete="name" />
-        </div>
-
-        <div class="field">
-          <label for="bf-phone">WhatsApp or Phone *</label>
-          <input id="bf-phone" name="phone" type="tel" required placeholder="+7 700 123 45 67" autocomplete="tel" />
-        </div>
-
-        <div class="field">
-          <label for="bf-email">Email</label>
-          <input id="bf-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" />
-        </div>
-
-        <div class="field">
-          <label for="bf-country">Country of Arrival</label>
-          <input id="bf-country" name="country" type="text" placeholder="Germany / UK / USA / Kazakhstan" autocomplete="country-name" />
-        </div>
-
-        <div class="field">
+      <div class="u-form-row">
+        <div class="u-field">
           <label for="bf-tour">Route</label>
           <select id="bf-tour" name="tour">
-            <option value="7-day" selected={defaultTour === '7-day'}>7-Day Full Loop ($1,120 group / $3,360 private)</option>
-            <option value="6-day" selected={defaultTour === '6-day'}>6-Day Private Loop ($2,880 guided / $2,520 driver)</option>
-            <option value="5-day" selected={defaultTour === '5-day'}>5-Day Classic Circuit ($800 group / $2,400 private)</option>
-            <option value="4-day" selected={defaultTour === '4-day'}>4-Day Salt Flats &amp; Bozzhyra ($1,920 guided / $1,680 driver)</option>
-            <option value="3-day" selected={defaultTour === '3-day'}>3-Day Bozzhyra Express ($480 group / $1,440 private)</option>
-            <option value="2-day" selected={defaultTour === '2-day'}>2-Day Overnight Loop ($960 guided / $840 driver)</option>
-            <option value="1-day" selected={defaultTour === '1-day'}>1-Day Private Tour (Routes 1–6, $360 to $390/car)</option>
-            <option value="custom">Custom / Photography / Multi-4x4 Group</option>
+            <option value="7-day" selected={defaultTour === '7-day'}>7-Day Full Loop ($1,120 group)</option>
+            <option value="6-day" selected={defaultTour === '6-day'}>6-Day Private Loop ($2,880)</option>
+            <option value="5-day" selected={defaultTour === '5-day'}>5-Day Classic Circuit ($800 group)</option>
+            <option value="4-day" selected={defaultTour === '4-day'}>4-Day Salt Flats ($1,920)</option>
+            <option value="3-day" selected={defaultTour === '3-day'}>3-Day Bozzhyra Express ($480 group)</option>
+            <option value="2-day" selected={defaultTour === '2-day'}>2-Day Overnight Loop ($960)</option>
+            <option value="1-day" selected={defaultTour === '1-day'}>1-Day Private Tour ($360+)</option>
+            <option value="custom">Custom / Photo / Multi-car</option>
           </select>
         </div>
 
-        <div class="field">
+        <div class="u-field">
           <label for="bf-format">Format</label>
           <select id="bf-format" name="format">
             <option value="Group">Open Group Departure</option>
-            <option value="Private Guided">Private 4x4 + English Guide (1–3 pax)</option>
-            <option value="Private Driver">Private 4x4 Driver Only (1–4 pax)</option>
+            <option value="Private Guided">Private 4x4 + English Guide</option>
+            <option value="Private Driver">Private 4x4 (Driver Only)</option>
           </select>
         </div>
+      </div>
 
-        <div class="field">
-          <label for="bf-date">Preferred Start Date</label>
+      <div class="u-form-row">
+        <div class="u-field">
+          <label for="bf-date">Preferred start date</label>
           <input id="bf-date" name="date" type="date" min="2027-01-01" max="2028-12-31" />
         </div>
-
-        <div class="field">
+        <div class="u-field">
           <label for="bf-guests">Travelers</label>
           <input id="bf-guests" name="guests" type="number" min="1" max="20" value="2" />
         </div>
+      </div>
 
-        <div class="field field-full">
-          <label for="bf-notes">Notes (1-Day Route #, Diet, 220 V Drone Power or Kogez Yurt)</label>
-          <textarea id="bf-notes" name="notes" rows="3" placeholder="Any dates, flight times or special requests..."></textarea>
+      <div class="u-field">
+        <label for="bf-notes">Comment (route #, diet, Kogez yurt or flight dates)</label>
+        <textarea id="bf-notes" name="notes" rows="2" placeholder="Optional details..."></textarea>
+      </div>
+
+      <label class="consent-line">
+        <input id="bf-consent" type="checkbox" required />
+        <span>
+          I agree to the processing of my contact details under the{' '}
+          <a href="/privacy-policy">Privacy Policy</a>.
+        </span>
+      </label>
+
+      <button type="submit" class="bar-btn bar-btn-white" id="bf-submit">
+        <span>Send request</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+      </button>
+
+      <div id="bf-feedback" class="form-msg" hidden role="status" aria-live="polite"></div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding-top:0.5rem;">
+        <span class="muted" style="font-size: var(--t-xs);">Or message our Aktau office directly:</span>
+        <div class="social-squares">
+          <a class="sq-icon" href={waDirect} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+          <a class="sq-icon" href={SITE.socials.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG</a>
+          <a class="sq-icon" href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
         </div>
-
-        <div class="field field-full">
-          <label class="consent-row">
-            <input id="bf-consent" type="checkbox" required />
-            <span>
-              I agree to the processing of my contact details for this tour quote under the{' '}
-              <a href="/privacy-policy">Privacy Policy</a>.
-            </span>
-          </label>
-        </div>
-
-        <div class="field field-full" style="display:flex; flex-wrap:wrap; align-items:center; gap:0.85rem;">
-          <button type="submit" class="btn btn-clay" id="bf-submit">Send Request</button>
-          <span class="mono" style="color: var(--ink-3);">Direct reply from Aktau · No prepayment to inquire</span>
-        </div>
-
-        <div id="bf-feedback" class="field-full form-msg" hidden role="status" aria-live="polite"></div>
-      </form>
-    </div>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -172,14 +156,14 @@ const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ch
 
       if (!name || !phone) {
         feedback.hidden = false;
-        feedback.className = 'field-full form-msg is-err';
+        feedback.className = 'form-msg is-err';
         feedback.textContent = 'Enter your name and WhatsApp or phone number.';
         return;
       }
       if (consent && !consent.checked) {
         feedback.hidden = false;
-        feedback.className = 'field-full form-msg is-err';
-        feedback.textContent = 'Please check the Privacy Policy consent box.';
+        feedback.className = 'form-msg is-err';
+        feedback.textContent = 'Please check the Privacy Policy box.';
         return;
       }
 
@@ -190,8 +174,6 @@ const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ch
         type: 'booking',
         name,
         phone,
-        email: String(fd.get('email') || '').trim(),
-        country: String(fd.get('country') || '').trim(),
         tour: String(fd.get('tour') || ''),
         format: String(fd.get('format') || ''),
         date: String(fd.get('date') || ''),
@@ -203,7 +185,8 @@ const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ch
       };
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
+      const labelSpan = submitBtn.querySelector('span');
+      if (labelSpan) labelSpan.textContent = 'Sending...';
       const waSummary = `Tour Request: ${payload.tour} (${payload.format}) | Guests: ${payload.guests}${payload.date ? ` | Date: ${payload.date}` : ''} | Name: ${payload.name} | Phone: ${payload.phone}${payload.notes ? ` | Notes: ${payload.notes}` : ''}`;
       const waHref = `${waBase}?text=${encodeURIComponent(waSummary)}`;
 
@@ -216,16 +199,16 @@ const waDirect = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ch
         const data = await res.json().catch(() => ({}));
         const ref = data.reference || 'MT999-REQ';
         feedback.hidden = false;
-        feedback.className = 'field-full form-msg is-ok';
-        feedback.innerHTML = `<strong>Request ${ref} sent.</strong> We will reply from Aktau shortly. Need a faster answer? <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">Open this summary in WhatsApp →</a>`;
+        feedback.className = 'form-msg is-ok';
+        feedback.innerHTML = `Request ${ref} received. Need an immediate reply? <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; color:#fff;">Send summary on WhatsApp →</a>`;
         form.reset();
       } catch {
         feedback.hidden = false;
-        feedback.className = 'field-full form-msg is-ok';
-        feedback.innerHTML = `<strong>Summary ready.</strong> Tap to send it straight to our Aktau WhatsApp desk: <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">Open WhatsApp →</a>`;
+        feedback.className = 'form-msg is-ok';
+        feedback.innerHTML = `Summary ready. <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; color:#fff;">Send directly on WhatsApp →</a>`;
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Request';
+        if (labelSpan) labelSpan.textContent = 'Send request';
       }
     });
   })();

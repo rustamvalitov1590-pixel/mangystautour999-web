@@ -8,45 +8,71 @@ import { SITE } from '../data/site';
   description="Personal data processing policy for Mangystau Tour 999 (https://mangystautour999.kz/) under Law of the Republic of Kazakhstan No. 94-V."
   canonicalPath="/privacy-policy"
 >
-  <section class="masthead">
-    <div class="wrap-narrow">
+  <section class="sub-hero" style="min-height: 260px;">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
-        <span>Privacy Policy</span>
+        <span>Privacy policy</span>
       </nav>
-      <h1>Personal Data Processing Policy</h1>
+      <h1>Personal data processing policy</h1>
     </div>
   </section>
 
-  <section class="band band-paper">
-    <div class="wrap-narrow" style="color: var(--ink-2); font-size: var(--t-sm);">
-      <h2 style="font-size: var(--t-xl); color: var(--ink); margin-bottom: 0.75rem;">1. General Provisions</h2>
-      <p>
-        This Personal Data Processing Policy is prepared under the Law of the Republic of Kazakhstan dated May 21, 2013 No. 94-V "On Personal Data and Their Protection" and sets out how {SITE.name} (the "Operator") collects, stores and protects personal information submitted on <strong>{SITE.domain}/</strong>.
-      </p>
+  <section class="band" style="border-top: 1px solid var(--line);">
+    <div class="wrap">
+      <div style="max-width: 72ch; color: var(--ink-muted); font-size: var(--t-sm); display:grid; gap: 2rem;">
+        <div>
+          <h2 style="font-size: var(--t-lg); color: #fff; margin-bottom: 0.75rem;">1. General provisions</h2>
+          <p>
+            This Personal Data Processing Policy is prepared under the Law of the Republic of Kazakhstan dated May 21, 2013 No. 94-V "On Personal Data and Their Protection" and sets out how {SITE.name} (the "Operator") collects, stores and protects personal information submitted on <strong style="color:#fff; font-weight:500;">{SITE.domain}/</strong>.
+          </p>
+        </div>
 
-      <h2 style="font-size: var(--t-xl); color: var(--ink); margin: 2rem 0 0.75rem;">2. Information Collected</h2>
-      <p>When you send a booking request or review on {SITE.domain}/, we may process your name, WhatsApp/phone number, email address, travel dates, country of arrival, number of travelers, dietary or mobility notes, and browser analytics cookies if permitted by your browser settings.</p>
+        <div>
+          <h2 style="font-size: var(--t-lg); color: #fff; margin-bottom: 0.75rem;">2. Information collected</h2>
+          <p>
+            When you send a booking request or review on {SITE.domain}/, we may process your name, WhatsApp or phone number, email address, travel dates, country of arrival, number of travelers, dietary or mobility notes, and browser analytics cookies if permitted by your browser settings.
+          </p>
+        </div>
 
-      <h2 style="font-size: var(--t-xl); color: var(--ink); margin: 2rem 0 0.75rem;">3. Purpose of Use</h2>
-      <p>
-        Contact details are used solely to confirm 4x4 vehicle availability, prepare tour quotes, arrange Aktau airport transfers, issue mandatory travel insurance for your route and answer trip questions. Personal data is never sold or shared with unrelated third parties except where required by Kazakhstani law.
-      </p>
+        <div>
+          <h2 style="font-size: var(--t-lg); color: #fff; margin-bottom: 0.75rem;">3. Purpose of use</h2>
+          <p>
+            Contact details are used solely to confirm 4x4 vehicle availability, prepare tour quotes, arrange Aktau airport transfers, issue mandatory travel insurance for your route and answer trip questions. Personal data is never sold or shared with unrelated third parties except where required by Kazakhstani law.
+          </p>
+        </div>
 
-      <h2 style="font-size: var(--t-xl); color: var(--ink); margin: 2rem 0 0.75rem;">4. Updates &amp; Deletion</h2>
-      <p>
-        You can update or request deletion of your personal data at any time by writing to{' '}
-        <a href={`mailto:${SITE.email}`} style="color: var(--clay); text-decoration: underline;">{SITE.email}</a>.
-      </p>
+        <div>
+          <h2 style="font-size: var(--t-lg); color: #fff; margin-bottom: 0.75rem;">4. Updates and deletion</h2>
+          <p>
+            You can update or request deletion of your personal data at any time by writing to{' '}
+            <a href={`mailto:${SITE.email}`} class="u-link">{SITE.email}</a>.
+          </p>
+        </div>
 
-      <h2 style="font-size: var(--t-xl); color: var(--ink); margin: 2rem 0 0.75rem;">5. Operator Details</h2>
-      <p>
-        {SITE.name}<br />
-        {SITE.address}<br />
-        Phone / WhatsApp: {SITE.phoneDisplay}<br />
-        Email: {SITE.email}
-      </p>
+        <div>
+          <h2 style="font-size: var(--t-lg); color: #fff; margin-bottom: 0.75rem;">5. Operator details</h2>
+          <dl class="spec-list">
+            <div class="spec-item">
+              <dt>Operator</dt>
+              <dd>{SITE.name}</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Address</dt>
+              <dd>{SITE.address}</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Phone / WhatsApp</dt>
+              <dd>{SITE.phoneDisplay}</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Email</dt>
+              <dd>{SITE.email}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

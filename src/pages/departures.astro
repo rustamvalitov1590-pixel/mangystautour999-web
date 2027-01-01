@@ -21,38 +21,38 @@ const breadcrumbSchema = {
   canonicalPath="/departures"
   schema={breadcrumbSchema}
 >
-  <section class="masthead">
-    <div class="masthead-bg">
-      <img src="/images/fleet/night-camp.webp" alt="Evening desert camp with 4x4 vehicles in Mangystau" width="1280" height="960" fetchpriority="high" />
-    </div>
+  <section class="sub-hero">
+    <img src="/images/fleet/night-camp.webp" alt="Evening desert camp with 4x4 vehicles in Mangystau" width="1280" height="960" fetchpriority="high" />
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span>/</span>
-        <span>2027 Group Dates</span>
+        <a href="/">Home</a><span>/</span><span>2027 Group Dates</span>
       </nav>
-      <h1>2027 Open Group Calendar</h1>
-      <p style="margin-top: 0.9rem; max-width: 56ch; color: rgba(255,255,255,0.85);">
-        61 scheduled departures from March to November at $160 per person per day. Join an active crew instead of chartering a full 4x4.
+      <h1>2027 open group departures</h1>
+      <p style="margin-top: 0.75rem; max-width: 56ch; color: rgba(255,255,255,0.85);">
+        61 fixed departures from March to November at $160 per person per day. Join an open crew to split vehicle costs.
       </p>
     </div>
   </section>
 
-  <section class="band band-paper">
+  <section class="band">
     <div class="wrap">
-      <div class="section-top">
-        <div>
-          <span class="index-num">March to November 2027</span>
-          <h2>All 61 Open Group Dates</h2>
+      <div class="split-head">
+        <h2>All 61 dates</h2>
+        <div style="display:flex; flex-direction:column; gap:1rem; align-items:flex-start;">
+          <p style="margin:0;">
+            3 to 4 travelers per 4x4 (max 15 per group). English-speaking guide is included free for groups of 7+ guests, or $60/day split for smaller groups. Solo rate if only 1 guest remains is $300/day; for 2 guests, $160/person/day.
+          </p>
+          <div class="cur-switch" role="group" aria-label="Currency">
+            <button type="button" data-currency="USD" aria-pressed="true">USD $</button>
+            <button type="button" data-currency="EUR" aria-pressed="false">EUR €</button>
+            <button type="button" data-currency="KZT" aria-pressed="false">KZT ₸</button>
+          </div>
         </div>
-        <p>
-          3 to 4 travelers per 4x4 (max 15 per departure). English-speaking guide is included free for groups of 7+ guests, or $60/day split for smaller groups. If only 1 guest remains, the solo rate is $300/day; for 2 guests, $160/person/day.
-        </p>
       </div>
 
       <DeparturesTable items={DEPARTURES_2027} showTourFilter={true} />
     </div>
   </section>
 
-  <BookingSection heading="Reserve Your 2027 Group Seat" />
+  <BookingSection heading="Reserve a 2027 group seat" />
 </BaseLayout>

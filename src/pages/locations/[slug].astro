@@ -49,10 +49,8 @@ const schema = [
   ogImage={loc.image}
   schema={schema}
 >
-  <section class="masthead">
-    <div class="masthead-bg">
-      <img src={loc.image} alt={loc.alt} width="1200" height="800" fetchpriority="high" />
-    </div>
+  <section class="sub-hero">
+    <img src={loc.image} alt={loc.alt} width="1200" height="800" fetchpriority="high" />
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
@@ -61,72 +59,76 @@ const schema = [
         <span>/</span>
         <span>{loc.name}</span>
       </nav>
-      <div class="mono" style="color: var(--clay-light); margin-bottom:0.5rem;">
-        {loc.region} · {loc.coordinates} · {loc.distanceFromAktau}
-      </div>
       <h1>{loc.name}</h1>
-      <p style="margin-top: 0.85rem; max-width: 56ch; color: rgba(255,255,255,0.86);">{loc.shortDesc}</p>
+      <p style="margin-top: 0.85rem; max-width: 56ch; color: rgba(255,255,255,0.86);">
+        {loc.region} · {loc.distanceFromAktau} · {loc.coordinates}
+      </p>
     </div>
   </section>
 
-  <section class="band band-paper">
-    <div class="wrap editorial-intro">
-      <div data-reveal>
-        <span class="index-num">Field Notes</span>
-        <h2>{loc.subtitle}</h2>
-        <div style="margin-top: 1rem; color: var(--ink-2);">
-          {loc.fullText.map((p) => (
-            <p>{p}</p>
-          ))}
-        </div>
-
-        <dl class="spec-rows">
-          <div class="spec-row">
-            <dt>Distance</dt>
-            <dd>{loc.distanceFromAktau}</dd>
-          </div>
-          <div class="spec-row">
-            <dt>GPS</dt>
-            <dd>{loc.coordinates}</dd>
-          </div>
-          <div class="spec-row">
-            <dt>Best Season</dt>
-            <dd>{loc.bestSeason}</dd>
-          </div>
-          <div class="spec-row">
-            <dt>Notable</dt>
-            <dd>{loc.elevationOrFact}</dd>
-          </div>
-          <div class="spec-row">
-            <dt>Driver Tip</dt>
-            <dd>{loc.practicalTip}</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div data-reveal>
-        <img
-          src={loc.image}
-          alt={loc.alt}
-          width="800"
-          height="533"
-          loading="lazy"
-          style="width:100%; aspect-ratio: 4 / 3; object-fit: cover;"
-        />
-      </div>
-    </div>
-  </section>
-
-  <section class="band band-alt">
+  <section class="band">
     <div class="wrap">
-      <div class="section-top" data-reveal>
-        <div>
-          <span class="index-num">Routes Stopping Here</span>
-          <h2>Tours That Visit {loc.name}</h2>
+      <div class="calc-layout">
+        <div data-reveal>
+          <h2 style="margin-bottom: 1.25rem;">{loc.subtitle}</h2>
+          <div style="color: var(--ink-muted); max-width: 60ch;">
+            {loc.fullText.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+
+          <dl class="spec-list" style="margin-top: 2rem;">
+            <div class="spec-item">
+              <dt>Distance</dt>
+              <dd>{loc.distanceFromAktau}</dd>
+            </div>
+            <div class="spec-item">
+              <dt>GPS</dt>
+              <dd>{loc.coordinates}</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Best season</dt>
+              <dd>{loc.bestSeason}</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Notable detail</dt>
+              <dd>{loc.elevationOrFact}</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Driver note</dt>
+              <dd>{loc.practicalTip}</dd>
+            </div>
+          </dl>
         </div>
-        <a href="/tours" class="text-link">All 7 Routes →</a>
+
+        <div data-reveal>
+          <img
+            src={loc.image}
+            alt={loc.alt}
+            width="800"
+            height="533"
+            loading="lazy"
+            style="width:100%; aspect-ratio: 4 / 3; object-fit: cover;"
+          />
+          <div style="margin-top: 1.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+            <span class="muted" style="font-size: var(--t-xs);">{loc.region}, Mangystau</span>
+            <a href="/locations" class="u-link">All 12 places</a>
+          </div>
+        </div>
       </div>
-      <div class="tours-grid">
+    </div>
+  </section>
+
+  <section class="band" style="border-top: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <h2>Tours that visit {loc.name}</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <p>Choose an open group departure or private 4x4 vehicle covering this stop.</p>
+          <a href="/tours" class="u-link">All 7 routes</a>
+        </div>
+      </div>
+      <div class="tours-two-col">
         {matchingTours.map((tour) => (
           <TourCard tour={tour} />
         ))}

@@ -8,17 +8,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   canonicalPath="/404"
   noindex={true}
 >
-  <section class="band band-paper" style="min-height: 60svh; display:grid; place-items:center;">
-    <div class="wrap-narrow" style="text-align:left;">
-      <span class="index-num">404</span>
-      <h1 style="margin-bottom: 1rem;">Page Not Found</h1>
-      <p style="color: var(--ink-2); max-width: 48ch; margin-bottom: 1.75rem;">
-        That link is outdated or moved. Use the links below to open our 2027 routes or scheduled group departures.
+  <section class="band" style="min-height: 70svh; display:flex; align-items:center; padding-top: 8rem;">
+    <div class="wrap">
+      <p class="muted" style="font-size: var(--t-sm); margin-bottom: 0.75rem;">404</p>
+      <h1 style="margin-bottom: 1.1rem;">Page not found</h1>
+      <p class="muted" style="max-width: 48ch; margin-bottom: 2rem;">
+        That link is outdated or moved. Open our 2027 routes or scheduled group departures below.
       </p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-        <a href="/" class="btn btn-clay">Home</a>
-        <a href="/tours" class="btn btn-ink">All 7 Tours</a>
-        <a href="/departures" class="btn btn-line">2027 Group Dates</a>
+      <div style="display:flex; flex-wrap:wrap; gap: 0.75rem;">
+        <a href="/" class="bar-btn bar-btn-white bar-btn-inline">
+          <span>Home</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </a>
+        <a href="/tours" class="bar-btn bar-btn-outline bar-btn-inline">
+          <span>All 7 tours</span>
+        </a>
+        <a href="/departures" class="bar-btn bar-btn-outline bar-btn-inline">
+          <span>2027 group dates</span>
+        </a>
       </div>
     </div>
   </section>

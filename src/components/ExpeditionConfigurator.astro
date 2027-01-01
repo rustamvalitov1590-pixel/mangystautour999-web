@@ -5,92 +5,91 @@ import { SITE } from '../data/site';
 <div class="calc-layout" id="trip-calculator">
   <div class="calc-groups" data-reveal>
     <div>
-      <div class="calc-group-label">
-        <span>01 / Trip Length</span>
-        <span id="calc-km-hint">923 km asphalt · 321 km off-road</span>
+      <div class="calc-label">
+        <span>Trip length</span>
+        <span id="calc-km-hint">923 km paved · 321 km off-road</span>
       </div>
-      <div class="seg-grid" role="group" aria-label="Trip days">
+      <div class="seg-row" role="group" aria-label="Trip days">
         {[1, 2, 3, 4, 5, 6, 7].map((d) => (
           <button type="button" class="seg-btn" data-calc-days={d} aria-pressed={d === 5 ? 'true' : 'false'}>
-            {d} {d === 1 ? 'Day' : 'Days'}
+            {d} {d === 1 ? 'day' : 'days'}
           </button>
         ))}
       </div>
     </div>
 
     <div>
-      <div class="calc-group-label">
-        <span>02 / Vehicle &amp; Format</span>
-        <span>Group dates run on 3, 5 &amp; 7 days</span>
+      <div class="calc-label">
+        <span>Vehicle &amp; format</span>
+        <span>Open groups run on 3, 5 &amp; 7 days</span>
       </div>
-      <div class="seg-grid" role="group" aria-label="Tour format">
-        <button type="button" class="seg-btn" data-calc-format="Group" aria-pressed="true">Open Group ($160/day)</button>
-        <button type="button" class="seg-btn" data-calc-format="Private Guided" aria-pressed="false">Private 4x4 + English Guide</button>
-        <button type="button" class="seg-btn" data-calc-format="Private Driver" aria-pressed="false">Private 4x4 (Driver Only)</button>
+      <div class="seg-row" role="group" aria-label="Tour format">
+        <button type="button" class="seg-btn" data-calc-format="Group" aria-pressed="true">Open group ($160/day)</button>
+        <button type="button" class="seg-btn" data-calc-format="Private Guided" aria-pressed="false">Private 4x4 + English guide</button>
+        <button type="button" class="seg-btn" data-calc-format="Private Driver" aria-pressed="false">Private 4x4 (driver only)</button>
       </div>
     </div>
 
     <div>
-      <div class="calc-group-label">
-        <span>03 / Travelers</span>
-        <span>Guided 4x4 fits up to 3 guests; driver-only fits 4</span>
+      <div class="calc-label">
+        <span>Travelers</span>
+        <span>Guided 4x4 fits up to 3 · Driver-only fits 4</span>
       </div>
-      <div class="seg-grid" role="group" aria-label="Number of travelers">
+      <div class="seg-row" role="group" aria-label="Number of travelers">
         {[1, 2, 3, 4].map((g) => (
           <button type="button" class="seg-btn" data-calc-guests={g} aria-pressed={g === 2 ? 'true' : 'false'}>
-            {g} {g === 1 ? 'Guest' : 'Guests'}
+            {g} {g === 1 ? 'guest' : 'guests'}
           </button>
         ))}
       </div>
     </div>
 
     <div>
-      <div class="calc-group-label">
-        <span>04 / Optional Kogez Yurt (Private 2–7 Days)</span>
+      <div class="calc-label">
+        <span>Kogez yurt option (private 2–7 days)</span>
         <span>Hot showers, dinner &amp; breakfast included</span>
       </div>
-      <div class="seg-grid" role="group" aria-label="Kogez yurt add-on">
-        <button type="button" class="seg-btn" data-calc-yurt="none" aria-pressed="true">Tents Only (Included)</button>
-        <button type="button" class="seg-btn" data-calc-yurt="shared" aria-pressed="false">+1 Night Shared Yurt (+$30/p)</button>
-        <button type="button" class="seg-btn" data-calc-yurt="vip" aria-pressed="false">+1 Night Private VIP Yurt (+$100)</button>
+      <div class="seg-row" role="group" aria-label="Kogez yurt add-on">
+        <button type="button" class="seg-btn" data-calc-yurt="none" aria-pressed="true">Tents only</button>
+        <button type="button" class="seg-btn" data-calc-yurt="shared" aria-pressed="false">Shared yurt (+$30/p)</button>
+        <button type="button" class="seg-btn" data-calc-yurt="vip" aria-pressed="false">Private VIP yurt (+$100)</button>
       </div>
     </div>
   </div>
 
-  <aside class="calc-receipt" data-reveal aria-live="polite">
+  <aside class="calc-white-box" data-reveal aria-live="polite">
     <div>
-      <span class="mono" style="color: var(--clay-light); text-transform: uppercase;">2027 Direct Price Estimate</span>
-      <div class="calc-total" id="rc-total" style="margin-top: 0.4rem;">$1,600</div>
-      <div class="mono" id="rc-per" style="color: var(--dark-ink-2); margin-top: 0.35rem;">$800 per person · 2 guests</div>
+      <span style="font-size: var(--t-xs); color: var(--dark-muted);">Estimated total (2027 direct rate)</span>
+      <div class="calc-big" id="rc-total" style="margin-top: 0.35rem;">$1,600</div>
+      <div id="rc-per" style="font-size: var(--t-xs); color: var(--dark-muted); margin-top: 0.3rem;">$800 per person · 2 guests</div>
     </div>
 
     <div class="receipt-rows">
-      <div class="receipt-row">
-        <span>Route</span>
-        <strong id="rc-route">5-Day Classic Circuit</strong>
-      </div>
-      <div class="receipt-row">
-        <span>Format</span>
-        <strong id="rc-format">Open Group</strong>
-      </div>
-      <div class="receipt-row">
-        <span>Travelers</span>
-        <strong id="rc-guests">2 guests</strong>
-      </div>
-      <div class="receipt-row">
-        <span>Sleeping</span>
-        <strong id="rc-yurt">Tent camps</strong>
-      </div>
+      <div class="receipt-row"><span>Route</span><strong id="rc-route">5-Day Classic Circuit</strong></div>
+      <div class="receipt-row"><span>Format</span><strong id="rc-format">Open Group</strong></div>
+      <div class="receipt-row"><span>Travelers</span><strong id="rc-guests">2 guests</strong></div>
+      <div class="receipt-row"><span>Sleeping</span><strong id="rc-yurt">Tent camps</strong></div>
     </div>
 
-    <p id="rc-note" style="font-size: 0.8rem; color: var(--dark-ink-2); margin: 0;">
-      Covers 4x4 transport, camp tents, mats, sleeping bags, 3 meals/day and entry tickets.
+    <p id="rc-note" style="font-size: var(--t-xs); color: var(--dark-muted); margin: 0;">
+      Covers 4x4 transport, tent camp gear, 3 meals a day and site entry tickets.
     </p>
 
     <div style="display:grid; gap:0.55rem;">
-      <button type="button" class="btn btn-clay" id="rc-apply">Put Into Booking Form</button>
-      <a id="rc-wa" href={SITE.socials.whatsappBase} target="_blank" rel="noopener noreferrer" class="btn btn-wa">
-        Send Estimate to WhatsApp
+      <button type="button" class="bar-btn bar-btn-dark" id="rc-apply">
+        <span>Put into consultation form</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+      </button>
+      <a
+        id="rc-wa"
+        href={SITE.socials.whatsappBase}
+        target="_blank"
+        rel="noopener noreferrer"
+        style="font-size: var(--t-xs); color: var(--dark-ink); text-decoration: underline; text-underline-offset: 4px; justify-self: start; margin-top: 0.25rem;"
+      >
+        Send estimate on WhatsApp
       </a>
     </div>
   </aside>
@@ -104,11 +103,11 @@ import { SITE } from '../data/site';
     const ROUTE_INFO = {
       1: { name: '1-Day Private Route (1–6)', km: '300 to 685 km depending on route' },
       2: { name: '2-Day Overnight Loop', km: '900 to 1,000 km total' },
-      3: { name: '3-Day Bozzhyra Express', km: '724 km asphalt · 156 km off-road' },
-      4: { name: '4-Day Salt Flats & Bozzhyra', km: '923 km asphalt · 321 km off-road' },
-      5: { name: '5-Day Classic Circuit', km: '923 km asphalt · 321 km off-road' },
-      6: { name: '6-Day Northern & Southern Loop', km: '890 km asphalt · 345 km off-road' },
-      7: { name: '7-Day Full Mangystau Loop', km: '810 km asphalt · 700 km off-road' },
+      3: { name: '3-Day Bozzhyra Express', km: '724 km paved · 156 km off-road' },
+      4: { name: '4-Day Salt Flats & Bozzhyra', km: '923 km paved · 321 km off-road' },
+      5: { name: '5-Day Classic Circuit', km: '923 km paved · 321 km off-road' },
+      6: { name: '6-Day Northern & Southern Loop', km: '890 km paved · 345 km off-road' },
+      7: { name: '7-Day Full Mangystau Loop', km: '810 km paved · 700 km off-road' },
     };
 
     const state = { days: 5, format: 'Group', guests: 2, yurt: 'none' };
@@ -121,12 +120,12 @@ import { SITE } from '../data/site';
     const compute = () => {
       const { days, guests, yurt } = state;
       let effectiveFormat = state.format;
-      let note = 'Covers 4x4 transport, camp gear, 3 meals/day and entry tickets. Direct local rates.';
+      let note = 'Covers 4x4 transport, tent camp gear, 3 meals a day and site entry tickets.';
 
       const groupAllowed = days === 3 || days === 5 || days === 7;
       if (effectiveFormat === 'Group' && !groupAllowed) {
         effectiveFormat = 'Private Guided';
-        note = `${days}-day routes run as private 4x4s only. Open group departures run on 3, 5 and 7-day schedules.`;
+        note = `${days}-day routes run as private 4x4s only. Open groups run on 3, 5 and 7-day schedules.`;
       }
 
       let baseUsd = 0;

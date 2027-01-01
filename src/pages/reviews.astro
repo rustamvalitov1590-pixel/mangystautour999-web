@@ -19,101 +19,114 @@ const breadcrumbSchema = {
   canonicalPath="/reviews"
   schema={breadcrumbSchema}
 >
-  <section class="masthead">
-    <div class="masthead-bg">
-      <img src="/images/fleet/steppe-trail.webp" alt="4x4 expedition driving along Mangystau steppe trail" width="1200" height="800" fetchpriority="high" />
-    </div>
+  <section class="sub-hero">
+    <img src="/images/fleet/steppe-trail.webp" alt="4x4 expedition driving along Mangystau steppe trail" width="1200" height="800" fetchpriority="high" />
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
         <span>Reviews</span>
       </nav>
-      <h1>Guest Reviews · 4.8 ★</h1>
-      <p style="margin-top: 0.9rem; max-width: 56ch; color: rgba(255,255,255,0.85);">
-        Feedback from solo travelers, couples and small groups who drove across Mangystau with our Aktau crew.
+      <h1>Guest reviews · 4.8 / 5</h1>
+      <p style="margin-top: 0.9rem; max-width: 54ch; color: rgba(255,255,255,0.85);">
+        Verified feedback from solo travelers, couples and small groups who crossed Mangystau with our Aktau team.
       </p>
     </div>
   </section>
 
-  <section class="band band-paper">
+  <section class="band">
     <div class="wrap">
+      <div class="split-head" data-reveal>
+        <h2>Notes from past trips</h2>
+        <p>Unedited reviews from Google Maps, 2GIS and direct guests, including original Italian texts where translated.</p>
+      </div>
+
       <div class="quotes-grid">
         {REVIEWS.map((r) => (
-          <div class="quote-col" data-reveal>
-            <div style="display:flex; justify-content:space-between; gap:0.5rem;">
-              <span class="mono" style="color: var(--clay);">★★★★★</span>
-              <span class="mono" style="color: var(--ink-3);">{r.date}</span>
+          <article class="quote-box" data-reveal>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.75rem; font-size: var(--t-xs); color: var(--ink-muted);">
+              <span style="color:#fff;">5.0 / 5</span>
+              <span>{r.date}</span>
             </div>
-            {r.languageNote && <span class="mono" style="color: var(--ink-3);">{r.languageNote}</span>}
+            {r.languageNote && (
+              <span style="font-size: var(--t-xs); color: var(--ink-muted);">{r.languageNote}</span>
+            )}
             <blockquote>“{r.text}”</blockquote>
             {r.originalText && (
-              <details style="font-size: var(--t-xs); color: var(--ink-3);">
-                <summary style="cursor:pointer; font-weight:600;">Original Italian text</summary>
-                <p style="margin-top:0.4rem; font-style:italic;">“{r.originalText}”</p>
+              <details style="font-size: var(--t-xs); color: var(--ink-muted);">
+                <summary style="cursor:pointer; color:#fff;">Original Italian text</summary>
+                <p style="margin-top:0.5rem; font-style:italic; color: var(--ink-muted);">“{r.originalText}”</p>
               </details>
             )}
-            <div>
-              <strong style="display:block; font-size:0.95rem;">{r.author}</strong>
-              <span class="mono" style="color: var(--ink-3);">{r.tour}</span>
+            <div style="padding-top: 0.5rem; border-top: 1px solid var(--line);">
+              <strong style="display:block; font-weight:500; color:#fff;">{r.author}</strong>
+              <span style="font-size: var(--t-xs); color: var(--ink-muted);">{r.tour}</span>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="band band-alt">
-    <div class="wrap-narrow">
-      <div class="section-top" data-reveal>
-        <div>
-          <span class="index-num">Leave Feedback</span>
-          <h2>Review Your Mangystau Trip</h2>
+  <section class="band" style="border-top: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="calc-layout">
+        <div data-reveal>
+          <h2>Leave feedback on your trip</h2>
+          <p class="muted" style="margin-top: 1rem; max-width: 44ch;">
+            Traveled to Bozzhyra, Airakty or Tuzbair with our crew? Share notes on the route, driver and camp setup for future travelers.
+          </p>
         </div>
-        <p>Tell future travelers about your route, driver and camp food.</p>
-      </div>
 
-      <form id="m999-review-form" class="form-fields" novalidate data-reveal>
-        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <div class="field">
-          <label for="rv-name">Your Name *</label>
-          <input id="rv-name" name="name" type="text" required placeholder="Your name" />
-        </div>
-        <div class="field">
-          <label for="rv-tour">Tour Taken</label>
-          <select id="rv-tour" name="tour">
-            <option value="7-day tour">7-Day Full Loop</option>
-            <option value="6-day tour">6-Day Private Loop</option>
-            <option value="5-day tour">5-Day Classic Circuit</option>
-            <option value="4-day tour">4-Day Private Tour</option>
-            <option value="3-day tour" selected>3-Day Bozzhyra Express</option>
-            <option value="2-day tour">2-Day Overnight Loop</option>
-            <option value="1-day tour">1-Day Private Route</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="rv-rating">Rating</label>
-          <select id="rv-rating" name="rating">
-            <option value="5">5 / 5: Excellent</option>
-            <option value="4">4 / 5: Very Good</option>
-            <option value="3">3 / 5: Good</option>
-            <option value="2">2 / 5: Fair</option>
-            <option value="1">1 / 5: Needs Work</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="rv-email">Email (optional, private)</label>
-          <input id="rv-email" name="email" type="email" placeholder="you@example.com" />
-        </div>
-        <div class="field field-full">
-          <label for="rv-notes">Your Review *</label>
-          <textarea id="rv-notes" name="notes" rows="4" required placeholder="Share what stood out on your trip..."></textarea>
-        </div>
-        <div class="field field-full">
-          <button type="submit" class="btn btn-clay" id="rv-submit">Submit Review</button>
-        </div>
-        <div id="rv-feedback" class="field-full form-msg" hidden role="status" aria-live="polite"></div>
-      </form>
+        <form id="m999-review-form" class="u-form" style="margin-top: 0;" novalidate data-reveal>
+          <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="u-form-row">
+            <div class="u-field">
+              <label for="rv-name">Your name *</label>
+              <input id="rv-name" name="name" type="text" required placeholder="Alex" />
+            </div>
+            <div class="u-field">
+              <label for="rv-email">Email (optional, private)</label>
+              <input id="rv-email" name="email" type="email" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="u-form-row">
+            <div class="u-field">
+              <label for="rv-tour">Route taken</label>
+              <select id="rv-tour" name="tour">
+                <option value="7-day tour">7-Day Full Loop</option>
+                <option value="6-day tour">6-Day Private Loop</option>
+                <option value="5-day tour">5-Day Classic Circuit</option>
+                <option value="4-day tour">4-Day Private Tour</option>
+                <option value="3-day tour" selected>3-Day Bozzhyra Express</option>
+                <option value="2-day tour">2-Day Overnight Loop</option>
+                <option value="1-day tour">1-Day Private Route</option>
+              </select>
+            </div>
+            <div class="u-field">
+              <label for="rv-rating">Rating</label>
+              <select id="rv-rating" name="rating">
+                <option value="5">5 / 5: Excellent</option>
+                <option value="4">4 / 5: Very good</option>
+                <option value="3">3 / 5: Good</option>
+                <option value="2">2 / 5: Fair</option>
+                <option value="1">1 / 5: Needs work</option>
+              </select>
+            </div>
+          </div>
+          <div class="u-field">
+            <label for="rv-notes">Your review *</label>
+            <textarea id="rv-notes" name="notes" rows="4" required placeholder="Share what stood out on your trip..."></textarea>
+          </div>
+          <button type="submit" class="bar-btn bar-btn-white" id="rv-submit">
+            <span>Submit review</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </button>
+          <div id="rv-feedback" class="form-msg" hidden role="status" aria-live="polite"></div>
+        </form>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -131,7 +144,7 @@ const breadcrumbSchema = {
       const notes = String(fd.get('notes') || '').trim();
       if (!name || !notes) {
         fb.hidden = false;
-        fb.className = 'field-full form-msg is-err';
+        fb.className = 'form-msg is-err';
         fb.textContent = 'Enter your name and review text.';
         return;
       }
@@ -152,7 +165,7 @@ const breadcrumbSchema = {
         });
       } catch {}
       fb.hidden = false;
-      fb.className = 'field-full form-msg is-ok';
+      fb.className = 'form-msg is-ok';
       fb.textContent = 'Thank you. Your review was sent to our team for verification.';
       form.reset();
       btn.disabled = false;

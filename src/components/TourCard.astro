@@ -8,45 +8,42 @@ interface Props {
 const { tour } = Astro.props;
 const hasGroup = Boolean(tour.pricing.groupPerPerson);
 const primaryPrice = hasGroup ? tour.pricing.groupPerPerson! : (tour.pricing.privateUnguided3 ?? tour.pricing.privateGuided3);
-const stopsLine = tour.highlights
-  .slice(0, 4)
-  .map((s) => s.split('(')[0].split('&')[0].trim())
-  .join(' · ');
 ---
 
 <article
-  class="tour-item"
+  class="tour-dark-card"
   data-reveal
   data-tour-formats={tour.formats.join(',').toLowerCase()}
   data-tour-days={tour.days}
 >
-  <div class="tour-item-head">
-    <span>{tour.days} {tour.days === 1 ? 'Day' : 'Days'}{tour.nights > 0 ? ` / ${tour.nights} ${tour.nights === 1 ? 'Night' : 'Nights'}` : ''}</span>
-    <span>{tour.formats.join(' · ')}</span>
-  </div>
-
-  <a href={`/tours/${tour.slug}`} class="tour-item-photo" aria-label={tour.name}>
+  <a href={`/tours/${tour.slug}`} class="tour-photo-box" aria-label={tour.name}>
     <img src={tour.cardImage} alt={tour.heroAlt} width="800" height="500" loading="lazy" decoding="async" />
+    <div class="photo-tags">
+      <span class="photo-tag">{tour.days} {tour.days === 1 ? 'day' : 'days'}</span>
+      {tour.formats.map((f) => (
+        <span class="photo-tag">{f}</span>
+      ))}
+    </div>
   </a>
 
-  <h3><a href={`/tours/${tour.slug}`}>{tour.name}</a></h3>
-  <p class="tour-item-route">{stopsLine}</p>
-  <p class="tour-item-desc">{tour.summary}</p>
-
-  <div class="tour-item-foot">
-    <div>
-      <span class="price-num" data-usd={primaryPrice}>${primaryPrice.toLocaleString('en-US')}</span>
-      <span class="price-note">
-        {hasGroup ? (
-          <>per person (group) · Private <span data-usd={tour.pricing.privateGuided3}>${tour.pricing.privateGuided3.toLocaleString('en-US')}</span></>
-        ) : tour.days === 1 ? (
-          <>per 4x4 (up to 4) · 6 routes</>
-        ) : (
-          <>per 4x4 (driver) · Guided <span data-usd={tour.pricing.privateGuided3}>${tour.pricing.privateGuided3.toLocaleString('en-US')}</span></>
-        )}
-      </span>
-    </div>
-
-    <a href={`/tours/${tour.slug}`} class="text-link">Route &amp; Dates →</a>
+  <div class="tour-meta-line">
+    <span>{tour.season} · {tour.distance}</span>
+    <span>
+      {hasGroup ? (
+        <>from <strong style="color:#fff; font-weight:500;" data-usd={primaryPrice}>${primaryPrice.toLocaleString('en-US')}</strong> / person</>
+      ) : (
+        <>from <strong style="color:#fff; font-weight:500;" data-usd={primaryPrice}>${primaryPrice.toLocaleString('en-US')}</strong> / 4x4</>
+      )}
+    </span>
   </div>
+
+  <h3><a href={`/tours/${tour.slug}`}>{tour.name}</a></h3>
+  <p class="tour-dark-desc">{tour.summary}</p>
+
+  <a href={`/tours/${tour.slug}`} class="bar-btn bar-btn-white">
+    <span>Tour details</span>
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+    </svg>
+  </a>
 </article>

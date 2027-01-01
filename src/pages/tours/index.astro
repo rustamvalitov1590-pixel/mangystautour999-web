@@ -21,38 +21,38 @@ const breadcrumbSchema = {
   canonicalPath="/tours"
   schema={breadcrumbSchema}
 >
-  <section class="masthead">
-    <div class="masthead-bg">
-      <img src="/images/tours/5-day.webp" alt="Mangystau off-road tracks across chalk ridges" width="1200" height="674" fetchpriority="high" />
-    </div>
+  <section class="sub-hero">
+    <img src="/images/tours/5-day.webp" alt="Mangystau off-road tracks across chalk ridges" width="1200" height="674" fetchpriority="high" />
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span>/</span>
-        <span>Tours</span>
+        <a href="/">Home</a><span>/</span><span>Tours</span>
       </nav>
-      <h1>2027 Mangystau Tours</h1>
-      <p style="margin-top: 0.9rem; max-width: 56ch; color: rgba(255,255,255,0.85);">
-        Seven 4x4 routes from Aktau, from single-day loops to the full 7-day circuit to Karynzharyk and Bozzhyra. Switch currency in the header for USD, EUR or KZT.
+      <h1>2027 Mangystau tours</h1>
+      <p class="muted" style="margin-top: 0.75rem; max-width: 54ch; color: rgba(255,255,255,0.85);">
+        Seven 4x4 routes from Aktau, from single-day loops to the full 7-day circuit across Bozzhyra, Tuzbair and Karynzharyk.
       </p>
     </div>
   </section>
 
-  <section class="band band-paper">
+  <section class="band">
     <div class="wrap">
-      <div class="section-top">
-        <div>
-          <span class="index-num">All 7 Itineraries</span>
-          <h2>Select Route &amp; Format</h2>
-        </div>
-        <div class="tabs" role="group" aria-label="Filter tours" id="catalog-filters">
-          <button type="button" class="tab-btn" data-tf="all" aria-pressed="true">All (7)</button>
-          <button type="button" class="tab-btn" data-tf="group" aria-pressed="false">Open Group (3, 5, 7d)</button>
-          <button type="button" class="tab-btn" data-tf="private" aria-pressed="false">Private 4x4 (1–7d)</button>
+      <div class="split-head">
+        <h2>All 7 itineraries</h2>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+          <div class="filter-row" style="margin:0;" role="group" aria-label="Filter tours" id="catalog-filters">
+            <button type="button" class="f-btn" data-tf="all" aria-pressed="true">All 7</button>
+            <button type="button" class="f-btn" data-tf="group" aria-pressed="false">Open group</button>
+            <button type="button" class="f-btn" data-tf="private" aria-pressed="false">Private 4x4</button>
+          </div>
+          <div class="cur-switch" role="group" aria-label="Currency">
+            <button type="button" data-currency="USD" aria-pressed="true">$</button>
+            <button type="button" data-currency="EUR" aria-pressed="false">€</button>
+            <button type="button" data-currency="KZT" aria-pressed="false">₸</button>
+          </div>
         </div>
       </div>
 
-      <div class="tours-grid" id="catalog-grid">
+      <div class="tours-two-col" id="catalog-grid">
         {TOURS.map((tour) => (
           <TourCard tour={tour} />
         ))}
@@ -60,55 +60,51 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <section class="band band-alt">
+  <section class="band" style="border-top: 1px solid var(--line);">
     <div class="wrap">
-      <div class="section-top" data-reveal>
+      <div class="split-head" data-reveal>
+        <h2>2027 rate table</h2>
         <div>
-          <span class="index-num">2027 Rate Table</span>
-          <h2>Private 4x4 vs. Open Group Prices</h2>
-        </div>
-        <div>
-          <p style="margin-bottom:0.85rem;">Multi-day private fares cover the whole 4x4, Aktau airport transfers, tent camp, 3 meals/day and entry tickets.</p>
-          <a href="/departures" class="text-link">View 61 Group Dates →</a>
+          <p style="margin-bottom: 0.85rem;">Multi-day private fares cover the whole 4x4, Aktau airport transfers, tent camp, 3 meals a day and entry tickets.</p>
+          <a href="/departures" class="u-link">See 61 open group dates</a>
         </div>
       </div>
 
-      <div style="overflow-x:auto; background: var(--paper-white); border: 1px solid var(--line-strong);" data-reveal>
-        <table style="width:100%; border-collapse:collapse; text-align:left; font-size: var(--t-sm); min-width: 680px;">
+      <div style="overflow-x:auto; border-top: 1px solid var(--line-strong);" data-reveal>
+        <table style="width:100%; border-collapse:collapse; text-align:left; font-size: var(--t-sm); min-width: 660px;">
           <thead>
-            <tr style="border-bottom: 2px solid var(--ink); font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--ink-3);">
-              <th style="padding: 1rem 1.25rem;">Route</th>
-              <th style="padding: 1rem;">Open Group (per person)</th>
-              <th style="padding: 1rem;">Private 1–3 Pax + English Guide</th>
-              <th style="padding: 1rem;">Private 1–3 Pax (Driver Only)</th>
-              <th style="padding: 1rem;">Private 4 Pax (Driver Only)</th>
+            <tr style="border-bottom: 1px solid var(--line-strong); color: var(--ink-muted);">
+              <th style="padding: 1rem 0; font-weight:400;">Route</th>
+              <th style="padding: 1rem; font-weight:400;">Open group / person</th>
+              <th style="padding: 1rem; font-weight:400;">Private 1–3 + English guide</th>
+              <th style="padding: 1rem; font-weight:400;">Private 1–3 (driver only)</th>
+              <th style="padding: 1rem; font-weight:400;">Private 4 (driver only)</th>
             </tr>
           </thead>
           <tbody>
             {TOURS.map((t) => (
               <tr style="border-bottom: 1px solid var(--line);">
-                <td style="padding: 1rem 1.25rem; font-weight: 700;">
-                  <a href={`/tours/${t.slug}`} style="text-decoration: underline; text-underline-offset: 3px;">{t.shortTitle}</a>
+                <td style="padding: 1rem 0;">
+                  <a href={`/tours/${t.slug}`} style="text-decoration: underline; text-underline-offset: 4px;">{t.shortTitle}</a>
                 </td>
                 <td style="padding: 1rem;">
                   {t.pricing.groupPerPerson ? (
-                    <strong data-usd={t.pricing.groupPerPerson}>${t.pricing.groupPerPerson.toLocaleString('en-US')}</strong>
+                    <span data-usd={t.pricing.groupPerPerson}>${t.pricing.groupPerPerson.toLocaleString('en-US')}</span>
                   ) : (
-                    <span style="color: var(--ink-3);">Private only</span>
+                    <span class="muted">Private only</span>
                   )}
                 </td>
                 <td style="padding: 1rem;">
-                  <strong data-usd={t.pricing.privateGuided3}>${t.pricing.privateGuided3.toLocaleString('en-US')}</strong>
-                  {t.days === 1 && <span class="mono" style="display:block; color: var(--ink-3);">incl. +$60 guide</span>}
+                  <span data-usd={t.pricing.privateGuided3}>${t.pricing.privateGuided3.toLocaleString('en-US')}</span>
                 </td>
                 <td style="padding: 1rem;">
                   {t.pricing.privateUnguided3 ? (
-                    <strong data-usd={t.pricing.privateUnguided3}>${t.pricing.privateUnguided3.toLocaleString('en-US')}</strong>
+                    <span data-usd={t.pricing.privateUnguided3}>${t.pricing.privateUnguided3.toLocaleString('en-US')}</span>
                   ) : '-'}
                 </td>
                 <td style="padding: 1rem;">
                   {t.pricing.privateUnguided4 ? (
-                    <strong data-usd={t.pricing.privateUnguided4}>${t.pricing.privateUnguided4.toLocaleString('en-US')}</strong>
+                    <span data-usd={t.pricing.privateUnguided4}>${t.pricing.privateUnguided4.toLocaleString('en-US')}</span>
                   ) : '-'}
                 </td>
               </tr>
@@ -119,16 +115,14 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <BookingSection heading="Ask About Any Route" />
+  <BookingSection heading="Ask about any route" />
 </BaseLayout>
 
 <script is:inline>
   (() => {
     const bar = document.getElementById('catalog-filters');
-    const grid = document.getElementById('catalog-grid');
-    if (!bar || !grid) return;
-    const cards = grid.querySelectorAll('.tour-item');
-    bar.querySelectorAll('[data-tf]').forEach((btn) => {
+    const cards = document.querySelectorAll('#catalog-grid .tour-dark-card');
+    bar?.querySelectorAll('[data-tf]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.getAttribute('data-tf') || 'all';
         bar.querySelectorAll('[data-tf]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
