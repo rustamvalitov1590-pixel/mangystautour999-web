@@ -17,19 +17,33 @@ const {
 
 const maxAll = limit ?? 999;
 const tableId = `dep-${Math.random().toString(36).slice(2, 7)}`;
+
+function formatDateRange(start: string, end: string, year: number): string {
+  const [sDay, sMon] = start.split(' ');
+  const [eDay, eMon] = end.split(' ');
+  if (sMon && sMon === eMon) {
+    return `${sDay}–${eDay} ${sMon} ${year}`;
+  }
+  return `${start} – ${end} ${year}`;
+}
+
+function durationLabel(slug: string): string {
+  const days = slug.split('-')[0];
+  return `${days} days`;
+}
 ---
 
 <div id={tableId} data-dep-table>
-  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.85rem; margin-bottom:1.5rem;">
-    <div class="filter-row" style="margin:0;" role="group" aria-label="Filter by month">
-      <button type="button" class="f-btn" data-dep-month="ALL" aria-pressed="true">All 2027</button>
+  <div class="dep-toolbar">
+    <div class="dep-months-strip" role="group" aria-label="Filter by month">
+      <button type="button" class="f-btn" data-dep-month="ALL" aria-pressed="true">All</button>
       {DEPARTURE_MONTHS.map((m) => (
         <button type="button" class="f-btn" data-dep-month={m} aria-pressed="false">{m}</button>
       ))}
     </div>
 
     {showTourFilter && (
-      <div class="filter-row" style="margin:0;" role="group" aria-label="Filter by length">
+      <div class="dep-len-bar" role="group" aria-label="Filter by length">
         <button type="button" class="f-btn" data-dep-tour="ALL" aria-pressed="true">All</button>
         <button type="button" class="f-btn" data-dep-tour="3-day" aria-pressed="false">3 days</button>
         <button type="button" class="f-btn" data-dep-tour="5-day" aria-pressed="false">5 days</button>
@@ -38,30 +52,49 @@ const tableId = `dep-${Math.random().toString(36).slice(2, 7)}`;
     )}
   </div>
 
+  <div class="dep-head" aria-hidden="true">
+    <span>Dates</span>
+    <span>Route</span>
+    <span style="text-align:right;">Per person</span>
+    <span></span>
+  </div>
+
   <div class="dep-list">
-    {items.map((dep, idx) => (
-      <div class={`dep-row ${idx >= maxAll ? 'is-hidden' : ''}`} data-row-month={dep.month} data-row-tour={dep.tourSlug}>
-        <div class="dep-dates">{dep.start} – {dep.end}, {dep.year}</div>
-        <div class="dep-name">
-          <strong><a href={`/tours/${dep.tourSlug}`}>{dep.tourLabel}</a></strong>
-          <span>3 to 4 guests per 4x4 · Tent camp · 3 meals a day</span>
+    {items.map((dep, idx) => {
+      const rangeText = formatDateRange(dep.start, dep.end, dep.year);
+      return (
+        <div class={`dep-row ${idx >= maxAll ? 'is-hidden' : ''}`} data-row-month={dep.month} data-row-tour={dep.tourSlug}>
+          <div class="dep-top">
+            <span class="dep-dates">{rangeText}</span>
+            <span class="dep-dur-mobile">{durationLabel(dep.tourSlug)}</span>
+          </div>
+
+          <div class="dep-name">
+            <strong><a href={`/tours/${dep.tourSlug}`}>{dep.tourLabel}</a></strong>
+            <span>3–4 guests per 4x4 · Tent camp · 3 meals</span>
+          </div>
+
+          <div class="dep-foot">
+            <div class="dep-cost">
+              <strong data-usd={dep.priceUsd}>${dep.priceUsd.toLocaleString('en-US')}</strong>
+              <small>/ person</small>
+            </div>
+
+            <button
+              type="button"
+              class="dep-reserve-btn"
+              data-reserve-tour={dep.tourSlug}
+              data-reserve-date={rangeText}
+            >
+              <span>Reserve</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <div class="dep-cost">
-          <span data-usd={dep.priceUsd}>${dep.priceUsd.toLocaleString('en-US')}</span>
-        </div>
-        <div class="dep-cta">
-          <button
-            type="button"
-            class="bar-btn bar-btn-outline bar-btn-inline"
-            style="padding: 0.58rem 1rem;"
-            data-reserve-tour={dep.tourSlug}
-            data-reserve-date={`${dep.start} – ${dep.end}, ${dep.year}`}
-          >
-            <span>Reserve</span>
-          </button>
-        </div>
-      </div>
-    ))}
+      );
+    })}
   </div>
 
   <p data-dep-empty hidden style="padding:1.5rem 0; color: var(--ink-muted); font-size: var(--t-sm);">
@@ -70,8 +103,8 @@ const tableId = `dep-${Math.random().toString(36).slice(2, 7)}`;
 
   {compact && (
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; padding-top:1.5rem;">
-      <span class="muted" style="font-size: var(--t-xs);">Filter any month above or browse all {items.length} scheduled 2027 dates</span>
-      <a href="/departures" class="u-link">Full 2027 schedule ({items.length} dates)</a>
+      <span class="muted" style="font-size: var(--t-xs);">Showing first {Math.min(maxAll, items.length)} dates · filter any month above</span>
+      <a href="/departures" class="u-link">All {items.length} scheduled dates</a>
     </div>
   )}
 </div>
