@@ -2,194 +2,95 @@
 import { SITE } from '../data/site';
 ---
 
-<div class="config-shell" id="expedition-configurator">
-  <div class="config-card" data-reveal>
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-      <span class="mono" id="cfg-step-label" style="color: var(--accent-hover);">STEP 01 / 05</span>
-      <span class="mono" style="color: var(--ink-light-dim);">Live 2027 Direct Rates</span>
-    </div>
-
-    <div class="config-progress" aria-hidden="true">
-      <div class="config-progress-seg is-done" data-seg="1"></div>
-      <div class="config-progress-seg" data-seg="2"></div>
-      <div class="config-progress-seg" data-seg="3"></div>
-      <div class="config-progress-seg" data-seg="4"></div>
-      <div class="config-progress-seg" data-seg="5"></div>
-    </div>
-
-    <!-- Step 1: Season -->
-    <div class="config-step" data-cfg-step="1">
-      <h3>When are you planning to travel?</h3>
-      <p style="font-size: var(--text-sm); color: var(--ink-light-soft); margin-top: 0.45rem;">
-        Seasonal heat and daylight shape daily departure hours and camp locations.
-      </p>
-      <div class="config-options" role="radiogroup" aria-label="Travel season">
-        <button type="button" class="config-opt" role="radio" aria-checked="true" data-field="season" data-value="Spring (Apr–May)">
-          <strong>Spring · Apr to May</strong>
-          <span>Blooming steppe, wild tulips, crisp visibility and +18 °C to +25 °C daytime highs.</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="season" data-value="Autumn (Sep–Oct)">
-          <strong>Autumn · Sep to Oct</strong>
-          <span>Mild velvet season (+20 °C to +25 °C), clear skies and calm sunset camps.</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="season" data-value="Summer (Jun–Aug)">
-          <strong>Summer · Jun to Aug</strong>
-          <span>Early sunrise and late afternoon canyon walks with air-conditioned 4x4 transfers.</span>
-        </button>
+<div class="calc-layout" id="trip-calculator">
+  <div class="calc-groups" data-reveal>
+    <div>
+      <div class="calc-group-label">
+        <span>01 / Trip Length</span>
+        <span id="calc-km-hint">923 km asphalt · 321 km off-road</span>
+      </div>
+      <div class="seg-grid" role="group" aria-label="Trip days">
+        {[1, 2, 3, 4, 5, 6, 7].map((d) => (
+          <button type="button" class="seg-btn" data-calc-days={d} aria-pressed={d === 5 ? 'true' : 'false'}>
+            {d} {d === 1 ? 'Day' : 'Days'}
+          </button>
+        ))}
       </div>
     </div>
 
-    <!-- Step 2: Duration -->
-    <div class="config-step" data-cfg-step="2" hidden>
-      <h3>Choose expedition length</h3>
-      <p style="font-size: var(--text-sm); color: var(--ink-light-soft); margin-top: 0.45rem;">
-        Group departures run on 3-day, 5-day and 7-day schedules. Private 4x4 tours cover 1 to 7 days.
-      </p>
-      <div class="config-options" role="radiogroup" aria-label="Trip duration">
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="days" data-value="1">
-          <strong>1 Day · Express</strong>
-          <span>Pick from 6 private routes including Bozzhyra, Torysh or Tuzbair.</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="days" data-value="3">
-          <strong>3 Days · Highlights Loop</strong>
-          <span>Torysh, Sherkala, Airakty, Bozzhyra upper/lower and Kyzylkup (880 km).</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="true" data-field="days" data-value="5">
-          <strong>5 Days · Classic Circuit</strong>
-          <span>Adds Tuzbair salt flat, Ybykty-Sai Gorge and Tuyesu dunes (1,244 km).</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="days" data-value="7">
-          <strong>7 Days · Full Mangystau</strong>
-          <span>All 15 sites including Cape Zhygylgan, Shakpak-Ata and Karynzharyk (1,510 km).</span>
-        </button>
+    <div>
+      <div class="calc-group-label">
+        <span>02 / Vehicle &amp; Format</span>
+        <span>Group dates run on 3, 5 &amp; 7 days</span>
+      </div>
+      <div class="seg-grid" role="group" aria-label="Tour format">
+        <button type="button" class="seg-btn" data-calc-format="Group" aria-pressed="true">Open Group ($160/day)</button>
+        <button type="button" class="seg-btn" data-calc-format="Private Guided" aria-pressed="false">Private 4x4 + English Guide</button>
+        <button type="button" class="seg-btn" data-calc-format="Private Driver" aria-pressed="false">Private 4x4 (Driver Only)</button>
       </div>
     </div>
 
-    <!-- Step 3: Format -->
-    <div class="config-step" data-cfg-step="3" hidden>
-      <h3>Open group or private 4x4?</h3>
-      <p style="font-size: var(--text-sm); color: var(--ink-light-soft); margin-top: 0.45rem;">
-        Join a scheduled 2027 departure to split vehicle costs, or reserve an exclusive 4x4 on your dates.
-      </p>
-      <div class="config-options" role="radiogroup" aria-label="Tour format">
-        <button type="button" class="config-opt" role="radio" aria-checked="true" data-field="format" data-value="Group">
-          <strong>Open Group Tour</strong>
-          <span>$160 per person per day on fixed 3, 5 and 7-day dates (3 to 4 guests per 4x4).</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="format" data-value="Private Guided">
-          <strong>Private 4x4 + English Guide</strong>
-          <span>Exclusive vehicle for 1 to 3 guests with dedicated English-speaking guide ($480/day).</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="format" data-value="Private Driver">
-          <strong>Private 4x4 (Driver Only)</strong>
-          <span>Up to 3 guests ($420/day) or 4 guests ($600/day) with experienced local driver.</span>
-        </button>
+    <div>
+      <div class="calc-group-label">
+        <span>03 / Travelers</span>
+        <span>Guided 4x4 fits up to 3 guests; driver-only fits 4</span>
+      </div>
+      <div class="seg-grid" role="group" aria-label="Number of travelers">
+        {[1, 2, 3, 4].map((g) => (
+          <button type="button" class="seg-btn" data-calc-guests={g} aria-pressed={g === 2 ? 'true' : 'false'}>
+            {g} {g === 1 ? 'Guest' : 'Guests'}
+          </button>
+        ))}
       </div>
     </div>
 
-    <!-- Step 4: Party Size -->
-    <div class="config-step" data-cfg-step="4" hidden>
-      <h3>How many travelers in your party?</h3>
-      <p style="font-size: var(--text-sm); color: var(--ink-light-soft); margin-top: 0.45rem;">
-        Every 4x4 seats up to 3 guests with a dedicated guide, or 4 guests on unguided routes.
-      </p>
-      <div class="config-options" role="radiogroup" aria-label="Number of travelers">
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="guests" data-value="1">
-          <strong>1 Traveler (Solo)</strong>
-          <span>Join a scheduled group date or book a private 4x4.</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="true" data-field="guests" data-value="2">
-          <strong>2 Travelers (Pair)</strong>
-          <span>Double tent available on request; ideal for group or private 4x4.</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="guests" data-value="3">
-          <strong>3 Travelers (Small Crew)</strong>
-          <span>Fills one full guided 4x4 at the same per-person rate as a group tour.</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="guests" data-value="4">
-          <strong>4 Travelers (Full Car)</strong>
-          <span>Private unguided 4x4 or two vehicles for guided comfort.</span>
-        </button>
+    <div>
+      <div class="calc-group-label">
+        <span>04 / Optional Kogez Yurt (Private 2–7 Days)</span>
+        <span>Hot showers, dinner &amp; breakfast included</span>
       </div>
-    </div>
-
-    <!-- Step 5: Camp Preference -->
-    <div class="config-step" data-cfg-step="5" hidden>
-      <h3>Overnight camp style</h3>
-      <p style="font-size: var(--text-sm); color: var(--ink-light-soft); margin-top: 0.45rem;">
-        All multi-day tours include individual tents, self-inflating mats, sleeping bags and 3 meals/day.
-      </p>
-      <div class="config-options" role="radiogroup" aria-label="Overnight accommodation">
-        <button type="button" class="config-opt" role="radio" aria-checked="true" data-field="camp" data-value="Desert Tent Camp">
-          <strong>Expedition Tent Camps (Included)</strong>
-          <span>Pitch directly inside canyons and below Bozzhyra cliffs under dark skies.</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="camp" data-value="Add Shared Yurt at Kogez">
-          <strong>+1 Night Shared Yurt at Kogez</strong>
-          <span>Private tours only: +$30/person with hot showers, cafe dinner and breakfast.</span>
-        </button>
-        <button type="button" class="config-opt" role="radio" aria-checked="false" data-field="camp" data-value="Add Private VIP Yurt">
-          <strong>+1 Night Private VIP Yurt (2 pax)</strong>
-          <span>Private tours only: +$100/yurt with twin or double bed, showers and meals.</span>
-        </button>
+      <div class="seg-grid" role="group" aria-label="Kogez yurt add-on">
+        <button type="button" class="seg-btn" data-calc-yurt="none" aria-pressed="true">Tents Only (Included)</button>
+        <button type="button" class="seg-btn" data-calc-yurt="shared" aria-pressed="false">+1 Night Shared Yurt (+$30/p)</button>
+        <button type="button" class="seg-btn" data-calc-yurt="vip" aria-pressed="false">+1 Night Private VIP Yurt (+$100)</button>
       </div>
-    </div>
-
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; padding-top:0.5rem; border-top:1px solid var(--border-dark);">
-      <button type="button" class="btn btn-outline-light btn-sm" id="cfg-prev" disabled>Back</button>
-      <button type="button" class="btn btn-primary btn-sm" id="cfg-next">Next Step</button>
     </div>
   </div>
 
-  <!-- Live Price Summary Card -->
-  <aside class="config-summary" data-reveal aria-live="polite">
+  <aside class="calc-receipt" data-reveal aria-live="polite">
     <div>
-      <span class="eyebrow" style="margin-bottom:0.35rem;">Estimated 2027 Quote</span>
-      <div class="config-price-big" id="cfg-total-price">$1,600</div>
-      <div id="cfg-per-person" style="font-size: var(--text-xs); color: var(--ink-dark-soft); margin-top:0.25rem;">
-        $800 per person · 2 travelers
-      </div>
+      <span class="mono" style="color: var(--clay-light); text-transform: uppercase;">2027 Direct Price Estimate</span>
+      <div class="calc-total" id="rc-total" style="margin-top: 0.4rem;">$1,600</div>
+      <div class="mono" id="rc-per" style="color: var(--dark-ink-2); margin-top: 0.35rem;">$800 per person · 2 guests</div>
     </div>
 
-    <div class="config-summary-list">
-      <div class="config-summary-row">
-        <span>Season</span>
-        <strong id="cfg-sum-season">Spring (Apr–May)</strong>
-      </div>
-      <div class="config-summary-row">
+    <div class="receipt-rows">
+      <div class="receipt-row">
         <span>Route</span>
-        <strong id="cfg-sum-days">5-Day Classic Circuit</strong>
+        <strong id="rc-route">5-Day Classic Circuit</strong>
       </div>
-      <div class="config-summary-row">
+      <div class="receipt-row">
         <span>Format</span>
-        <strong id="cfg-sum-format">Open Group</strong>
+        <strong id="rc-format">Open Group</strong>
       </div>
-      <div class="config-summary-row">
+      <div class="receipt-row">
         <span>Travelers</span>
-        <strong id="cfg-sum-guests">2 guests</strong>
+        <strong id="rc-guests">2 guests</strong>
       </div>
-      <div class="config-summary-row">
-        <span>Overnight</span>
-        <strong id="cfg-sum-camp">Desert Tent Camp</strong>
+      <div class="receipt-row">
+        <span>Sleeping</span>
+        <strong id="rc-yurt">Tent camps</strong>
       </div>
     </div>
 
-    <p id="cfg-note" style="font-size: 0.78rem; color: var(--ink-dark-dim); margin: 0;">
-      Includes 4x4 transport, camp gear, 3 meals/day and entry tickets. No agency commission.
+    <p id="rc-note" style="font-size: 0.8rem; color: var(--dark-ink-2); margin: 0;">
+      Covers 4x4 transport, camp tents, mats, sleeping bags, 3 meals/day and entry tickets.
     </p>
 
-    <div style="display:grid; gap:0.6rem;">
-      <button type="button" class="btn btn-primary" id="cfg-apply-form">
-        Lock Dates in Booking Form
-      </button>
-      <a
-        id="cfg-whatsapp"
-        href={SITE.socials.whatsappBase}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-whatsapp"
-      >
-        Send Configuration via WhatsApp
+    <div style="display:grid; gap:0.55rem;">
+      <button type="button" class="btn btn-clay" id="rc-apply">Put Into Booking Form</button>
+      <a id="rc-wa" href={SITE.socials.whatsappBase} target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+        Send Estimate to WhatsApp
       </a>
     </div>
   </aside>
@@ -197,73 +98,47 @@ import { SITE } from '../data/site';
 
 <script is:inline define:vars={{ waBase: SITE.socials.whatsappBase }}>
   (() => {
-    const root = document.getElementById('expedition-configurator');
+    const root = document.getElementById('trip-calculator');
     if (!root) return;
 
-    const state = {
-      step: 1,
-      season: 'Spring (Apr–May)',
-      days: 5,
-      format: 'Group',
-      guests: 2,
-      camp: 'Desert Tent Camp',
+    const ROUTE_INFO = {
+      1: { name: '1-Day Private Route (1–6)', km: '300 to 685 km depending on route' },
+      2: { name: '2-Day Overnight Loop', km: '900 to 1,000 km total' },
+      3: { name: '3-Day Bozzhyra Express', km: '724 km asphalt · 156 km off-road' },
+      4: { name: '4-Day Salt Flats & Bozzhyra', km: '923 km asphalt · 321 km off-road' },
+      5: { name: '5-Day Classic Circuit', km: '923 km asphalt · 321 km off-road' },
+      6: { name: '6-Day Northern & Southern Loop', km: '890 km asphalt · 345 km off-road' },
+      7: { name: '7-Day Full Mangystau Loop', km: '810 km asphalt · 700 km off-road' },
     };
 
-    const DAY_LABELS = {
-      1: '1-Day Private Route',
-      3: '3-Day Bozzhyra Express',
-      5: '5-Day Classic Circuit',
-      7: '7-Day Full Expedition',
-    };
-
-    const stepEls = root.querySelectorAll('[data-cfg-step]');
-    const segEls = root.querySelectorAll('[data-seg]');
-    const prevBtn = document.getElementById('cfg-prev');
-    const nextBtn = document.getElementById('cfg-next');
-    const stepLabel = document.getElementById('cfg-step-label');
-
-    const totalEl = document.getElementById('cfg-total-price');
-    const perEl = document.getElementById('cfg-per-person');
-    const sumSeason = document.getElementById('cfg-sum-season');
-    const sumDays = document.getElementById('cfg-sum-days');
-    const sumFormat = document.getElementById('cfg-sum-format');
-    const sumGuests = document.getElementById('cfg-sum-guests');
-    const sumCamp = document.getElementById('cfg-sum-camp');
-    const noteEl = document.getElementById('cfg-note');
-    const waEl = document.getElementById('cfg-whatsapp');
-    const applyBtn = document.getElementById('cfg-apply-form');
+    const state = { days: 5, format: 'Group', guests: 2, yurt: 'none' };
 
     const getCur = () => {
       try { return localStorage.getItem('m999_currency') || 'USD'; } catch { return 'USD'; }
     };
+    const fmt = (usd) => (typeof window.formatM999Price === 'function' ? window.formatM999Price(usd, getCur()) : `$${Math.round(usd).toLocaleString('en-US')}`);
 
-    const fmtPrice = (usd) => {
-      if (typeof window.formatM999Price === 'function') {
-        return window.formatM999Price(usd, getCur());
-      }
-      return `$${Math.round(usd).toLocaleString('en-US')}`;
-    };
-
-    const computePrice = () => {
-      const days = Number(state.days);
-      const guests = Number(state.guests);
+    const compute = () => {
+      const { days, guests, yurt } = state;
       let effectiveFormat = state.format;
-      let note = 'Includes 4x4 transport, camp gear, 3 meals/day and entry tickets. Direct local pricing.';
+      let note = 'Covers 4x4 transport, camp gear, 3 meals/day and entry tickets. Direct local rates.';
 
-      if (days === 1 && effectiveFormat === 'Group') {
-        effectiveFormat = 'Private Driver';
-        note = '1-day tours run as private 4x4 vehicles ($360 to $390/car for up to 4 guests; +$60 optional English guide).';
+      const groupAllowed = days === 3 || days === 5 || days === 7;
+      if (effectiveFormat === 'Group' && !groupAllowed) {
+        effectiveFormat = 'Private Guided';
+        note = `${days}-day routes run as private 4x4s only. Open group departures run on 3, 5 and 7-day schedules.`;
       }
 
       let baseUsd = 0;
       if (days === 1) {
         baseUsd = effectiveFormat === 'Private Guided' ? 420 : 360;
+        note = 'Routes 1, 2, 4 and 6 are $360/car; Routes 3 and 5 (Bozzhyra) are $390/car. English guide +$60/day.';
       } else if (effectiveFormat === 'Group') {
         baseUsd = days * 160 * guests;
       } else if (effectiveFormat === 'Private Guided') {
         if (guests === 4) {
           baseUsd = days * 480 * 2;
-          note = 'A guided 4x4 seats up to 3 guests (guide takes the 4th seat). 4 guests require 2 guided cars or 1 unguided 4x4.';
+          note = 'A guided 4x4 seats up to 3 guests (guide takes seat 4). For 4 guests: 2 guided cars or 1 driver-only 4x4.';
         } else {
           baseUsd = days * 480;
         }
@@ -271,99 +146,75 @@ import { SITE } from '../data/site';
         baseUsd = guests === 4 ? days * 600 : days * 420;
       }
 
-      let campExtra = 0;
+      let extra = 0;
+      let yurtLabel = days === 1 ? 'Day trip' : 'Tent camps';
       if (days > 1 && effectiveFormat !== 'Group') {
-        if (state.camp === 'Add Shared Yurt at Kogez') campExtra = 30 * guests;
-        if (state.camp === 'Add Private VIP Yurt') campExtra = 100 * Math.ceil(guests / 2);
-      } else if (effectiveFormat === 'Group' && state.camp !== 'Desert Tent Camp') {
-        note = 'Open group departures camp in expedition tents throughout. Switch to Private 4x4 to add a Kogez yurt night.';
+        if (yurt === 'shared') {
+          extra = 30 * guests;
+          yurtLabel = 'Tents + 1 night shared yurt';
+        } else if (yurt === 'vip') {
+          extra = 100 * Math.ceil(guests / 2);
+          yurtLabel = 'Tents + 1 night VIP yurt';
+        }
+      } else if (effectiveFormat === 'Group' && yurt !== 'none') {
+        note = 'Group tours camp in tents throughout. Switch to Private 4x4 to add a yurt night at Kogez.';
       }
 
-      const totalUsd = baseUsd + campExtra;
-      return { totalUsd, perUsd: totalUsd / guests, effectiveFormat, note };
+      const total = baseUsd + extra;
+      return { total, per: total / guests, effectiveFormat, yurtLabel, note };
     };
 
     const render = () => {
-      stepEls.forEach((el) => {
-        el.hidden = Number(el.getAttribute('data-cfg-step')) !== state.step;
-      });
-      segEls.forEach((seg) => {
-        seg.classList.toggle('is-done', Number(seg.getAttribute('data-seg')) <= state.step);
-      });
-      if (stepLabel) stepLabel.textContent = `STEP 0${state.step} / 05`;
-      if (prevBtn) prevBtn.disabled = state.step === 1;
-      if (nextBtn) nextBtn.textContent = state.step === 5 ? 'Check Availability ↓' : 'Next Step';
+      const r = compute();
+      const info = ROUTE_INFO[state.days];
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set('calc-km-hint', info.km);
+      set('rc-total', fmt(r.total));
+      set('rc-per', `${fmt(r.per)} per person · ${state.guests} ${state.guests === 1 ? 'guest' : 'guests'}`);
+      set('rc-route', info.name);
+      set('rc-format', r.effectiveFormat);
+      set('rc-guests', `${state.guests} ${state.guests === 1 ? 'guest' : 'guests'}`);
+      set('rc-yurt', r.yurtLabel);
+      set('rc-note', r.note);
 
-      const { totalUsd, perUsd, effectiveFormat, note } = computePrice();
-      if (totalEl) totalEl.textContent = fmtPrice(totalUsd);
-      if (perEl) perEl.textContent = `${fmtPrice(perUsd)} per person · ${state.guests} ${state.guests === 1 ? 'traveler' : 'travelers'}`;
-      if (sumSeason) sumSeason.textContent = state.season;
-      if (sumDays) sumDays.textContent = DAY_LABELS[state.days] || `${state.days}-Day Tour`;
-      if (sumFormat) sumFormat.textContent = effectiveFormat;
-      if (sumGuests) sumGuests.textContent = `${state.guests} ${state.guests === 1 ? 'guest' : 'guests'}`;
-      if (sumCamp) sumCamp.textContent = state.days === 1 ? 'Day trip (no overnight)' : state.camp;
-      if (noteEl) noteEl.textContent = note;
-
-      const waMsg = `Hello Mangystau Tour 999! Route configurator request: ${DAY_LABELS[state.days]} | Format: ${effectiveFormat} | Season: ${state.season} | Travelers: ${state.guests} | Camp: ${state.camp} | Estimate: $${totalUsd}. Please confirm available dates.`;
-      if (waEl) waEl.setAttribute('href', `${waBase}?text=${encodeURIComponent(waMsg)}`);
+      const wa = document.getElementById('rc-wa');
+      const msg = `Hello Mangystau Tour 999! Price calculator inquiry: ${info.name} | ${r.effectiveFormat} | ${state.guests} guests | ${r.yurtLabel} | Estimate: $${r.total}. Please check dates.`;
+      if (wa) wa.setAttribute('href', `${waBase}?text=${encodeURIComponent(msg)}`);
     };
 
-    root.querySelectorAll('.config-opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const field = btn.getAttribute('data-field');
-        const val = btn.getAttribute('data-value');
-        if (!field || val === null) return;
-
-        btn.parentElement?.querySelectorAll('.config-opt').forEach((b) => b.setAttribute('aria-checked', 'false'));
-        btn.setAttribute('aria-checked', 'true');
-
-        if (field === 'days' || field === 'guests') {
-          state[field] = Number(val);
-        } else {
-          state[field] = val;
-        }
-        render();
-        if (state.step < 5) {
-          setTimeout(() => {
-            state.step += 1;
-            render();
-          }, 160);
-        }
+    const bindGroup = (attr, key, isNum = false) => {
+      root.querySelectorAll(`[${attr}]`).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          root.querySelectorAll(`[${attr}]`).forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          const v = btn.getAttribute(attr);
+          state[key] = isNum ? Number(v) : v;
+          render();
+        });
       });
-    });
+    };
 
-    prevBtn?.addEventListener('click', () => {
-      if (state.step > 1) {
-        state.step -= 1;
-        render();
-      }
-    });
+    bindGroup('data-calc-days', 'days', true);
+    bindGroup('data-calc-format', 'format', false);
+    bindGroup('data-calc-guests', 'guests', true);
+    bindGroup('data-calc-yurt', 'yurt', false);
 
-    const sendToBookingForm = () => {
-      const { effectiveFormat } = computePrice();
+    document.getElementById('rc-apply')?.addEventListener('click', () => {
+      const r = compute();
+      const info = ROUTE_INFO[state.days];
       window.dispatchEvent(
         new CustomEvent('m999:prefill', {
           detail: {
             tour: `${state.days}-day`,
-            format: effectiveFormat === 'Group' ? 'Group' : 'Private',
+            format: r.effectiveFormat === 'Group' ? 'Group' : 'Private',
             guests: state.guests,
-            notes: `Configured route: ${DAY_LABELS[state.days]}, ${effectiveFormat}, ${state.season}, ${state.camp}.`,
+            notes: `Trip calculator: ${info.name}, ${r.effectiveFormat}, ${state.guests} guests, ${r.yurtLabel} (est. $${r.total}).`,
           },
         }),
       );
       document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' });
-    };
-
-    nextBtn?.addEventListener('click', () => {
-      if (state.step < 5) {
-        state.step += 1;
-        render();
-      } else {
-        sendToBookingForm();
-      }
     });
 
-    applyBtn?.addEventListener('click', sendToBookingForm);
     window.addEventListener('m999:currency', render);
     render();
   })();

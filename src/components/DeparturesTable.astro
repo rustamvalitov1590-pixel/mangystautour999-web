@@ -16,74 +16,62 @@ const {
 } = Astro.props;
 
 const maxAll = limit ?? 999;
-const tableId = `dep-table-${Math.random().toString(36).slice(2, 7)}`;
+const tableId = `dep-${Math.random().toString(36).slice(2, 7)}`;
 ---
 
-<div class="departures-panel" id={tableId} data-dep-table>
-  <div class="departures-toolbar">
-    <div class="filter-bar" role="group" aria-label="Filter departures by month">
-      <button type="button" class="filter-pill" data-dep-month="ALL" aria-pressed="true">All 2027</button>
+<div id={tableId} data-dep-table>
+  <div class="timetable-bar">
+    <div class="tabs" role="group" aria-label="Filter by month">
+      <button type="button" class="tab-btn" data-dep-month="ALL" aria-pressed="true">All 2027</button>
       {DEPARTURE_MONTHS.map((m) => (
-        <button type="button" class="filter-pill" data-dep-month={m} aria-pressed="false">{m}</button>
+        <button type="button" class="tab-btn" data-dep-month={m} aria-pressed="false">{m}</button>
       ))}
     </div>
 
     {showTourFilter && (
-      <div class="filter-bar" role="group" aria-label="Filter departures by duration">
-        <button type="button" class="filter-pill" data-dep-tour="ALL" aria-pressed="true">All Durations</button>
-        <button type="button" class="filter-pill" data-dep-tour="3-day" aria-pressed="false">3 Days</button>
-        <button type="button" class="filter-pill" data-dep-tour="5-day" aria-pressed="false">5 Days</button>
-        <button type="button" class="filter-pill" data-dep-tour="7-day" aria-pressed="false">7 Days</button>
+      <div class="tabs" role="group" aria-label="Filter by length">
+        <button type="button" class="tab-btn" data-dep-tour="ALL" aria-pressed="true">All</button>
+        <button type="button" class="tab-btn" data-dep-tour="3-day" aria-pressed="false">3 Days</button>
+        <button type="button" class="tab-btn" data-dep-tour="5-day" aria-pressed="false">5 Days</button>
+        <button type="button" class="tab-btn" data-dep-tour="7-day" aria-pressed="false">7 Days</button>
       </div>
     )}
   </div>
 
-  <div class="departures-list">
+  <div>
     {items.map((dep, idx) => (
-      <div class={`departure-row ${idx >= maxAll ? 'is-hidden' : ''}`} data-row-month={dep.month} data-row-tour={dep.tourSlug}>
-        <div class="dep-date">
-          {dep.start} – {dep.end}, {dep.year}
+      <div class={`dep-row ${idx >= maxAll ? 'is-hidden' : ''}`} data-row-month={dep.month} data-row-tour={dep.tourSlug}>
+        <div class="dep-dates">{dep.start} – {dep.end}, {dep.year}</div>
+        <div class="dep-name">
+          <strong><a href={`/tours/${dep.tourSlug}`}>{dep.tourLabel}</a></strong>
+          <span>3 to 4 guests per 4x4 · Tent camp · 3 meals/day</span>
         </div>
-        <div class="dep-tour">
-          <strong>
-            <a href={`/tours/${dep.tourSlug}`} style="text-decoration: underline; text-decoration-color: rgba(25,22,20,0.22); text-underline-offset: 3px;">
-              {dep.tourLabel}
-            </a>
-          </strong>
-          <span>3 to 4 guests per 4x4 · Tent camp &amp; 3 meals/day</span>
+        <div class="dep-cost">
+          <span data-usd={dep.priceUsd}>${dep.priceUsd.toLocaleString('en-US')}</span>
+          <span class="mono" style="display:block; font-size:0.68rem; color: var(--wa); font-weight:600;">OPEN</span>
         </div>
-        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.1rem;">
-          <span class="dep-price" data-usd={dep.priceUsd}>${dep.priceUsd.toLocaleString('en-US')}</span>
-          <span class="dep-status">{dep.status}</span>
-        </div>
-        <div class="dep-action">
+        <div class="dep-cta">
           <button
             type="button"
-            class="btn btn-outline-dark btn-sm"
+            class="btn btn-line btn-sm"
             data-reserve-tour={dep.tourSlug}
             data-reserve-date={`${dep.start} – ${dep.end}, ${dep.year}`}
           >
-            Reserve Spot
+            Reserve
           </button>
         </div>
       </div>
     ))}
   </div>
 
-  <p
-    data-dep-empty
-    hidden
-    style="padding: 1.5rem; text-align: center; color: var(--ink-dark-dim); font-size: var(--text-sm); margin: 0;"
-  >
-    No scheduled group departures match that filter. Select another month or request private 4x4 dates below.
+  <p data-dep-empty hidden style="padding:1.5rem 0; color: var(--ink-3); font-size: var(--t-sm);">
+    No scheduled dates in this combination. Pick another month or inquire for private 4x4 dates below.
   </p>
 
   {compact && (
-    <div style="padding: 1rem 1.35rem; background: #f6f1e8; border-top: 1px solid var(--border-light); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
-      <span style="font-size: var(--text-xs); color: var(--ink-dark-soft);">
-        Filter any month above (Mar to Nov) or browse all {items.length} scheduled 2027 departures.
-      </span>
-      <a href="/departures" class="btn btn-primary btn-sm">View Full 2027 Schedule</a>
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; padding-top:1.25rem;">
+      <span class="mono" style="color: var(--ink-3);">Showing 12 of {items.length} open 2027 dates · Filter any month above</span>
+      <a href="/departures" class="text-link">Full 2027 Schedule ({items.length} dates) →</a>
     </div>
   )}
 </div>
@@ -94,18 +82,17 @@ const tableId = `dep-table-${Math.random().toString(36).slice(2, 7)}`;
     if (!root) return;
     let activeMonth = 'ALL';
     let activeTour = 'ALL';
-
-    const rows = root.querySelectorAll('.departure-row');
+    const rows = root.querySelectorAll('.dep-row');
     const emptyMsg = root.querySelector('[data-dep-empty]');
 
-    const applyFilters = () => {
+    const apply = () => {
       let shown = 0;
       const cap = activeMonth === 'ALL' && activeTour === 'ALL' ? maxAll : 999;
       rows.forEach((row) => {
         const m = row.getAttribute('data-row-month');
         const t = row.getAttribute('data-row-tour');
-        const matches = (activeMonth === 'ALL' || m === activeMonth) && (activeTour === 'ALL' || t === activeTour);
-        const visible = matches && shown < cap;
+        const ok = (activeMonth === 'ALL' || m === activeMonth) && (activeTour === 'ALL' || t === activeTour);
+        const visible = ok && shown < cap;
         row.classList.toggle('is-hidden', !visible);
         if (visible) shown += 1;
       });
@@ -117,7 +104,7 @@ const tableId = `dep-table-${Math.random().toString(36).slice(2, 7)}`;
         activeMonth = btn.getAttribute('data-dep-month') || 'ALL';
         root.querySelectorAll('[data-dep-month]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
         btn.setAttribute('aria-pressed', 'true');
-        applyFilters();
+        apply();
       });
     });
 
@@ -126,7 +113,7 @@ const tableId = `dep-table-${Math.random().toString(36).slice(2, 7)}`;
         activeTour = btn.getAttribute('data-dep-tour') || 'ALL';
         root.querySelectorAll('[data-dep-tour]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
         btn.setAttribute('aria-pressed', 'true');
-        applyFilters();
+        apply();
       });
     });
 
@@ -136,20 +123,12 @@ const tableId = `dep-table-${Math.random().toString(36).slice(2, 7)}`;
         const date = btn.getAttribute('data-reserve-date');
         window.dispatchEvent(
           new CustomEvent('m999:prefill', {
-            detail: {
-              tour,
-              format: 'Group',
-              dateText: date,
-              notes: `Requesting open group departure: ${date}.`,
-            },
+            detail: { tour, format: 'Group', notes: `Requesting open group date: ${date}.` },
           }),
         );
         const target = document.getElementById('book');
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          window.location.href = `/contact?tour=${encodeURIComponent(tour || '')}&date=${encodeURIComponent(date || '')}`;
-        }
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        else window.location.href = `/contact?tour=${encodeURIComponent(tour || '')}&date=${encodeURIComponent(date || '')}`;
       });
     });
   })();

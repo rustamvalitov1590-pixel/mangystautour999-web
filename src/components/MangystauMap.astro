@@ -1,214 +1,184 @@
 ---
+import 'leaflet/dist/leaflet.css';
 import { LOCATIONS } from '../data/locations';
+import { SITE } from '../data/site';
 
-const mapPins = LOCATIONS.filter((l) =>
-  ['bozzhyra', 'tuzbair', 'torysh', 'airakty', 'kyzylkup', 'mount-bokty', 'ybykty-sai', 'shakpak-ata', 'tuyesu'].includes(l.slug),
-);
-const initial = mapPins[0];
+const initial = LOCATIONS[0];
+const mapPayload = LOCATIONS.map((l) => ({
+  slug: l.slug,
+  name: l.name,
+  region: l.region,
+  distance: l.distanceFromAktau,
+  coords: l.coordinates,
+  lat: l.lat,
+  lng: l.lng,
+  fact: l.elevationOrFact,
+  desc: l.shortDesc,
+  img: l.image,
+  alt: l.alt,
+}));
 ---
 
-<div class="map-layout" data-map-root>
-  <div class="map-board" data-reveal>
-    <svg
-      class="map-svg"
-      viewBox="0 0 1000 560"
-      role="img"
-      aria-label="Interactive 4x4 route map of the Mangystau Peninsula from Aktau to Bozzhyra and Tuzbair"
-    >
-      <defs>
-        <radialGradient id="caspianGlow" cx="12%" cy="55%" r="55%">
-          <stop offset="0%" stop-color="#1c3547" stop-opacity="0.72" />
-          <stop offset="100%" stop-color="#131210" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="plateauGlow" cx="72%" cy="50%" r="48%">
-          <stop offset="0%" stop-color="#d95f33" stop-opacity="0.16" />
-          <stop offset="100%" stop-color="#131210" stop-opacity="0" />
-        </radialGradient>
-      </defs>
+<div class="map-split" id="mangystau-gps-map" data-locations={JSON.stringify(mapPayload)} data-aktau={JSON.stringify(SITE.coordinates)}>
+  <div id="leaflet-canvas" class="leaflet-stage" role="region" aria-label="Interactive GPS map of Mangystau Peninsula and tour landmarks"></div>
 
-      <!-- Sea & Plateau atmospheric washes -->
-      <rect width="1000" height="560" fill="#131210" />
-      <rect width="1000" height="560" fill="url(#caspianGlow)" />
-      <rect width="1000" height="560" fill="url(#plateauGlow)" />
-
-      <!-- Stylized Mangystau Coastline & Ustyurt Topographic Contours -->
-      <path
-        d="M 0,0 L 295,0 C 260,65 215,92 228,150 C 242,205 182,250 186,320 C 190,390 250,455 245,560 L 0,560 Z"
-        fill="#162835"
-        opacity="0.58"
-      />
-      <path
-        d="M 295,0 C 260,65 215,92 228,150 C 242,205 182,250 186,320 C 190,390 250,455 245,560"
-        fill="none"
-        stroke="rgba(130, 180, 210, 0.35)"
-        stroke-width="2"
-      />
-
-      <!-- Topographic contour lines across Ustyurt -->
-      <path d="M 380,90 C 520,110 660,155 830,130" fill="none" stroke="rgba(246,241,231,0.08)" stroke-width="1.2" />
-      <path d="M 350,255 C 500,235 670,295 920,250" fill="none" stroke="rgba(246,241,231,0.08)" stroke-width="1.2" />
-      <path d="M 320,445 C 510,420 710,465 930,400" fill="none" stroke="rgba(246,241,231,0.07)" stroke-width="1.2" />
-      <path d="M 595,120 C 660,210 695,310 860,425" fill="none" stroke="rgba(217,95,51,0.16)" stroke-width="1.5" stroke-dasharray="4 6" />
-
-      <!-- Region Labels -->
-      <text x="42" y="185" fill="rgba(154,195,220,0.52)" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="3">
-        CASPIAN SEA
-      </text>
-      <text x="720" y="96" fill="rgba(246,241,231,0.22)" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="3">
-        USTYURT PLATEAU
-      </text>
-
-      <!-- Expedition 4x4 Track Lines -->
-      <polyline
-        points="222,292 305,132 390,168 495,190 525,268 645,225"
-        fill="none"
-        stroke="#d95f33"
-        stroke-width="2.2"
-        stroke-dasharray="6 5"
-        opacity="0.82"
-      />
-      <polyline
-        points="645,225 700,320 685,405 790,365 565,400 222,292"
-        fill="none"
-        stroke="#e8a96c"
-        stroke-width="2.2"
-        stroke-dasharray="6 5"
-        opacity="0.78"
-      />
-
-      <!-- Aktau Base Hub -->
-      <g>
-        <circle cx="222" cy="292" r="14" fill="rgba(246,241,231,0.12)" stroke="#f6f1e7" stroke-width="1.5" />
-        <circle cx="222" cy="292" r="5" fill="#f6f1e7" />
-        <text x="196" y="297" text-anchor="end" fill="#fff" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">
-          AKTAU
-        </text>
-        <text x="196" y="314" text-anchor="end" fill="#a89f90" font-family="JetBrains Mono, monospace" font-size="10">
-          Airport &amp; 4x4 Base
-        </text>
-      </g>
-
-      <!-- Interactive Landmark Pins -->
-      {mapPins.map((loc, idx) => {
-        const overrides: Record<string, { x: number; y: number; lx: number; ly: number; anchor: string; label: string }> = {
-          bozzhyra: { x: 790, y: 365, lx: 808, ly: 369, anchor: 'start', label: 'Bozzhyra' },
-          kyzylkup: { x: 700, y: 320, lx: 716, ly: 316, anchor: 'start', label: 'Kyzylkup' },
-          'mount-bokty': { x: 685, y: 405, lx: 702, ly: 422, anchor: 'start', label: 'Mt. Bokty' },
-          tuyesu: { x: 565, y: 400, lx: 548, ly: 416, anchor: 'end', label: 'Tuyesu Dunes' },
-          tuzbair: { x: 645, y: 225, lx: 662, ly: 229, anchor: 'start', label: 'Tuzbair' },
-          'ybykty-sai': { x: 525, y: 268, lx: 508, ly: 284, anchor: 'end', label: 'Ybykty-Sai' },
-          airakty: { x: 495, y: 190, lx: 512, ly: 184, anchor: 'start', label: 'Airakty' },
-          torysh: { x: 390, y: 168, lx: 390, ly: 146, anchor: 'middle', label: 'Torysh' },
-          'shakpak-ata': { x: 305, y: 132, lx: 322, ly: 126, anchor: 'start', label: 'Shakpak-Ata' },
-        };
-        const pos = overrides[loc.slug] || { x: loc.mapX, y: loc.mapY, lx: loc.mapX + 16, ly: loc.mapY + 4, anchor: 'start', label: loc.name };
-        return (
-          <g
-            class={`map-pin ${idx === 0 ? 'is-active' : ''}`}
-            tabindex="0"
-            role="button"
-            aria-label={`Inspect ${loc.name}, ${loc.distanceFromAktau}`}
-            data-map-pin={loc.slug}
-            data-name={loc.name}
-            data-subtitle={loc.subtitle}
-            data-distance={loc.distanceFromAktau}
-            data-coords={loc.coordinates}
-            data-fact={loc.elevationOrFact}
-            data-desc={loc.shortDesc}
-            data-img={loc.image}
-            data-alt={loc.alt}
-            data-href={`/locations/${loc.slug}`}
-          >
-            <circle cx={pos.x} cy={pos.y} r="22" fill="transparent" />
-            <circle class="pin-ring" cx={pos.x} cy={pos.y} r="13" />
-            <circle class="pin-dot" cx={pos.x} cy={pos.y} r="5" />
-            <text x={pos.lx} y={pos.ly} text-anchor={pos.anchor}>
-              {pos.label}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-
-    <div
-      style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; padding:0.75rem 0.5rem 0.15rem; border-top:1px solid var(--border-dark); margin-top:0.5rem;"
-      class="mono"
-    >
-      <span style="color: var(--ink-light-dim);">Click any coordinate pin to inspect terrain and route access</span>
-      <span style="color: var(--accent-sand);">● Northern Loop · ● Southern Ustyurt Loop</span>
-    </div>
-  </div>
-
-  <aside class="map-inspector" data-reveal aria-live="polite">
-    <div class="map-inspector-photo">
-      <img
-        id="map-preview-img"
-        src={initial.image}
-        alt={initial.alt}
-        width="600"
-        height="375"
-        loading="lazy"
-      />
-    </div>
-    <div class="map-inspector-body">
-      <div class="map-inspector-meta">
-        <span id="map-preview-coords">{initial.coordinates}</span>
-        <span>·</span>
-        <span id="map-preview-dist">{initial.distanceFromAktau}</span>
+  <aside class="map-sidebar" aria-live="polite">
+    <div class="map-active-card">
+      <div class="map-active-photo">
+        <img id="gps-img" src={initial.image} alt={initial.alt} width="520" height="292" loading="lazy" />
       </div>
-      <h3 id="map-preview-name" style="color:#fff;">{initial.name}</h3>
-      <p id="map-preview-fact" class="mono" style="color: var(--accent-hover); margin:0;">
-        {initial.elevationOrFact}
-      </p>
-      <p id="map-preview-desc" style="font-size: var(--text-sm); color: var(--ink-light-soft); margin:0;">
+      <div class="mono" style="color: var(--clay-light); margin-bottom: 0.3rem;" id="gps-meta">
+        {initial.coordinates} · {initial.distanceFromAktau}
+      </div>
+      <h3 id="gps-name" style="font-size: 1.35rem; color: #fff; margin-bottom: 0.35rem;">{initial.name}</h3>
+      <p id="gps-desc" style="font-size: 0.85rem; color: var(--dark-ink-2); margin-bottom: 0.8rem;">
         {initial.shortDesc}
       </p>
-      <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.35rem;">
-        <a id="map-preview-link" href={`/locations/${initial.slug}`} class="btn btn-primary btn-sm">
-          Explore Landmark
-        </a>
-        <a href="/tours" class="btn btn-outline-light btn-sm">See Matching Tours</a>
-      </div>
+      <a id="gps-link" href={`/locations/${initial.slug}`} class="text-link" style="color: #fff;">
+        Location details →
+      </a>
     </div>
+
+    <ul class="map-stop-list" aria-label="Mangystau landmarks list">
+      {LOCATIONS.map((loc, idx) => (
+        <li>
+          <button type="button" class={`map-stop-btn ${idx === 0 ? 'is-active' : ''}`} data-gps-slug={loc.slug}>
+            <strong style="font-size: 0.88rem; font-weight: 600;">{loc.name}</strong>
+            <span class="mono" style="font-size: 0.7rem; color: var(--dark-ink-3);">{loc.distanceFromAktau.replace(' of Aktau', '')}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   </aside>
 </div>
 
-<script is:inline>
-  (() => {
-    const root = document.querySelector('[data-map-root]');
-    if (!root) return;
-    const pins = root.querySelectorAll('[data-map-pin]');
-    const img = document.getElementById('map-preview-img');
-    const coords = document.getElementById('map-preview-coords');
-    const dist = document.getElementById('map-preview-dist');
-    const nameEl = document.getElementById('map-preview-name');
-    const factEl = document.getElementById('map-preview-fact');
-    const descEl = document.getElementById('map-preview-desc');
-    const linkEl = document.getElementById('map-preview-link');
+<script>
+  import L from 'leaflet';
 
-    const activate = (pin) => {
-      pins.forEach((p) => p.classList.remove('is-active'));
-      pin.classList.add('is-active');
-      if (img) {
-        img.setAttribute('src', pin.getAttribute('data-img') || '');
-        img.setAttribute('alt', pin.getAttribute('data-alt') || '');
+  const root = document.getElementById('mangystau-gps-map');
+  const canvas = document.getElementById('leaflet-canvas');
+
+  if (root && canvas) {
+    const locations = JSON.parse(root.getAttribute('data-locations') || '[]');
+    const aktau = JSON.parse(root.getAttribute('data-aktau') || '{"lat":43.6512,"lng":51.1536}');
+
+    const map = L.map(canvas, {
+      center: [43.88, 52.55],
+      zoom: 7,
+      scrollWheelZoom: false,
+      attributionControl: true,
+    });
+
+    // Free keyless basemaps: OpenStreetMap Terrain + Esri Satellite Imagery toggle
+    const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 16,
+      minZoom: 6,
+      attribution: '&copy; OpenStreetMap contributors',
+    });
+
+    const satLayer = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      {
+        maxZoom: 16,
+        minZoom: 6,
+        attribution: 'Tiles &copy; Esri',
+      },
+    );
+
+    osmLayer.addTo(map);
+    L.control.layers({ 'Map': osmLayer, 'Satellite': satLayer }, undefined, { position: 'topright' }).addTo(map);
+
+    // Northern and Southern 4x4 route polylines using actual GPS coordinates
+    const bySlug = Object.fromEntries(locations.map((l: any) => [l.slug, l]));
+    const northTrack = [
+      [aktau.lat, aktau.lng],
+      bySlug['shakpak-ata'] && [bySlug['shakpak-ata'].lat, bySlug['shakpak-ata'].lng],
+      bySlug['torysh'] && [bySlug['torysh'].lat, bySlug['torysh'].lng],
+      bySlug['airakty'] && [bySlug['airakty'].lat, bySlug['airakty'].lng],
+      bySlug['ybykty-sai'] && [bySlug['ybykty-sai'].lat, bySlug['ybykty-sai'].lng],
+      bySlug['tuzbair'] && [bySlug['tuzbair'].lat, bySlug['tuzbair'].lng],
+    ].filter(Boolean) as [number, number][];
+
+    const southTrack = [
+      bySlug['tuzbair'] && [bySlug['tuzbair'].lat, bySlug['tuzbair'].lng],
+      bySlug['kyzylkup'] && [bySlug['kyzylkup'].lat, bySlug['kyzylkup'].lng],
+      bySlug['mount-bokty'] && [bySlug['mount-bokty'].lat, bySlug['mount-bokty'].lng],
+      bySlug['bozzhyra'] && [bySlug['bozzhyra'].lat, bySlug['bozzhyra'].lng],
+      bySlug['tuyesu'] && [bySlug['tuyesu'].lat, bySlug['tuyesu'].lng],
+      [aktau.lat, aktau.lng],
+    ].filter(Boolean) as [number, number][];
+
+    L.polyline(northTrack, { color: '#c84b26', weight: 2.5, dashArray: '6 6', opacity: 0.85 }).addTo(map);
+    L.polyline(southTrack, { color: '#161412', weight: 2.5, dashArray: '6 6', opacity: 0.72 }).addTo(map);
+
+    // Aktau Base Marker
+    L.circleMarker([aktau.lat, aktau.lng], {
+      radius: 8,
+      color: '#161412',
+      weight: 2.5,
+      fillColor: '#f6f3ec',
+      fillOpacity: 1,
+    })
+      .bindTooltip('Aktau (Start / Airport)', { permanent: true, direction: 'left', offset: [-10, 0] })
+      .addTo(map);
+
+    const imgEl = document.getElementById('gps-img');
+    const metaEl = document.getElementById('gps-meta');
+    const nameEl = document.getElementById('gps-name');
+    const descEl = document.getElementById('gps-desc');
+    const linkEl = document.getElementById('gps-link');
+    const listBtns = root.querySelectorAll('[data-gps-slug]');
+    const markers = new Map<string, L.CircleMarker>();
+
+    const selectStop = (slug: string, fly = true) => {
+      const loc = bySlug[slug];
+      if (!loc) return;
+
+      listBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-gps-slug') === slug));
+      markers.forEach((m, key) => {
+        const active = key === slug;
+        m.setStyle({
+          radius: active ? 9 : 6,
+          fillColor: active ? '#161412' : '#c84b26',
+          color: '#fff',
+          weight: active ? 3 : 2,
+        });
+        if (active) m.bringToFront();
+      });
+
+      if (imgEl) {
+        imgEl.setAttribute('src', loc.img);
+        imgEl.setAttribute('alt', loc.alt);
       }
-      if (coords) coords.textContent = pin.getAttribute('data-coords') || '';
-      if (dist) dist.textContent = pin.getAttribute('data-distance') || '';
-      if (nameEl) nameEl.textContent = pin.getAttribute('data-name') || '';
-      if (factEl) factEl.textContent = pin.getAttribute('data-fact') || '';
-      if (descEl) descEl.textContent = pin.getAttribute('data-desc') || '';
-      if (linkEl) linkEl.setAttribute('href', pin.getAttribute('data-href') || '/locations');
+      if (metaEl) metaEl.textContent = `${loc.coords} · ${loc.distance}`;
+      if (nameEl) nameEl.textContent = loc.name;
+      if (descEl) descEl.textContent = loc.desc;
+      if (linkEl) linkEl.setAttribute('href', `/locations/${loc.slug}`);
+
+      if (fly) {
+        map.flyTo([loc.lat, loc.lng], 8, { duration: 0.75 });
+      }
     };
 
-    pins.forEach((pin) => {
-      pin.addEventListener('click', () => activate(pin));
-      pin.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          activate(pin);
-        }
+    locations.forEach((loc: any, i: number) => {
+      const marker = L.circleMarker([loc.lat, loc.lng], {
+        radius: i === 0 ? 9 : 6,
+        color: '#fff',
+        weight: i === 0 ? 3 : 2,
+        fillColor: i === 0 ? '#161412' : '#c84b26',
+        fillOpacity: 1,
+      })
+        .bindTooltip(loc.name, { direction: 'top', offset: [0, -8] })
+        .on('click', () => selectStop(loc.slug, true))
+        .addTo(map);
+      markers.set(loc.slug, marker);
+    });
+
+    listBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slug = btn.getAttribute('data-gps-slug');
+        if (slug) selectStop(slug, true);
       });
     });
-  })();
+  }
 </script>

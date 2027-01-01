@@ -27,18 +27,15 @@ const schema = [
     name: loc.name,
     description: loc.seoDescription,
     image: `${SITE.domain}${loc.image}`,
-    address: {
-      '@type': 'PostalAddress',
-      addressRegion: 'Mangystau Region',
-      addressCountry: 'KZ',
-    },
+    geo: { '@type': 'GeoCoordinates', latitude: loc.lat, longitude: loc.lng },
+    address: { '@type': 'PostalAddress', addressRegion: 'Mangystau Region', addressCountry: 'KZ' },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.domain}/` },
-      { '@type': 'ListItem', position: 2, name: 'Locations', item: `${SITE.domain}/locations` },
+      { '@type': 'ListItem', position: 2, name: 'Places', item: `${SITE.domain}/locations` },
       { '@type': 'ListItem', position: 3, name: loc.name, item: `${SITE.domain}/locations/${loc.slug}` },
     ],
   },
@@ -52,78 +49,83 @@ const schema = [
   ogImage={loc.image}
   schema={schema}
 >
-  <section class="page-hero">
-    <div class="page-hero-bg">
+  <section class="masthead">
+    <div class="masthead-bg">
       <img src={loc.image} alt={loc.alt} width="1200" height="800" fetchpriority="high" />
     </div>
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
-        <a href="/locations">Locations</a>
+        <a href="/locations">Places</a>
         <span>/</span>
         <span>{loc.name}</span>
       </nav>
-      <span class="eyebrow">{loc.region} · {loc.coordinates}</span>
+      <div class="mono" style="color: var(--clay-light); margin-bottom:0.5rem;">
+        {loc.region} · {loc.coordinates} · {loc.distanceFromAktau}
+      </div>
       <h1>{loc.name}</h1>
-      <p class="lead" style="margin-top: 0.85rem;">{loc.shortDesc}</p>
+      <p style="margin-top: 0.85rem; max-width: 56ch; color: rgba(255,255,255,0.86);">{loc.shortDesc}</p>
     </div>
   </section>
 
-  <section class="proof-strip">
-    <div class="container proof-grid">
-      <div class="proof-item">
-        <strong>{loc.distanceFromAktau}</strong>
-        <span>Distance from Aktau</span>
-      </div>
-      <div class="proof-item">
-        <strong>{loc.bestSeason}</strong>
-        <span>Best season</span>
-      </div>
-      <div class="proof-item">
-        <strong>{loc.elevationOrFact}</strong>
-        <span>Key feature</span>
-      </div>
-      <div class="proof-item">
-        <strong>{matchingTours.length} Tours</strong>
-        <span>Visit this landmark</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-chalk">
-    <div class="container">
-      <div class="split-grid">
-        <div class="media-frame" style="aspect-ratio: 4 / 3;" data-reveal>
-          <img src={loc.image} alt={loc.alt} width="800" height="533" loading="lazy" />
+  <section class="band band-paper">
+    <div class="wrap editorial-intro">
+      <div data-reveal>
+        <span class="index-num">Field Notes</span>
+        <h2>{loc.subtitle}</h2>
+        <div style="margin-top: 1rem; color: var(--ink-2);">
+          {loc.fullText.map((p) => (
+            <p>{p}</p>
+          ))}
         </div>
-        <div data-reveal>
-          <span class="eyebrow">Field Notes</span>
-          <h2>About {loc.name}</h2>
-          <div style="margin-top: 1rem; color: var(--ink-dark-soft);">
-            {loc.fullText.map((p) => (
-              <p>{p}</p>
-            ))}
+
+        <dl class="spec-rows">
+          <div class="spec-row">
+            <dt>Distance</dt>
+            <dd>{loc.distanceFromAktau}</dd>
           </div>
-          <div style="margin-top: 1.4rem; padding: 1.15rem 1.25rem; border-radius: var(--radius-md); background: var(--bg-paper-card); border: 1px solid var(--border-light);">
-            <span class="mono" style="color: var(--accent-deep); font-weight:600;">DRIVER-GUIDE TIP</span>
-            <p style="font-size: var(--text-sm); color: var(--ink-dark); margin: 0.35rem 0 0;">{loc.practicalTip}</p>
+          <div class="spec-row">
+            <dt>GPS</dt>
+            <dd>{loc.coordinates}</dd>
           </div>
-        </div>
+          <div class="spec-row">
+            <dt>Best Season</dt>
+            <dd>{loc.bestSeason}</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Notable</dt>
+            <dd>{loc.elevationOrFact}</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Driver Tip</dt>
+            <dd>{loc.practicalTip}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div data-reveal>
+        <img
+          src={loc.image}
+          alt={loc.alt}
+          width="800"
+          height="533"
+          loading="lazy"
+          style="width:100%; aspect-ratio: 4 / 3; object-fit: cover;"
+        />
       </div>
     </div>
   </section>
 
-  <section class="section section-dark">
-    <div class="container">
-      <div class="section-head" data-reveal>
+  <section class="band band-alt">
+    <div class="wrap">
+      <div class="section-top" data-reveal>
         <div>
-          <span class="eyebrow">Tours Including {loc.name}</span>
-          <h2>4x4 Expeditions That Visit {loc.name}</h2>
+          <span class="index-num">Routes Stopping Here</span>
+          <h2>Tours That Visit {loc.name}</h2>
         </div>
-        <a href="/tours" class="btn btn-outline-light">View All Tours →</a>
+        <a href="/tours" class="text-link">All 7 Routes →</a>
       </div>
-
       <div class="tours-grid">
         {matchingTours.map((tour) => (
           <TourCard tour={tour} />
@@ -132,5 +134,5 @@ const schema = [
     </div>
   </section>
 
-  <BookingSection heading={`Plan a Trip to ${loc.name}`} defaultTour={matchingTours[0]?.slug || '3-day'} />
+  <BookingSection heading={`Visit ${loc.name} by 4x4`} defaultTour={matchingTours[0]?.slug || '3-day'} />
 </BaseLayout>

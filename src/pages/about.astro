@@ -9,118 +9,100 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.domain}/` },
-    { '@type': 'ListItem', position: 2, name: 'About & Fleet', item: `${SITE.domain}/about` },
+    { '@type': 'ListItem', position: 2, name: 'Team & Fleet', item: `${SITE.domain}/about` },
   ],
 };
 ---
 
 <BaseLayout
-  title="About Mangystau Tour 999: Local 4x4 Guides, Fleet & Camp Equipment"
-  description="Meet the 7 local Aktau drivers, mechanics, camp chefs and historians behind Mangystau Tour 999. Guiding since 2015, direct 4x4 operator since 2021 with zero intermediaries."
+  title="Team & 4x4 Fleet in Aktau | Mangystau Tour 999"
+  description="Meet the 7 local Aktau drivers, mechanic, camp cooks and guides of Mangystau Tour 999. Leading Mangystau desert trips since 2015, direct operator since 2021."
   canonicalPath="/about"
   schema={breadcrumbSchema}
 >
-  <section class="page-hero">
-    <div class="page-hero-bg">
-      <img src="/images/fleet/night-camp.webp" alt="Mangystau Tour 999 branded 4x4 vehicles at desert twilight camp" width="1280" height="960" fetchpriority="high" />
+  <section class="masthead">
+    <div class="masthead-bg">
+      <img src="/images/fleet/night-camp.webp" alt="Mangystau Tour 999 4x4 vehicles parked at desert camp" width="1280" height="960" fetchpriority="high" />
     </div>
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
-        <span>About &amp; Fleet</span>
+        <span>Team &amp; Fleet</span>
       </nav>
-      <span class="eyebrow">Direct Operator in Aktau · Est. 2021</span>
-      <h1>Born in Mangystau. Built for Self-Sufficient Desert Travel.</h1>
-      <p class="lead" style="margin-top: 0.9rem;">
-        Our founder Bauyrzhan Utebayev started organizing Mangystau trips in 2015 and launched Mangystau Tour 999 in 2021. We own our 4x4 vehicles, service them in-house, and run every camp directly without middlemen.
+      <h1>Local Crew in Aktau</h1>
+      <p style="margin-top: 0.9rem; max-width: 56ch; color: rgba(255,255,255,0.85);">
+        Started guiding across Mangystau in 2015 and founded Mangystau Tour 999 in 2021. We own our 4x4 vehicles, service them in-house, and run every camp directly.
       </p>
     </div>
   </section>
 
-  <!-- Three Operational Pillars -->
-  <section class="section section-chalk">
-    <div class="container">
-      <div class="split-grid">
-        <div data-reveal>
-          <span class="eyebrow">How We Operate</span>
-          <h2>Complete Desert Autonomy, Zero Brokers</h2>
-          <p style="margin-top: 0.85rem; color: var(--ink-dark-soft);">
-            Many online listings resell Mangystau trips through third-party brokers in other cities. With Mangystau Tour 999, the person answering your WhatsApp works directly with the Aktau drivers, mechanics and camp cooks leading your route.
-          </p>
-          <ul class="feature-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span><strong>Own Prepared 4x4 Fleet:</strong> Air-conditioned four-wheel-drive vehicles adapted for deep sand, clay tracks and chalk ridges, serviced between every departure by our staff mechanic.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span><strong>Clean Camp &amp; Field Kitchen:</strong> Individual or double tents, self-inflating mats, freshly washed sleeping bags, dining tables, chairs, separate toilet tents and full cookware.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span><strong>Custom Routes &amp; Photo Timing:</strong> Need sunrise stops at Bozzhyra, drone 220 V charging, corporate multi-car convoys or vegetarian meals? We adjust the track directly.</span>
-            </li>
-          </ul>
-        </div>
+  <section class="band band-paper">
+    <div class="wrap editorial-intro">
+      <div data-reveal>
+        <span class="index-num">How We Run Trips</span>
+        <h2>Own Vehicles, Camp Equipment &amp; Direct Dispatch</h2>
+        <p style="margin-top: 1rem; color: var(--ink-2);">
+          Most listings online pass bookings through outside agencies. With us, the Aktau team answering your message is the same crew prepping the 4x4s, packing the kitchen box and driving you to Bozzhyra.
+        </p>
 
-        <div class="media-collage" data-reveal>
-          <div class="media-frame" style="aspect-ratio: 3 / 4;">
-            <img src="/images/fleet/camp-convoy.webp" alt="4x4 vehicles parked along a chalk escarpment in Mangystau" width="600" height="900" loading="lazy" />
+        <dl class="spec-rows">
+          <div class="spec-row">
+            <dt>4x4 Fleet</dt>
+            <dd>Air-conditioned SUVs adapted for steppe tracks, checked between trips by our own mechanic</dd>
           </div>
-          <div style="display:grid; gap:0.9rem;">
-            <div class="media-frame" style="aspect-ratio: 3 / 4;">
-              <img src="/images/fleet/canyon-ride.webp" alt="Off-road expedition crossing Mangystau desert valley" width="600" height="900" loading="lazy" />
-            </div>
+          <div class="spec-row">
+            <dt>Camping</dt>
+            <dd>Single or double tents, self-inflating mats, freshly laundered sleeping bags, chairs, tables, toilet tent</dd>
           </div>
-        </div>
+          <div class="spec-row">
+            <dt>Luggage</dt>
+            <dd>Bring a soft bag up to 40 L; extra suitcases stay free at our Aktau office until you return</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Custom Trips</dt>
+            <dd>Flexible departure hours for photographers, multi-vehicle groups, vegetarian and special diets</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;" data-reveal>
+        <img src="/images/fleet/camp-convoy.webp" alt="4x4 convoy parked along chalk ridge in Mangystau" width="600" height="900" loading="lazy" style="width:100%; aspect-ratio: 3/4; object-fit:cover;" />
+        <img src="/images/fleet/canyon-ride.webp" alt="Off-road 4x4 crossing dry valley in Mangystau" width="600" height="900" loading="lazy" style="width:100%; aspect-ratio: 3/4; object-fit:cover;" />
       </div>
     </div>
   </section>
 
-  <!-- Full 7-Person Team Roster -->
-  <section class="section section-dark">
-    <div class="container">
-      <div class="section-head" data-reveal>
+  <section class="band band-alt">
+    <div class="wrap">
+      <div class="section-top" data-reveal>
         <div>
-          <span class="eyebrow">Meet the Crew</span>
-          <h2>All 7 Local Guides, Drivers, Mechanics &amp; Chefs</h2>
-          <p class="lead" style="margin-top: 0.75rem;">
-            Every expedition is led by experienced Mangystau residents who know safe desert recovery, local weather shifts and regional history.
-          </p>
+          <span class="index-num">Aktau Roster</span>
+          <h2>All 7 Guides, Drivers, Mechanics &amp; Cooks</h2>
         </div>
+        <p>Every driver grew up in Mangystau and knows desert recovery, weather detours and local history.</p>
       </div>
 
       <div class="team-grid">
-        {TEAM.map((member) => (
-          <article class="team-card" data-reveal>
-            <div class="team-card-photo">
-              <img src={member.photo} alt={`${member.name} - ${member.role}`} width="550" height="560" loading="lazy" />
+        {TEAM.map((m) => (
+          <article class="team-item" data-reveal>
+            <div class="team-photo">
+              <img src={m.photo} alt={`${m.name} - ${m.role}`} width="550" height="560" loading="lazy" />
             </div>
-            <div class="team-card-body">
-              <span class="team-role">{member.role}</span>
-              <h3 style="font-size: 1.22rem; color: #fff;">{member.name}</h3>
-              <span class="team-meta">{member.experience}</span>
-              <span class="mono" style="color: var(--accent-sand); font-size: 0.7rem;">Languages: {member.languages}</span>
-              <p style="font-size: var(--text-xs); color: var(--ink-light-soft); margin-top: 0.35rem;">{member.bio}</p>
-            </div>
+            <span class="mono" style="color: var(--clay);">{m.role}</span>
+            <h3 style="font-size: 1.2rem;">{m.name}</h3>
+            <span class="mono" style="color: var(--ink-3);">{m.experience}</span>
+            <span class="mono" style="color: var(--ink-3);">Languages: {m.languages}</span>
+            <p style="font-size: var(--t-sm); color: var(--ink-2); margin-top: 0.25rem;">{m.bio}</p>
           </article>
         ))}
       </div>
 
-      <!-- Partners -->
-      <div style="margin-top: 3.5rem; padding-top: 2.25rem; border-top: 1px solid var(--border-dark);" data-reveal>
-        <span class="eyebrow">Hospitality Network</span>
-        <h3 style="margin-bottom: 1rem;">Aktau Hotel Partners</h3>
-        <div class="partners-row">
+      <div style="margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line-strong);" data-reveal>
+        <span class="mono" style="color: var(--ink-3); display:block; margin-bottom:0.85rem;">AKTAU HOTEL PARTNERS</span>
+        <div style="display:flex; flex-wrap:wrap; gap: 0.65rem 1.75rem; font-weight: 600; font-size: var(--t-base);">
           {SITE.partners.map((p) => (
-            <span class="partner-badge">{p}</span>
+            <span>{p}</span>
           ))}
         </div>
       </div>

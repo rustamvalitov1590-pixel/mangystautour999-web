@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingSection from '../components/BookingSection.astro';
-import { SITE, buildWhatsAppLink } from '../data/site';
-
-const waContact = buildWhatsAppLink('Hello Mangystau Tour 999! I have a question about booking a Mangystau 4x4 tour.');
+import { SITE } from '../data/site';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -17,70 +15,26 @@ const breadcrumbSchema = {
 
 <BaseLayout
   title="Contact Mangystau Tour 999 in Aktau: WhatsApp, Phone & Office"
-  description="Contact our direct 4x4 tour desk in Aktau, Kazakhstan. Daily 10:00 to 20:00 on WhatsApp +7 700 90 999 86, email mangystautour999@gmail.com, 15 microdistrict, building 28."
+  description="Contact our Aktau 4x4 tour office daily from 10:00 to 20:00 on WhatsApp +7 700 90 999 86, email mangystautour999@gmail.com, 15 microdistrict, building 28."
   canonicalPath="/contact"
   schema={breadcrumbSchema}
 >
-  <section class="page-hero">
-    <div class="page-hero-bg">
+  <section class="masthead">
+    <div class="masthead-bg">
       <img src="/images/fleet/desert-suv.webp" alt="Mangystau Tour 999 4x4 vehicle in western Kazakhstan" width="1200" height="797" fetchpriority="high" />
     </div>
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
         <span>Contact</span>
       </nav>
-      <span class="eyebrow">Aktau, Mangystau Region, Kazakhstan</span>
-      <h1>Contact Our Aktau Expedition Desk</h1>
-      <p class="lead" style="margin-top: 0.9rem;">
-        Speak directly with our local dispatchers in Aktau for open group seats, private 4x4 vehicles, luggage storage or custom photo routes.
+      <h1>Contact Our Aktau Office</h1>
+      <p style="margin-top: 0.9rem; max-width: 56ch; color: rgba(255,255,255,0.85);">
+        Message or call us directly in Aktau for open group seats, private 4x4 vehicles, free suitcase storage or custom routes.
       </p>
     </div>
   </section>
 
-  <section class="section section-dark">
-    <div class="container">
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.15rem;" data-reveal>
-        <div class="form-card">
-          <span class="eyebrow">Phone &amp; WhatsApp</span>
-          <h3 style="font-size: 1.3rem;">
-            <a href={`tel:${SITE.phoneRaw}`}>{SITE.phoneDisplay}</a>
-          </h3>
-          <p style="font-size: var(--text-xs); color: var(--ink-light-dim); margin: 0.45rem 0 1rem;">
-            Fastest response on WhatsApp
-          </p>
-          <a href={waContact} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Open WhatsApp</a>
-        </div>
-
-        <div class="form-card">
-          <span class="eyebrow">Email</span>
-          <h3 style="font-size: 1.15rem; word-break: break-word;">
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          </h3>
-          <p style="font-size: var(--text-xs); color: var(--ink-light-dim); margin: 0.45rem 0 0;">
-            For custom multi-car itineraries, press and travel agencies.
-          </p>
-        </div>
-
-        <div class="form-card">
-          <span class="eyebrow">Office Address</span>
-          <h3 style="font-size: 1.15rem;">Aktau, 15 Microdistrict, Building 28</h3>
-          <p style="font-size: var(--text-xs); color: var(--ink-light-dim); margin: 0.45rem 0 0;">
-            Postal code 130000, Kazakhstan. Free storage for suitcases over 40 L while you are in the desert.
-          </p>
-        </div>
-
-        <div class="form-card">
-          <span class="eyebrow">Working Hours</span>
-          <h3 style="font-size: 1.2rem;">Daily, 10:00 to 20:00</h3>
-          <p style="font-size: var(--text-xs); color: var(--ink-light-dim); margin: 0.45rem 0 0;">
-            Aktau local time (UTC+5). Instagram: <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer" style="color:var(--accent-hover);">@mangystau_tour_999</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <BookingSection heading="Send Us a Direct Tour Inquiry" />
+  <BookingSection heading="Send a Direct Inquiry" />
 </BaseLayout>

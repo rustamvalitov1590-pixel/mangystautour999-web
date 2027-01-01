@@ -8,6 +8,7 @@ interface Props {
   canonicalPath?: string;
   ogImage?: string;
   noindex?: boolean;
+  includeLeafletCss?: boolean;
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -17,6 +18,7 @@ const {
   canonicalPath = Astro.url.pathname,
   ogImage = '/images/hero/og-cover.jpg',
   noindex = false,
+  includeLeafletCss = false,
   schema,
 } = Astro.props;
 
@@ -63,7 +65,7 @@ const organizationSchema = {
 };
 
 const schemas = [organizationSchema, ...(Array.isArray(schema) ? schema : schema ? [schema] : [])];
-const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask about 2027 4x4 tours in Mangystau.');
+const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask about 2027 4x4 tours from Aktau.');
 ---
 
 <!doctype html>
@@ -81,7 +83,6 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
 
-    <!-- OpenGraph & Twitter Cards -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={SITE.name} />
@@ -96,15 +97,13 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Preconnect & Curated Expedition Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Structured Data (JSON-LD) -->
     {schemas.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
@@ -115,19 +114,19 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="scroll-line" aria-hidden="true"></div>
 
-    <header class="site-header" id="site-header">
-      <div class="container header-inner">
-        <a href="/" class="brand-link" aria-label="Mangystau Tour 999 Home">
-          <img src="/images/brand/logo.svg" alt="Mangystau Tour 999 logo" width="40" height="40" />
-          <span class="brand-wordmark">
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a href="/" class="brand" aria-label="Mangystau Tour 999 Home">
+          <img src="/images/brand/logo.svg" alt="Mangystau Tour 999" width="36" height="36" />
+          <span class="brand-text">
             <strong>Mangystau 999</strong>
-            <span>Aktau 4x4 Operator</span>
+            <span>Aktau · Est. 2021</span>
           </span>
         </a>
 
-        <nav class="desktop-nav" aria-label="Primary navigation">
+        <nav class="nav-links" aria-label="Primary">
           {SITE.nav.map((item) => (
             <a
               href={item.href}
@@ -138,50 +137,42 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
           ))}
         </nav>
 
-        <div class="header-actions">
-          <div class="currency-switch" role="group" aria-label="Display currency">
+        <div class="header-right">
+          <div class="currency-bar" role="group" aria-label="Currency">
             <button type="button" data-currency="USD" aria-pressed="true">$</button>
             <button type="button" data-currency="EUR" aria-pressed="false">€</button>
             <button type="button" data-currency="KZT" aria-pressed="false">₸</button>
           </div>
 
-          <a href="/#book" class="btn btn-primary btn-sm header-cta">
-            Book Tour
-            <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
+          <a href="/#book" class="btn btn-clay btn-sm header-book">Book a Tour</a>
 
           <button
             type="button"
-            class="menu-toggle"
+            class="menu-btn"
             id="menu-toggle"
-            aria-label="Open navigation menu"
+            aria-label="Open menu"
             aria-expanded="false"
             aria-controls="mobile-drawer"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" />
             </svg>
           </button>
         </div>
       </div>
     </header>
 
-    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
-      <a class="drawer-link" href="/">Home <span>01</span></a>
+    <nav class="drawer" id="mobile-drawer" aria-label="Mobile menu" aria-hidden="true">
+      <a class="drawer-item" href="/">Home <span class="mono">01</span></a>
       {SITE.nav.map((item, idx) => (
-        <a class="drawer-link" href={item.href}>
+        <a class="drawer-item" href={item.href}>
           {item.label}
           <span class="mono">0{idx + 2}</span>
         </a>
       ))}
-      <div class="mobile-drawer-footer">
-        <a href="/#book" class="btn btn-primary" data-close-drawer>Request a Tour Quote</a>
-        <a href={waQuick} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Chat on WhatsApp</a>
-        <p class="mono" style="color: var(--ink-light-dim); margin-top: 0.5rem;">
-          {SITE.phoneDisplay} · {SITE.hours}
-        </p>
+      <div style="margin-top:1.5rem; display:grid; gap:0.65rem;">
+        <a href="/#book" class="btn btn-clay">Send Tour Request</a>
+        <a href={waQuick} target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp {SITE.phoneDisplay}</a>
       </div>
     </nav>
 
@@ -190,79 +181,74 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
     </main>
 
     <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-col">
-            <a href="/" class="brand-link" style="margin-bottom: 1rem;">
-              <img src="/images/brand/logo.svg" alt="Mangystau Tour 999 logo" width="42" height="42" loading="lazy" />
-              <span class="brand-wordmark">
-                <strong>Mangystau Tour 999</strong>
-                <span>Direct Local Operator · Est. 2021</span>
+      <div class="wrap">
+        <div class="footer-cols">
+          <div>
+            <a href="/" class="brand" style="margin-bottom:0.9rem;">
+              <img class="footer-brand-badge" src="/images/brand/logo.svg" alt="Mangystau Tour 999" width="38" height="38" loading="lazy" />
+              <span class="brand-text">
+                <strong style="color:#fff;">Mangystau Tour 999</strong>
+                <span style="color: var(--dark-ink-3);">Aktau, Kazakhstan</span>
               </span>
             </a>
-            <p style="font-size: var(--text-sm); color: var(--ink-light-soft); max-width: 34ch;">
-              Private and open-group 4x4 desert expeditions from Aktau across Bozzhyra, Tuzbair, Torysh, Airakty and Karynzharyk.
+            <p style="font-size: var(--t-sm); color: var(--dark-ink-2); max-width: 32ch;">
+              Local 4x4 operator in Aktau running 1 to 7-day private and open-group tours across Mangystau since 2021.
             </p>
           </div>
 
-          <div class="footer-col">
-            <h4>Expeditions</h4>
-            <ul class="footer-links">
-              <li><a href="/tours/7-day">7-Day Full Expedition</a></li>
+          <div>
+            <h4>Tours</h4>
+            <ul class="footer-list">
+              <li><a href="/tours/7-day">7-Day Full Loop</a></li>
               <li><a href="/tours/5-day">5-Day Classic Circuit</a></li>
               <li><a href="/tours/3-day">3-Day Bozzhyra Express</a></li>
-              <li><a href="/tours/1-day">1-Day Private Tours (6 Routes)</a></li>
-              <li><a href="/departures">2027 Open Group Dates</a></li>
+              <li><a href="/tours/1-day">1-Day Tours (6 Routes)</a></li>
+              <li><a href="/departures">2027 Group Calendar</a></li>
             </ul>
           </div>
 
-          <div class="footer-col">
-            <h4>Explore</h4>
-            <ul class="footer-links">
-              <li><a href="/locations">Mangystau Landmarks</a></li>
-              <li><a href="/locations/bozzhyra">Bozzhyra Canyon</a></li>
+          <div>
+            <h4>Mangystau</h4>
+            <ul class="footer-list">
+              <li><a href="/locations">All 12 Places</a></li>
+              <li><a href="/locations/bozzhyra">Bozzhyra</a></li>
               <li><a href="/locations/tuzbair">Tuzbair Salt Flat</a></li>
-              <li><a href="/about">Our Guides & 4x4 Fleet</a></li>
+              <li><a href="/about">Team &amp; 4x4 Fleet</a></li>
               <li><a href="/reviews">Guest Reviews (4.8★)</a></li>
             </ul>
           </div>
 
-          <div class="footer-col">
-            <h4>Direct Contact (Aktau)</h4>
-            <ul class="footer-links">
+          <div>
+            <h4>Aktau Office</h4>
+            <ul class="footer-list">
               <li><a href={`tel:${SITE.phoneRaw}`}>{SITE.phoneDisplay}</a></li>
               <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-              <li><a href={waQuick} target="_blank" rel="noopener noreferrer">WhatsApp Desk</a></li>
-              <li><a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer">Instagram @mangystau_tour_999</a></li>
-              <li style="color: var(--ink-light-dim);">{SITE.address}</li>
-              <li style="color: var(--ink-light-dim);">{SITE.hours}</li>
+              <li><a href={waQuick} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li><a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li style="color: var(--dark-ink-3);">{SITE.address}</li>
+              <li style="color: var(--dark-ink-3);">{SITE.hours}</li>
             </ul>
           </div>
         </div>
 
-        <div class="footer-bottom">
-          <span>© {new Date().getFullYear()} {SITE.name}. Direct 4x4 Operator in Aktau, Kazakhstan.</span>
-          <div style="display:flex; gap:1.25rem; flex-wrap:wrap;">
+        <div class="footer-base">
+          <span>© {new Date().getFullYear()} {SITE.name} · Aktau, Kazakhstan</span>
+          <div style="display:flex; gap:1.25rem;">
             <a href="/privacy-policy">Privacy Policy</a>
-            <a href="/contact">Contacts</a>
+            <a href="/contact">Contact</a>
             <a href="/sitemap-index.xml">Sitemap</a>
           </div>
         </div>
       </div>
     </footer>
 
-    <div class="mobile-action-bar" role="navigation" aria-label="Quick mobile actions">
-      <a href={waQuick} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
-        WhatsApp
-      </a>
-      <a href="/#book" class="btn btn-primary btn-sm">
-        Book 4x4 Tour
-      </a>
+    <div class="mob-bar" role="navigation" aria-label="Quick actions">
+      <a href={waQuick} target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">WhatsApp</a>
+      <a href="/#book" class="btn btn-clay btn-sm">Book Tour</a>
     </div>
 
     <script is:inline>
       (() => {
-        // 1. Capture UTM parameters for booking attribution
         const params = new URLSearchParams(window.location.search);
         const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'yclid'];
         const stored = {};
@@ -274,15 +260,6 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
           try { sessionStorage.setItem('m999_utm', JSON.stringify(stored)); } catch {}
         }
 
-        // 2. Sticky header scroll shadow
-        const header = document.getElementById('site-header');
-        const onScroll = () => {
-          if (header) header.classList.toggle('is-scrolled', window.scrollY > 18);
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-
-        // 3. Mobile drawer
         const toggle = document.getElementById('menu-toggle');
         const drawer = document.getElementById('mobile-drawer');
         const setDrawer = (open) => {
@@ -292,15 +269,10 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
           drawer.classList.toggle('is-open', open);
           document.body.style.overflow = open ? 'hidden' : '';
         };
-        toggle?.addEventListener('click', () => {
-          setDrawer(toggle.getAttribute('aria-expanded') !== 'true');
-        });
+        toggle?.addEventListener('click', () => setDrawer(toggle.getAttribute('aria-expanded') !== 'true'));
         drawer?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') setDrawer(false);
-        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
 
-        // 4. Global currency switcher (USD / EUR / KZT)
         const RATES = {
           USD: { symbol: '$', rate: 1, suffix: '' },
           EUR: { symbol: '€', rate: 0.92, suffix: '' },
@@ -309,9 +281,9 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
 
         window.formatM999Price = (usd, code) => {
           const c = RATES[code] || RATES.USD;
-          const raw = Math.round((Number(usd) * c.rate) / (code === 'KZT' ? 1000 : 5)) * (code === 'KZT' ? 1000 : 5);
-          const formatted = raw.toLocaleString('en-US');
-          return `${c.symbol}${formatted}${c.suffix}`;
+          const step = code === 'KZT' ? 1000 : 5;
+          const raw = Math.round((Number(usd) * c.rate) / step) * step;
+          return `${c.symbol}${raw.toLocaleString('en-US')}${c.suffix}`;
         };
 
         const applyCurrency = (code) => {
@@ -321,9 +293,7 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
           });
           document.querySelectorAll('[data-usd]').forEach((el) => {
             const usd = Number(el.getAttribute('data-usd'));
-            if (!Number.isNaN(usd)) {
-              el.textContent = window.formatM999Price(usd, code);
-            }
+            if (!Number.isNaN(usd)) el.textContent = window.formatM999Price(usd, code);
           });
           window.dispatchEvent(new CustomEvent('m999:currency', { detail: { currency: code } }));
         };
@@ -337,7 +307,6 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
           btn.addEventListener('click', () => applyCurrency(btn.getAttribute('data-currency') || 'USD'));
         });
 
-        // 5. Scroll reveal observer
         const reveals = document.querySelectorAll('[data-reveal]');
         if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           const io = new IntersectionObserver(
@@ -349,7 +318,7 @@ const waQuick = buildWhatsAppLink('Hello Mangystau Tour 999! I would like to ask
                 }
               });
             },
-            { threshold: 0.08, rootMargin: '0px 0px -30px 0px' },
+            { threshold: 0.01, rootMargin: '0px 0px 140px 0px' },
           );
           reveals.forEach((el) => io.observe(el));
         } else {

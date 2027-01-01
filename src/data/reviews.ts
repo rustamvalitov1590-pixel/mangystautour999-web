@@ -27,7 +27,7 @@ export const REVIEWS: Review[] = [
     tour: 'Multi-Day 4x4 Jeep Tour',
     date: '24 May 2026',
     rating: 5,
-    text: 'Every detail was taken care of from start to finish. The camp food was very tasty, the 4x4 vehicle was clean and comfortable, and the crew made the entire trip effortless. Highly recommend.',
+    text: 'Had an amazing trip! All of our needs were taken care of, the food was very tasty, and the car was comfortable. I highly recommend this company!',
   },
   {
     id: 'krupa-kamdar',

@@ -296,10 +296,10 @@ export const TOURS: Tour[] = [
       },
       {
         day: 5,
-        title: 'Full Bozzhyra Canyon Immersion',
+        title: 'Full Day at Bozzhyra',
         route: 'Bozzhyra Upper Viewpoints -> Middle & Lower Canyon',
         description:
-          'Start on the two upper rim viewpoints above the Fangs, then descend via the middle overlook to pitch camp on the white canyon floor.',
+          'Start on the two upper rim viewpoints above the Fangs, then drive down past the middle overlook to pitch camp on the white canyon floor.',
         meals: 'Breakfast, lunch and camp dinner.',
         overnight: 'Tent camp in lower Bozzhyra.',
       },
@@ -308,7 +308,7 @@ export const TOURS: Tour[] = [
         title: 'Tuyesu Dunes, Karagiye & Aktau',
         route: 'Zhanaozen -> Tuyesu Dunes -> Karagiye Depression -> Aktau',
         description:
-          'Visit the golden Tuyesu sand dunes, take lunch in Zhanaozen, stop at the Karagiye Depression rim (-132 m below sea level) and return to Aktau by evening.',
+          'Visit the Tuyesu sand dunes, stop for lunch in Zhanaozen, pause at the Karagiye Depression overlook (-132 m below sea level) and return to Aktau by evening.',
         meals: 'Camp breakfast and cafe lunch in Zhanaozen.',
         overnight: 'Drop-off in Aktau.',
       },
@@ -331,11 +331,11 @@ export const TOURS: Tour[] = [
     days: 5,
     nights: 4,
     name: '5-Day Classic Mangystau Circuit',
-    shortTitle: '5-Day Classic Circuit',
+    shortTitle: '5-Day Circuit',
     seoTitle: '5-Day Mangystau Jeep Tour (2027): Bozzhyra, Tuzbair, Torysh & Airakty',
     seoDescription:
       '5-day, 4-night 4x4 tour from Aktau across 12 landmarks (1,244 km): Torysh, Sherkala, Airakty, Tuzbair, Kyzylkup, Bozzhyra and Tuyesu Dunes. Group from $800.',
-    badge: 'Best Balance',
+    badge: 'Popular',
     formats: ['Group', 'Private'],
     season: 'March to November',
     distance: '923 km paved + 321 km off-road',
@@ -343,10 +343,10 @@ export const TOURS: Tour[] = [
     heroAlt: 'Chalk ridges and desert tracks on the 5-day Mangystau circuit',
     cardImage: '/images/tours/5-day.webp',
     summary:
-      'Our most popular balance of time and coverage: 12 headline sites including Torysh, Sherkala, Airakty, Tuzbair, Kyzylkup, full Bozzhyra and Tuyesu Dunes in 5 days.',
+      'Covers 12 main sites in five days: Torysh, Sherkala, Airakty, Ybykty-Sai, Tuzbair salt flat, Kyzylkup, upper and lower Bozzhyra, and Tuyesu Dunes.',
     overview: [
-      'Five days hit every major geological formation in Mangystau with four unhurried nights under the steppe sky. You cover 923 km on roads and 321 km off-road, with dedicated sunrise and sunset windows at Airakty, Tuzbair, Kyzylkup and Bozzhyra.',
-      'Available both as scheduled 2027 open group departures ($800 per person) and private 4x4 expeditions on any dates you choose.',
+      'Five days cover the main northern and southern canyons with four nights in desert camps. Total driving is 923 km on asphalt and 321 km off-road, timed for evening light at Airakty, Tuzbair, Kyzylkup and Bozzhyra.',
+      'Available on 19 scheduled 2027 open group dates ($800 per person) or as a private 4x4 on any dates.',
     ],
     highlights: [
       'Torysh Valley of Balls & Kok-Kala',
@@ -740,7 +740,7 @@ export const TOURS: Tour[] = [
         priceUsd: 360,
         distance: '300 to 350 km total',
         description:
-          'Start at the collapsed limestone amphitheater of Cape Zhygylgan by the Caspian Sea, then visit the 10th-century rock-cut Shakpak-Ata mosque and Kapamsay chalk gorge.',
+          'Start at the collapsed limestone cliff of Cape Zhygylgan by the Caspian Sea, then visit the 10th-century rock-cut Shakpak-Ata mosque and Kapamsay chalk gorge.',
         meals: 'Light refreshments and drinks outdoors or at a cafe.',
         note: 'Mosque dress code: head covering and long skirt/dress for women; long trousers and cap for men.',
       },
